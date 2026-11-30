@@ -3,6 +3,8 @@ const CATEGORIES=new Set(["grocery","clinic","medicine","gear","outing","prescho
 const LISTING_SUBCATEGORIES={"nursery":["수유실","가족화장실"],"passes":["연간회원권","시즌패스"],"grocery":["치즈","요거트","분유","버터","떡뻥·간식","이유식 재료","생선·단백질","이유식·간편식","기타"],"gear":["기저귀","유모차","보습 로션·크림","이유식용품","목욕용품","놀이용품","위생·건강","기타"],"outing":["관람·체험","실내 놀이터","야외","식당"],"clinic":["소아과·병원","치과","기타 의료기관"],"medicine":["상비약","기타"],"preschool":["유치원 후기","Infant Care","Childcare","기타 교육"],"living":["예방접종","건강 가이드","어린이집","비자","도우미","기타 생활 정보"]};
 const isFamilyDirectory=category=>category==="nursery"||category==="passes";
 const LOCAL_LISTING_CATEGORIES=new Set(["nursery","outing","clinic","passes","preschool"]);
+const MEMBER_REVIEW_IDS=new Set(["5020fbad-edeb-44af-b675-4d3fb44ae180"]);
+const WOODLEIGH_LISTING_ID="610b5a6f-fad0-4f1f-a617-202611300101";
 const TEST_PLAYDATE_PLACE="[TEST] PLQ몰 키즈카페";
 const NURSERY_FEATURES=new Set(['changing', 'water', 'chair', 'sink', 'private', 'lock', 'outlet', 'stroller', 'toilet', 'child-seat', 'auto-door']);
 const LISTING_REGIONS=new Set(["West","North","Central","East","South","Unknown"]);
@@ -217,6 +219,18 @@ const FAMILY_SEEDS=[
     {price:218,basis:"Duo 시작가",duration:"12개월",notes:"동반 인원, 제외 행사, 전시 예약 방법을 공식 사이트에서 확인하세요."}]
 ];
 
+const NEW_NURSERY_SEEDS=[
+  ["107","nursery","Plaza Singapura","Central","수유실","https://www.capitaland.com/sg/malls/plazasingapura/en/concierge.html",
+    "Dhoby Ghaut의 Plaza Singapura 수유실은 L2·L3·L4·L6에 있어요.",
+    {floor:"L2 · L3 · L4 · L6",directions:"L2 #02-14 · L3 #03-28 및 #03-48 · L4 #04-37A · L6 #06-14 옆",
+      notes:"모임에서 이용하기 좋았다는 의견이 있었어요. 사진은 2019년 방문 자료예요. 층마다 시설이 다를 수 있어요.",
+      photos:[ROOM_PHOTOS+"e07-plaza-sing-nursing-room.jpg"],photoCredit:"수유실 방문 사진 · Little Day Out",photoPage:ROOM_GUIDES+"plaza-singapura-nursing-room/"}],
+  ["108","nursery","ION Orchard","Central","수유실","https://www.ionorchard.com/en/visitor-information.html",
+    "Orchard의 ION Orchard는 B4·B3·L3·L4에 수유실이 있어요. 몰 안내에 따르면 유모차 여러 대가 들어갈 수 있습니다.",
+    {floor:"B4 · B3 · L3 · L4",features:["stroller","changing","water","sink","private"],
+      notes:"모임에서 이용하기 좋았다는 의견이 있었어요. 층에 따라 내부 시설이 다를 수 있어요.",
+      photos:["https://thesmartlocal.com/wp-content/uploads/2026/10/nursing-room-ion-orchard-nursing-room-sink-and-water-dispenser.png"],photoCredit:"수유실 방문 사진 · TheSmartLocal",photoPage:"https://thesmartlocal.com/read/nursing-rooms-singapore-malls/"}],
+];
 const FAMILY_PHOTO_SOURCES=[
   [[201, 202], "https://www.mandai.com/content/dam/mandai/singapore-zoo/wild-africa-giraffes-1200x630.jpg", "싱가포르 동물원 · Mandai 공식 사진", "https://www.mandai.com/en/singapore-zoo.html"],
   [[203, 204], "https://s7ap1.scene7.com/is/image/rwsentosa/open_ocean_friends_20250908?wid=900&fmt=jpeg", "Open Ocean · Singapore Oceanarium 공식 사진", "https://www.singaporeoceanarium.com/en/visit/daily-schedule.html/.html"],
@@ -242,13 +256,16 @@ function directoryListing(row){
       listing_extra.checkedLabel=row.category==="passes"?"공식 가격 확인일":"공식 위치 확인일";
     }
   }
-  return {...row,listing_age,listing_extra};
+  return {...row,listing_age,listing_extra,member_experience:row.id===WOODLEIGH_LISTING_ID};
 }
 async function seedFamilyDirectories(db){
   await db.prepare("CREATE TABLE IF NOT EXISTS family_guide_imports (version TEXT PRIMARY KEY)").run();
-  const version="2026-11-30";
+  await importFamilyDirectory(db,"2026-11-30",FAMILY_SEEDS);
+  await importFamilyDirectory(db,"2026-11-30-extra-malls",NEW_NURSERY_SEEDS);
+}
+async function importFamilyDirectory(db,version,seeds){
   if(await db.prepare("SELECT version FROM family_guide_imports WHERE version=?").bind(version).first())return;
-  const inserts=FAMILY_SEEDS.map(([suffix,category,title,region,sub,url,reason,extra])=>db.prepare(`
+  const inserts=seeds.map(([suffix,category,title,region,sub,url,reason,extra])=>db.prepare(`
     INSERT OR IGNORE INTO recommendations
       (id,category,title,url,reason,created_at,approved,nickname,listing_subcategory,listing_region,link_photo_checked,listing_extra,guide_seed)
     SELECT ?,?,?,?,?,?,1,'육아백과',?,?,1,?,1 WHERE NOT EXISTS (SELECT 1 FROM family_guide_imports WHERE version=?)
@@ -513,7 +530,7 @@ export default {async fetch(req,env){
       const headers=helpfulCookieHeaders(!existingToken&&items.some(item=>item.kind==="review")?token:null);
       if(!existingListingToken&&listingToken&&items.some(item=>item.kind==="listing"))
         headers.append("set-cookie",helpfulCookieHeaders(listingToken,listingHelpfulCookie).get("set-cookie"));
-      return new Response(JSON.stringify({items}),{headers});
+      return new Response(JSON.stringify({items:items.map(item=>({...item,member_experience:item.kind==="review"&&MEMBER_REVIEW_IDS.has(item.id)}))}),{headers});
     }
     if(listingRatingsPath){
       if(req.method!=="GET"&&req.method!=="POST")return reply({error:"허용되지 않은 요청입니다."},405);
@@ -541,12 +558,16 @@ export default {async fetch(req,env){
       if(raw.length>1000)return reply({error:"입력이 너무 깁니다."},413);
       let data;try{data=JSON.parse(raw)}catch{return reply({error:"입력 형식을 확인해 주세요."},400)}
       const placeKey=norm(data?.place_key,150),stars=data?.stars;
-      if(!Number.isInteger(stars)||stars<1||stars>5)return reply({error:"1점부터 5점까지 선택해 주세요."},400);
+      if(!Number.isInteger(stars)||stars<0||stars>5)return reply({error:"1점부터 5점까지 선택해 주세요."},400);
       const hash=await helpfulBrowserHash(existingToken);
       await prepareListingRatings(env.DB);
-      if(placeKey.startsWith("curated:")&&CURATED_LISTINGS.has(placeKey.slice(8))){
+      const curated=placeKey.startsWith("curated:")&&CURATED_LISTINGS.has(placeKey.slice(8));
+      const community=/^community:[0-9a-f-]{36}$/.test(placeKey);
+      if(stars===0&&(curated||community)){
+        await env.DB.prepare("DELETE FROM listing_ratings WHERE place_key=? AND browser_hash=?").bind(placeKey,hash).run();
+      }else if(curated){
         await env.DB.prepare("INSERT INTO listing_ratings(place_key,browser_hash,stars) VALUES(?,?,?) ON CONFLICT(place_key,browser_hash) DO UPDATE SET stars=excluded.stars").bind(placeKey,hash,stars).run();
-      }else if(/^community:[0-9a-f-]{36}$/.test(placeKey)){
+      }else if(community){
         const saved=await env.DB.prepare(`
           INSERT INTO listing_ratings(place_key,browser_hash,stars)
           SELECT ?,?,? FROM recommendations
@@ -559,7 +580,7 @@ export default {async fetch(req,env){
       return reply({...rating,place_key:placeKey,my_rating:stars});
     }
     if(helpfulPath||listingHelpful){
-      if(req.method!=="POST")return reply({error:"허용되지 않은 요청입니다."},405);
+      if(req.method!=="POST"&&req.method!=="DELETE")return reply({error:"허용되지 않은 요청입니다."},405);
       if(req.headers.get("origin")&&req.headers.get("origin")!==url.origin)return reply({error:"허용되지 않은 사이트입니다."},403);
       const token=helpfulBrowserToken(req,listingHelpful?listingHelpfulCookie:helpfulCookieName);
       if(!token)return reply({error:"페이지를 새로고침한 뒤 다시 눌러 주세요."},409);
@@ -569,7 +590,10 @@ export default {async fetch(req,env){
       const votes=listingHelpful?"listing_helpful_votes":"review_helpful_votes";
       const key=listingHelpful?"listing_id":"review_id";
       await (listingHelpful?prepareListingHelpful(env.DB):prepareHelpful(env.DB));
-      await env.DB.prepare(`
+      const undo=req.method==="DELETE";
+      if(undo){
+        await env.DB.prepare(`DELETE FROM ${votes} WHERE ${key}=? AND browser_hash=?`).bind(id,hash).run();
+      }else await env.DB.prepare(`
         INSERT OR IGNORE INTO ${votes} (${key},browser_hash)
         SELECT id,? FROM ${source} WHERE id=? AND approved=1
       `).bind(hash,id).run();
@@ -578,7 +602,7 @@ export default {async fetch(req,env){
         FROM ${source} r WHERE r.id=? AND r.approved=1
       `).bind(id).first();
       if(!review)return reply({error:"후기를 찾을 수 없습니다."},404);
-      return reply({helpful_count:review.helpful_count,helped:true});
+      return reply({helpful_count:review.helpful_count,helped:!undo});
     }
     if(listingPhoto){
       if(req.method!=="GET")return reply({error:"허용되지 않은 요청입니다."},405);
@@ -608,8 +632,20 @@ export default {async fetch(req,env){
         const category=norm(url.searchParams.get("category"),30);
         const title=norm(url.searchParams.get("title"),130);
         if(!CATEGORIES.has(category)||!title)return reply({error:"상품 정보를 확인해 주세요."},400);
-        const rows=await env.DB.prepare("SELECT id,nickname,body,sentiment,created_at,photo_data IS NOT NULL AS has_photo,COALESCE(author_hash=?,0) AS owned FROM product_reviews WHERE approved=1 AND category=? AND product_title=? ORDER BY created_at DESC LIMIT 80").bind(author,category,title).all();
-        return reply({items:rows.results||[]});
+        const existingToken=helpfulBrowserToken(req);
+        const token=existingToken||crypto.randomUUID();
+        const hash=await helpfulBrowserHash(token);
+        await prepareHelpful(env.DB);
+        const rows=await env.DB.prepare(`
+          SELECT r.id,r.nickname,r.body,r.sentiment,r.created_at,r.photo_data IS NOT NULL AS has_photo,
+            COALESCE(r.author_hash=?,0) AS owned,
+            (SELECT COUNT(*) FROM review_helpful_votes v WHERE v.review_id=r.id) AS helpful_count,
+            EXISTS(SELECT 1 FROM review_helpful_votes v WHERE v.review_id=r.id AND v.browser_hash=?) AS helped
+          FROM product_reviews r WHERE r.approved=1 AND r.category=? AND r.product_title=?
+          ORDER BY r.created_at DESC LIMIT 80
+        `).bind(author,hash,category,title).all();
+        return new Response(JSON.stringify({items:(rows.results||[]).map(item=>({...item,member_experience:MEMBER_REVIEW_IDS.has(item.id)}))}),
+          {headers:helpfulCookieHeaders(existingToken?null:token)});
       }
       if(req.method!=="POST")return reply({error:"허용되지 않은 요청입니다."},405);
       if(!(req.headers.get("content-type")||"").startsWith("application/json"))return reply({error:"JSON 형식으로 입력해 주세요."},415);
