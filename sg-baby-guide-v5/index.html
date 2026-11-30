@@ -1069,6 +1069,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  .listing-dialog #nurseryListingFields>label,.listing-dialog #passListingFields>label{display:grid;margin:6px 0;}
  .listing-dialog #nurseryListingFields>label input,.listing-dialog #passListingFields>label input{width:100%;}
  @media(prefers-color-scheme:dark){.pass-price strong{color:#e0bcff;}}
+ .home-nearby h2 a{color:inherit;text-decoration:none;}
+ .home-nearby h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+ .home-shortcuts{margin:14px 0 12px}
+ .home-shortcuts h2{font-size:1rem;margin:0 0 7px}
+ .home-shortcut-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .home-shortcut-links a{display:flex;justify-content:center;align-items:center;min-height:44px;gap:6px;padding:4px 5px;border:1px solid #d8c9e9;border-radius:10px;background:#fff;color:#4b2d72;font-size:.85rem;font-weight:700;text-decoration:none;white-space:nowrap}
+ .home-shortcut-links a:hover{border-color:#9c70ca;background:#f6effe}
+ .community-list-link{color:inherit;text-underline-offset:3px;white-space:nowrap}
+ .nearby-controls{display:grid;gap:13px;padding:3px 0 14px;border-bottom:1px solid #dccde9}
+ .nearby-controls h3{font-size:.88rem;margin:0 0 5px}
+ @media(max-width:430px){
+  .home-shortcut-links{gap:5px}
+  .home-shortcut-links a{font-size:.75rem;gap:3px}
+ }
+ @media(prefers-color-scheme:dark){
+  .home-shortcut-links a{background:#30223e;color:#f1e3ff;border-color:#735295}
+  .home-shortcut-links a:hover{background:#4d3566;border-color:#9a75ba}
+  .nearby-controls{border-color:#6d5284}
+ }
  .home-nearby{background:#f5edff;border:1px solid #d7baf5}
  #homeLanding .home-nearby h2{font-size:clamp(1.15rem,3vw,1.48rem);margin:0;color:#502482}
  .home-nearby p{margin:4px 0 10px;font-size:.87rem;color:#58446c}
@@ -1124,29 +1143,38 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  </section>
  <section class="landing-action-card home-nearby" aria-labelledby="homeNearbyTitle">
   <div class="landing-card-copy">
-   <h2 id="homeNearbyTitle">📍 우리 지역 정보 모아보기</h2>
+   <h2 id="homeNearbyTitle"><a href="#nearby" data-nearby-zone="">📍 우리 지역 정보 모아보기</a></h2>
    <p>수유실, 나들이, 병원, 회원권, 플레이데이트를 지역별로 한 번에 찾아보세요.</p>
   </div>
   <nav id="homeNearbyZones" class="nearby-zones" aria-label="우리 지역 선택"></nav>
  </section>
+ <nav class="home-shortcuts" aria-labelledby="homeShortcutsTitle">
+  <h2 id="homeShortcutsTitle">자주 찾는 메뉴</h2>
+  <div class="home-shortcut-links">
+   <a href="#nursery" data-home-shortcut="nursery">🍼 <span>수유실</span></a>
+   <a href="#outing" data-home-shortcut="outing">🛝 <span>나들이</span></a>
+   <a href="#clinic" data-home-shortcut="clinic">🏥 <span>병원</span></a>
+   <a href="#passes" data-home-shortcut="passes">🎟️ <span>연간회원권</span></a>
+  </div>
+ </nav>
  <section class="landing-action-card home-search" aria-labelledby="homeSearchHeading">
   <div class="landing-card-inner">
    <div class="landing-card-copy">
     <span class="landing-card-eyebrow">SEARCH &amp; FIND</span>
     <h2 id="homeSearchHeading">🔎 찾고 싶은 육아정보가 있나요?</h2>
    </div>
-   <div class="home-search-row"><input id="globalSearch" type="search" autocomplete="off" placeholder="제품, 키즈카페, 병원, 후기 검색" aria-label="육아정보 통합검색"><button id="globalSearchClear" type="button" aria-label="검색 지우기">지우기</button></div>
+   <div class="home-search-row"><input id="globalSearch" type="search" autocomplete="off" placeholder="제품, 장소, 병원 검색" aria-label="육아정보 통합검색"><button id="globalSearchClear" type="button" aria-label="검색 지우기">지우기</button></div>
   </div><div id="globalResults" class="global-results hide"></div>
  </section>
+ <div class="home-heading home-categories-heading"><h2><span class="category-heading-icon" aria-hidden="true">📚</span> <span>카테고리 둘러보기</span></h2></div>
+ <div id="categories" class="categories"></div>
  <section class="landing-action-card quick-recommend" aria-labelledby="quickRecommendHeading">
   <div class="landing-card-inner"><div class="landing-card-copy"><span class="landing-card-eyebrow">SHARE YOUR FAVORITES</span>
    <h2 id="quickRecommendHeading">💡 추천하고 싶은 장소나 물건이 있나요?</h2>
-   <p>우리 가족이 좋았던 제품, 병원, 키즈카페, 외출 장소를 함께 나눠 주세요.</p></div>
+   <p>우리 가족이 좋았던 제품, 병원, 키즈카페, 외출 장소를 함께 나눠 주세요. <a class="community-list-link" href="#recommendations" data-home-shortcut="recommendations">우리들의 추천 보기</a></p></div>
    <div class="landing-card-actions"><button id="quickRecommendOpen" class="landing-primary-btn" type="button">추천 남기기 <span aria-hidden="true">↗</span></button></div>
   </div>
  </section>
- <div class="home-heading home-categories-heading"><h2><span class="category-heading-icon" aria-hidden="true">📚</span> <span>카테고리 둘러보기</span></h2><p>여덟 가지 주제로 편하게 찾아보세요</p></div>
- <div id="categories" class="categories"></div>
  <section class="home-recent"><div class="home-heading"><h2>💬 새로 올라온 사용 후기</h2><p>이웃이 남긴 후기와 새로 등록한 추천을 만나보세요.</p></div><div id="homeRecentReviews" class="recent-grid"><p class="muted">최신 후기를 불러오는 중입니다…</p></div></section>
 </section>
 <section id="detail" class="detail" aria-live="polite">
@@ -1155,7 +1183,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  <div id="subnav" class="subnav"></div>
  <div id="toolbar" class="toolbar"></div>
  <section id="nearbyPanel" class="hide" aria-label="우리 지역 정보">
-  <nav id="nearbyZones" class="nearby-zones" aria-label="지역 바꾸기"></nav>
+  <div class="nearby-controls">
+   <div><h3 id="nearbyCategoryLabel">보고 싶은 정보</h3><nav id="nearbyCategories" class="nearby-zones" aria-labelledby="nearbyCategoryLabel"></nav></div>
+   <div><h3 id="nearbyZoneLabel">지역</h3><nav id="nearbyZones" class="nearby-zones" aria-labelledby="nearbyZoneLabel"></nav></div>
+  </div>
   <div id="nearbyResults"></div>
  </section>
  <p id="listingFeedback" class="source-note" aria-live="polite" hidden></p>
@@ -1252,15 +1283,14 @@ const categories=[
 {id:'living',name:'싱가포르 생활',icon:'🏡',sub:'비자 · 예방접종 · 헬퍼',desc:'실생활에 필요한 공식 안내'},
 {id:'recommendations',name:'추천 나누기',icon:'💌',sub:'제품 · 장소 · 경험 공유',desc:'육아 추천을 함께 모으는 공간'}];
 const navigationGroups=[
- {id:'playdate',name:'플레이데이트',icon:'🧸',sub:'우리 아이 또래 친구 만나기',desc:'지역별·월령별 모임을 찾아보세요',tabs:['playdate']},
- {id:'shopping',name:'장보기 · 육아용품',icon:'🛍️',sub:'먹거리 · 육아용품 · 제품 비교',desc:'실사용 후기와 추천 제품을 한곳에서',tabs:['grocery','gear','compare']},
- {id:'health',name:'아기가 아플 때',icon:'🩺',sub:'병원 · 소아과 · 상비약',desc:'소아과와 약품 정보를 확인해 보세요',tabs:['clinic','medicine']},
- {id:'fruit',name:'월령별 과일',icon:'🍓',sub:'6M~24M · 손질법 · 주의사항',desc:'우리 아기의 월령별 과일 가이드',tabs:['fruit']},
- {id:'goingout',name:'아이와 외출',icon:'🌿',sub:'나들이 · 쇼핑몰 수유실 · 연간회원권',desc:'가볼 만한 곳, 쇼핑몰 수유실과 나들이 회원권을 찾아보세요',tabs:['outing','nursery','passes','prep']},
- {id:'preschool',name:'어린이집 · 교육',icon:'🏫',sub:'유치원 · Infant Care · PG',desc:'교육기관 가이드와 방문 후기',tabs:['preschool']},
- {id:'livinggroup',name:'싱가포르 생활',icon:'🏡',sub:'예방접종 · 생활 · 행정',desc:'싱가포르 생활과 육아 행정',tabs:['living']},
- {id:'benefit',name:'부모급여 계산기',icon:'🧮',sub:'출입국 일정 · 수급 예상액',desc:'부모급여를 바로 계산해 보세요',tabs:['benefit']},
- {id:'recommendations',name:'우리들의 추천',icon:'💌',sub:'제품 · 장소 · 경험 공유',desc:'육아 경험을 함께 모아가요',tabs:['recommendations']}
+ {id:'goingout',name:'아이와 외출',icon:'🌿',sub:'나들이 · 수유실 · 연간회원권',desc:'키즈카페, 나들이 장소, 쇼핑몰 수유실과 회원권',tabs:['outing','nursery','passes','prep']},
+ {id:'shopping',name:'먹거리와 이유식',icon:'🥣',sub:'로컬 장보기 · 월령별 과일',desc:'싱가포르에서 찾는 먹거리와 월령별 과일 가이드',tabs:['grocery','fruit']},
+ {id:'babygear',name:'육아용품',icon:'🍼',sub:'육아용품 후기 · 제품 비교',desc:'실사용 후기와 기저귀·분유 비교',tabs:['gear','compare']},
+ {id:'health',name:'병원과 건강',icon:'🩺',sub:'소아과 · 병원 · 약과 상비약',desc:'병원 위치와 진료 후기, 약과 상비약 정보',tabs:['clinic','medicine']},
+ {id:'preschool',name:'어린이집과 교육',icon:'🏫',sub:'유치원 · Infant Care · PG',desc:'교육기관 가이드와 방문 후기',tabs:['preschool']},
+ {id:'livinggroup',name:'싱가포르 생활',icon:'🏡',sub:'생활·행정 · 부모급여 계산기',desc:'싱가포르 생활, 육아 행정, 부모급여 계산기',tabs:['living','benefit']},
+ {id:'playdate',name:'플레이데이트',desc:'지역별·월령별 모임을 찾아보세요',tabs:['playdate']},
+ {id:'recommendations',name:'우리들의 추천',desc:'육아 경험을 함께 모아가요',tabs:['recommendations']}
 ];
 const findNavigationGroup=id=>navigationGroups.find(g=>g.id===id||g.tabs.includes(id));
 const labels={all:'전체', '0-6m':'0–6개월','6-12m':'6–12개월','12-24m':'12–24개월','24m+':'24개월 이상',parents:'부모/공통'};
@@ -1271,9 +1301,10 @@ const NEARBY_SECTIONS=[
  ['nursery','🍼 쇼핑몰 수유실'],['outing','🛝 키즈카페 · 나들이'],['clinic','🏥 병원 · 소아과'],
  ['passes','🎟️ 연간회원권 · 시즌패스'],['preschool','🏫 어린이집 · 교육']
 ];
+const NEARBY_FILTERS={all:'전체',nursery:'수유실',outing:'나들이',clinic:'병원',passes:'연간회원권',preschool:'어린이집',playdate:'플레이데이트'};
 const state={category:null,sub:'전체',age:'all',outingMonth:null,region:'All',kind:'전체',search:'',rating:'전체'};let map=null,markerLayer=null;
 const $=(s)=>document.querySelector(s);const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function mountCats(){ $('#categories').innerHTML=navigationGroups.filter(g=>g.id!=='playdate').map((g,i)=>'<button class="category category-'+i+'" type="button" data-cat="'+g.id+'"><span class="cat-art">'+g.icon+'</span><b>'+e(g.name)+'</b><small>'+e(g.sub)+'</small><span class="cat-go" aria-hidden="true">↗</span></button>').join('');document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>openCategory(b.dataset.cat));}
+function mountCats(){ $('#categories').innerHTML=navigationGroups.filter(group=>group.icon).map((g,i)=>'<button class="category category-'+i+'" type="button" data-cat="'+g.id+'"><span class="cat-art">'+g.icon+'</span><b>'+e(g.name)+'</b><small>'+e(g.sub)+'</small><span class="cat-go" aria-hidden="true">↗</span></button>').join('');document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>openCategory(b.dataset.cat));}
 function setGroupTab(childId,updateHash=true){
  const group=findNavigationGroup(childId);if(!group)return;
  const chosen=group.tabs.includes(childId)?childId:group.tabs[0];
@@ -1318,8 +1349,11 @@ $('#backHome').onclick=()=>returnHome();
 $('#brandHome').addEventListener('click',ev=>{ev.preventDefault();returnHome()});
 function restoreNavigationFromUrl(){
  const target=decodeURIComponent(location.hash.slice(1));
- const nearby=target.match(/^nearby(?:\/([a-z]+))?$/i);
- if(nearby)openNearby(Object.hasOwn(NEARBY_REGIONS,nearby[1])?nearby[1]:'',false);
+ const nearby=target.match(/^nearby(?:\/([a-z]+)(?:\/([a-z]+))?)?$/i);
+ if(nearby){
+  const [,region,category]=nearby;
+  openNearby(Object.hasOwn(NEARBY_REGIONS,region)?region:'',Object.hasOwn(NEARBY_FILTERS,category)?category:'all',false);
+ }
  else if(findNavigationGroup(target))openCategory(target,false);
  else returnHome(false);
 }
@@ -1711,19 +1745,37 @@ function clinicCards(items){
 function renderContent(){const cat=state.category;$('#nearbyPanel').classList.toggle('hide',cat!=='nearby');$('#prepPanel').classList.toggle('hide',cat!=='prep');$('#benefitPanel').classList.toggle('hide',cat!=='benefit');$('#recPanel').classList.toggle('hide',cat!=='recommendations');$('#playdatePanel').classList.toggle('hide',cat!=='playdate');$('#comparePanel').classList.toggle('hide',cat!=='compare');$('#outings').classList.toggle('hide',cat!=='outing');$('#fruits').classList.toggle('hide',cat!=='fruit');$('#cards').classList.toggle('hide',['outing','fruit','prep','benefit','recommendations','playdate','compare','nearby'].includes(cat));$('#toolbar').classList.toggle('hide',['prep','benefit','fruit','recommendations','playdate','compare','nearby'].includes(cat));if(cat==='nearby'){renderNearby();$('#disclaimer').textContent='지역이 등록된 정보가 표시됩니다.';return}if(cat==='prep'){renderPrep();$('#disclaimer').textContent='';return}if(cat==='benefit'){renderBenefit();$('#disclaimer').textContent='';return}if(cat==='recommendations'){renderRecommendations();$('#disclaimer').textContent='';return}if(cat==='playdate'){renderPlaydates();$('#disclaimer').textContent='';return}if(cat==='compare'){renderComparison();$('#disclaimer').textContent='';return}if(cat==='outing'){renderPlaces();return}if(cat==='fruit'){renderFruits();return}const arr=filterRecords();if(cat==='preschool'){const reviews=arr.filter(x=>x.sub!=='유치원 가이드');$('#cards').innerHTML=`<div class="preschool-guide"><div class="preschool-heading"><span class="preschool-badge">PRESCHOOL GUIDE</span><h3>🏫 싱가포르 유치원 가이드</h3><p>우리 아이에게 맞는 어린이집을 찾는 첫 단계</p></div><div class="guide-steps"><div><b>Infant Care</b><small>약 2~18개월</small></div><div><b>Playgroup</b><small>약 18개월~2세</small></div><div><b>N1 · N2</b><small>3~4세</small></div><div><b>K1 · K2</b><small>5~6세</small></div></div><p>지점별 교사 구성·언어·식단·대기 기간·입학비를 비교해 보세요.</p><h3>부모들이 남긴 유치원 후기</h3></div>`+reviews.map(cardHTML).join('')+addListingTile(cat);return;}$('#cards').innerHTML=(arr.length?(cat==='clinic'?clinicCards(arr):arr.map(cardHTML).join('')):'<div class="empty">조건에 맞는 정보가 없어요. 필터를 바꿔보세요.</div>')+addListingTile(cat);$('#disclaimer').textContent=cat==='passes'?'가격 필터는 카드에 표시된 기준가를 사용합니다. 1인권·가족권, 대상 연령과 방문 조건은 구매 전 공식 안내에서 확인해 주세요.':cat==='nursery'?'시설 필터는 표시된 시설을 모두 갖춘 곳을 보여줘요. 같은 몰에서도 층마다 시설이 다를 수 있습니다.':cat==='medicine'?'의약품의 실제 허가 연령·농도·사용량은 약사 또는 의료진에게 확인해 주세요.':cat==='living'?'신청 조건과 규정은 변경될 수 있으므로 연결된 정부 기관의 최신 안내를 확인해 주세요.':'방문 후기와 제품 사용감은 개인에 따라 다를 수 있습니다.';}
 function oldRenderFruits(){const max={'all':90,'parents':90,'0-6m':5,'6-12m':11,'12-24m':23,'24m+':90}[state.age];const arr=DATA.fruit.filter(x=>x.minAge<=max&&(x.title+x.text+x.fruit.join(' ')).toLowerCase().includes(state.search.toLowerCase()));$('#fruits').innerHTML=arr.map(x=>`<div class="fruit"><h3>${e(x.title)}</h3><div class="icons">${x.fruit.map(f=>`<span title="${e(f)}">${e(f.split(' ')[0])}</span>`).join('')}</div><p>${e(x.fruit.map(f=>f.split(' ').slice(1).join(' ')).join(' · '))}</p><p>${e(x.text)}</p></div>`).join('')||'<div class="empty">해당 월령의 과일 정보가 없어요.</div>';$('#disclaimer').textContent='특정 과일별로 절대적인 시작 월령이 정해져 있지는 않습니다. 이유식 준비 상태와 질식 위험에 맞춰 제공하세요.';}
 
-let nearbyRegion='',nearbyListingsStatus='',nearbyPlaydatesStatus='';
-function mountNearbyZones(root,region=''){
- root.innerHTML=Object.entries(NEARBY_REGIONS).map(([id,label])=>
-  '<a href="#nearby/'+id+'" data-nearby-zone="'+id+'"'+(id===region?' aria-current="page"':'')+'>'+label+' · '+id+'</a>').join('');
- root.querySelectorAll('[data-nearby-zone]').forEach(link=>link.onclick=event=>{
+let nearbyRegion='',nearbyCategory='all',nearbyListingsStatus='',nearbyPlaydatesStatus='';
+function nearbyHash(region,category){
+ if(category!=='all')return '#nearby/'+(region||'all')+'/'+category;
+ return '#nearby'+(region?'/'+region:'');
+}
+function bindInternalLink(link,activate){
+ link.addEventListener('click',event=>{
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
-  openNearby(link.dataset.nearbyZone);
+  activate();
  });
 }
-function openNearby(region,updateHistory=true){
+function mountNearbyControls(){
+ for(const selector of ['#homeNearbyZones','#nearbyZones']){
+  const root=$(selector);
+  root.innerHTML=Object.entries(NEARBY_REGIONS).map(([id,label])=>
+   '<a href="'+nearbyHash(id,'all')+'" data-nearby-zone="'+id+'">'+label+' · '+id+'</a>').join('');
+  root.querySelectorAll('[data-nearby-zone]').forEach(link=>bindInternalLink(link,()=>
+   openNearby(link.dataset.nearbyZone,selector==='#nearbyZones'?nearbyCategory:'all')));
+ }
+ const topics=$('#nearbyCategories');
+ topics.innerHTML=Object.entries(NEARBY_FILTERS).map(([id,label])=>
+  '<a href="'+nearbyHash('',id)+'" data-nearby-category="'+id+'">'+label+'</a>').join('');
+ topics.querySelectorAll('[data-nearby-category]').forEach(link=>bindInternalLink(link,()=>
+  openNearby(nearbyRegion,link.dataset.nearbyCategory)));
+ bindInternalLink($('#homeNearbyTitle a'),()=>openNearby('','all'));
+}
+function openNearby(region,category='all',updateHistory=true){
  const entering=state.category!=='nearby';
  nearbyRegion=region;
+ nearbyCategory=category;
  state.category=state.group='nearby';
  $('#homeLanding').classList.add('hide');
  $('#detail').classList.add('visible');
@@ -1731,9 +1783,9 @@ function openNearby(region,updateHistory=true){
  $('#groupTabs').classList.add('hide');
  $('#listingFeedback').hidden=true;
  $('#sectionTitle').textContent='📍 우리 지역 정보 모아보기';
- $('#sectionDescription').textContent='지역을 선택하면 수유실, 나들이, 병원과 모임을 함께 볼 수 있어요.';
- const hash='#nearby'+(region?'/'+region:'');
- if(updateHistory&&location.hash!==hash)history.pushState({category:'nearby',region},'',hash);
+ $('#sectionDescription').textContent='보고 싶은 정보와 지역을 골라 주세요.';
+ const hash=nearbyHash(region,category);
+ if(updateHistory&&location.hash!==hash)history.pushState({category:'nearby',region,topic:category},'',hash);
  if(entering||!nearbyListingsStatus){
   nearbyListingsStatus=nearbyPlaydatesStatus='loading';
   refreshDirectory('nearby');
@@ -1746,15 +1798,17 @@ function openNearby(region,updateHistory=true){
 }
 function renderNearby(){
  const panel=$('#nearbyResults');
- const zoneNav=$('#nearbyZones');
- if(!zoneNav.firstChild)mountNearbyZones(zoneNav,nearbyRegion);
- zoneNav.querySelectorAll('[data-nearby-zone]').forEach(link=>{
-  if(link.dataset.nearbyZone===nearbyRegion)link.setAttribute('aria-current','page');
+ document.querySelectorAll('#nearbyZones a, #nearbyCategories a').forEach(link=>{
+  const region=link.dataset.nearbyZone||nearbyRegion;
+  const category=link.dataset.nearbyCategory||nearbyCategory;
+  link.href=nearbyHash(region,category);
+  const current=link.dataset.nearbyZone===nearbyRegion||link.dataset.nearbyCategory===nearbyCategory;
+  if(current)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
  });
  if(!nearbyRegion){panel.innerHTML='<p class="empty">위에서 보고 싶은 지역을 골라 주세요.</p>';return;}
  const records=[...DATA.records,...communityListings].filter(item=>item.region===nearbyRegion);
- const placeGroups=NEARBY_SECTIONS.map(([category,label])=>{
+ const placeGroups=NEARBY_SECTIONS.filter(([category])=>nearbyCategory==='all'||nearbyCategory===category).map(([category,label])=>{
   const items=records.filter(item=>item.category===category).sort((a,b)=>Number(Boolean(b.photo))-Number(Boolean(a.photo)));
   const html=items.map((item,i)=>category==='outing'?locationHTML(item,i+1):cardHTML(item)).join('');
   return '<section class="nearby-section" aria-label="'+e(label)+'"><h3 class="nearby-heading">'+e(label)+' <small>'+items.length+'개</small></h3>'+
@@ -1765,7 +1819,8 @@ function renderNearby(){
  const playdateHtml=posts.length?'<div class="home-playdate-grid">'+posts.map(post=>playdateCard(post,true)).join('')+'</div>':
   '<p class="empty">'+(nearbyPlaydatesStatus==='loading'?'모임을 불러오는 중이에요.':nearbyPlaydatesStatus==='error'?'모임을 불러오지 못했어요.':'지금 모집 중인 모임이 없어요.')+'</p>';
  panel.innerHTML=(nearbyListingsStatus==='error'?'<p class="source-note">최근 등록된 정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>':'')+
-  placeGroups+'<section class="nearby-section" aria-label="플레이데이트"><h3 class="nearby-heading">🧸 모집 중인 플레이데이트 <small>'+posts.length+'개</small></h3>'+playdateHtml+'</section>';
+  placeGroups+((nearbyCategory==='all'||nearbyCategory==='playdate')?
+   '<section class="nearby-section" aria-label="플레이데이트"><h3 class="nearby-heading">🧸 모집 중인 플레이데이트 <small>'+posts.length+'개</small></h3>'+playdateHtml+'</section>':'');
  panel.querySelectorAll('[data-playdate-open]').forEach(button=>button.onclick=()=>openHomePlaydate(button.dataset.playdateOpen));
 }
 function renderPlaces(){
@@ -2386,7 +2441,8 @@ function browseHomePlaydates(){
  document.querySelector('.playdate-listbox')?.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function mountHomeWidgets(){
- mountNearbyZones($('#homeNearbyZones'));
+ mountNearbyControls();
+ document.querySelectorAll('[data-home-shortcut]').forEach(link=>bindInternalLink(link,()=>openCategory(link.dataset.homeShortcut)));
  setupGlobalSearch();
  const c=document.querySelector('#homePlaydateOpen');
  if(c)c.onclick=()=>{openCategory('playdate');const form=document.querySelector('#playdateForm');if(form)form.scrollIntoView({behavior:'smooth',block:'start'});};
