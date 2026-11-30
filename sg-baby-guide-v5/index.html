@@ -1053,6 +1053,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .playdate-countdown:empty{display:none}
 .product-review-widget>.review .recent-review-actions{margin-top:8px}
 @media(prefers-color-scheme:dark){.playdate-countdown{background:#573777;color:#fff0ff}}
+ .nursery-filter{flex-basis:100%;padding:8px 0;min-width:0;}
+ .feature-choices{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:7px}
+ .feature-choices label{display:inline-flex;align-items:center;gap:5px;font-size:.84rem;font-weight:600}
+ .feature-choices input[type=checkbox]{width:auto;margin:0;accent-color:#8b54c6;}
+ .facility-tags{display:flex;gap:5px;flex-wrap:wrap;list-style:none;padding:0;margin:8px 0;}
+ .facility-tags li{border:1px solid currentColor;border-radius:12px;padding:2px 7px;font-size:.72rem;}
+ .room-gallery{display:flex;gap:6px;margin:8px 0;}
+ .room-gallery a{flex:1;min-width:0;}
+ .room-gallery img{width:100%;height:64px;object-fit:cover;border-radius:8px;}
+ .pass-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:7px 0;}
+ .pass-price strong{font-size:1.35rem;color:#773cad;}
+ .pass-filter{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;}
+ .pass-filter input{width:105px;}
+ .listing-dialog #nurseryListingFields>label,.listing-dialog #passListingFields>label{display:grid;margin:6px 0;}
+ .listing-dialog #nurseryListingFields>label input,.listing-dialog #passListingFields>label input{width:100%;}
+ @media(prefers-color-scheme:dark){.pass-price strong{color:#e0bcff;}}
 </style>
 </head>
 <body>
@@ -1158,6 +1174,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
    <label>카테고리<select name="category" required></select></label>
    <label>세부 분류<select name="listing_subcategory" required disabled></select></label>
    <div id="listingRegion"><label>지역<select name="listing_region"><option>West</option><option>North</option><option>Central</option><option>East</option><option>South</option><option value="Unknown">기타 / 모름</option></select></label></div>
+   <fieldset id="nurseryListingFields" class="listing-age-bands" hidden disabled><legend>수유실 정보</legend>
+    <label>층<input name="extra_floor" maxlength="45" placeholder="예: B1"></label>
+    <label>찾아가는 길<input name="extra_directions" maxlength="180" placeholder="예: MRT 에스컬레이터 바로 왼쪽"></label>
+    <label>방문일 (선택)<input name="extra_visited" type="date"></label>
+    <p>직접 확인한 시설을 선택해 주세요.</p><div id="nurseryListingChoices" class="feature-choices"></div>
+    <label>특이사항<textarea name="nursery_notes" rows="2" maxlength="350" placeholder="예: 보호자 출입 안내, 유모차가 들어갈 수 있는지, 문 여는 방법"></textarea></label>
+   </fieldset>
+   <fieldset id="passListingFields" class="listing-age-bands" hidden disabled><legend>회원권 정보</legend>
+    <label>공시 가격 (SGD)<input type="number" name="extra_price" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="미확인 시 비워 두세요"></label>
+    <label>가격 기준<input name="extra_basis" maxlength="75" placeholder="예: 성인 1인, 가족 5인, 시작가"></label>
+    <label>유효기간<input name="extra_duration" maxlength="45" placeholder="예: 12개월"></label>
+    <label>이용 조건·특이사항<textarea name="pass_notes" rows="2" maxlength="350" placeholder="예: 거주지 요건, 예약, 제외일"></textarea></label>
+   </fieldset>
    <fieldset id="listingAgeBands" class="listing-age-bands" hidden disabled><legend>추천 월령대 (선택)</legend><div id="listingAgeChoices"></div></fieldset>
    <label id="listingStartingAge" hidden>추천 시작 월령 (선택)<select name="listing_min_month" disabled></select></label>
    <label id="listingNameLabel" for="listingName"></label><input id="listingName" name="title" minlength="2" maxlength="90" required>
@@ -1188,6 +1217,8 @@ const categories=[
 {id:'outing',name:'키즈카페 · 나들이',icon:'🛝',sub:'지도 · 지역 · 월령별 추천',desc:'아이와 가볼 만한 곳'},
 {id:'preschool',name:'어린이집 · 교육',icon:'🏫',sub:'유치원 · Infant Care · PG',desc:'입학 전 알아둘 것'},
 {id:'fruit',name:'월령별 과일',icon:'🍓',sub:'시작 시기 · 안전한 제공 방법',desc:'이유식 과일 가이드'},
+{id:'nursery',name:'🍼 쇼핑몰 수유실',icon:'🍼',sub:'몰별 · 층별 · 시설별',desc:'수유실과 가족화장실 찾기'},
+{id:'passes',name:'🎟️ 연간회원권 · 시즌패스',icon:'🎟️',sub:'지역별 · 가격별',desc:'가족 나들이 회원권 비교'},
 {id:'prep',name:'외출·여행 체크리스트',icon:'✅',sub:'외출 · 비행 · 여행',desc:'체크하면서 준비하는 짐 목록'},
 {id:'benefit',name:'부모급여 계산기',icon:'🧮',sub:'한국 방문 · 해외체류 · 수당',desc:'출입국 일정과 부모급여 계산'},
 {id:'living',name:'싱가포르 생활',icon:'🏡',sub:'비자 · 예방접종 · 헬퍼',desc:'실생활에 필요한 공식 안내'},
@@ -1197,7 +1228,7 @@ const navigationGroups=[
  {id:'shopping',name:'장보기 · 육아용품',icon:'🛍️',sub:'먹거리 · 육아용품 · 제품 비교',desc:'실사용 후기와 추천 제품을 한곳에서',tabs:['grocery','gear','compare']},
  {id:'health',name:'아기가 아플 때',icon:'🩺',sub:'병원 · 소아과 · 상비약',desc:'소아과와 약품 정보를 확인해 보세요',tabs:['clinic','medicine']},
  {id:'fruit',name:'월령별 과일',icon:'🍓',sub:'6M~24M · 손질법 · 주의사항',desc:'우리 아기의 월령별 과일 가이드',tabs:['fruit']},
- {id:'goingout',name:'아이와 외출',icon:'🌿',sub:'키즈카페 · 나들이 · 외출·여행 체크리스트',desc:'월령별 나들이 장소와 외출·여행 준비 체크리스트',tabs:['outing','prep']},
+ {id:'goingout',name:'아이와 외출',icon:'🌿',sub:'나들이 · 쇼핑몰 수유실 · 연간회원권',desc:'가볼 만한 곳, 쇼핑몰 수유실과 나들이 회원권을 찾아보세요',tabs:['outing','nursery','passes','prep']},
  {id:'preschool',name:'어린이집 · 교육',icon:'🏫',sub:'유치원 · Infant Care · PG',desc:'교육기관 가이드와 방문 후기',tabs:['preschool']},
  {id:'livinggroup',name:'싱가포르 생활',icon:'🏡',sub:'예방접종 · 생활 · 행정',desc:'싱가포르 생활과 육아 행정',tabs:['living']},
  {id:'benefit',name:'부모급여 계산기',icon:'🧮',sub:'출입국 일정 · 수급 예상액',desc:'부모급여를 바로 계산해 보세요',tabs:['benefit']},
@@ -1213,7 +1244,7 @@ function mountCats(){ $('#categories').innerHTML=navigationGroups.filter(g=>g.id
 function setGroupTab(childId,updateHash=true){
  const group=findNavigationGroup(childId);if(!group)return;
  const chosen=group.tabs.includes(childId)?childId:group.tabs[0];
- Object.assign(state,{category:chosen,group:group.id,sub:'전체',age:'all',outingMonth:null,region:'All',kind:'전체',search:'',rating:'전체'});
+ Object.assign(state,{category:chosen,group:group.id,sub:'전체',age:'all',outingMonth:null,region:'All',kind:'전체',search:'',rating:'전체',mall:'',facilities:[],maxPrice:''});
  $('#sectionTitle').textContent=group.name;
  $('#sectionDescription').textContent=group.desc;
  const tabs=$('#groupTabs');
@@ -1259,10 +1290,12 @@ function restoreNavigationFromUrl(){
 }
 window.addEventListener('popstate',restoreNavigationFromUrl);
 window.addEventListener('hashchange',restoreNavigationFromUrl);
-const LISTING_SUBCATEGORIES={"grocery":["치즈","요거트","분유","버터","떡뻥·간식","이유식 재료","생선·단백질","이유식·간편식","기타"],"gear":["기저귀","유모차","보습 로션·크림","이유식용품","목욕용품","놀이용품","위생·건강","기타"],"outing":["관람·체험","실내 놀이터","야외","식당"],"clinic":["소아과·병원","치과","기타 의료기관"],"medicine":["상비약","기타"],"preschool":["유치원 후기","Infant Care","Childcare","기타 교육"],"living":["예방접종","건강 가이드","어린이집","비자","도우미","기타 생활 정보"]};
-const RATED_LISTING_CATEGORIES=new Set(['grocery','gear','outing','clinic']);
+const LISTING_SUBCATEGORIES={"nursery":["수유실","가족화장실"],"passes":["연간회원권","시즌패스"],"grocery":["치즈","요거트","분유","버터","떡뻥·간식","이유식 재료","생선·단백질","이유식·간편식","기타"],"gear":["기저귀","유모차","보습 로션·크림","이유식용품","목욕용품","놀이용품","위생·건강","기타"],"outing":["관람·체험","실내 놀이터","야외","식당"],"clinic":["소아과·병원","치과","기타 의료기관"],"medicine":["상비약","기타"],"preschool":["유치원 후기","Infant Care","Childcare","기타 교육"],"living":["예방접종","건강 가이드","어린이집","비자","도우미","기타 생활 정보"]};
+const RATED_LISTING_CATEGORIES=new Set(['grocery','gear','outing','clinic','nursery','passes']);
+const isFamilyDirectory=category=>category==='nursery'||category==='passes';
+const NURSERY_FEATURES={'changing': '기저귀갈이대', 'water': '온·냉수 정수기', 'chair': '수유의자', 'sink': '세면대', 'private': '분리된 수유 공간', 'lock': '잠금장치', 'outlet': '콘센트', 'stroller': '유모차 공간', 'toilet': '유아 변기', 'child-seat': '유아 안전의자', 'auto-door': '자동문'};
 const CLINIC_REGIONS={All:'전체 지역',Central:'Central · 중부',West:'West · 서부',East:'East · 동부',North:'North · 북부',South:'South · 남부',Unknown:'기타 · 지역 미지정'};
-const LISTING_ITEM_NAMES={grocery:'제품',gear:'제품',clinic:'병원·의료기관',medicine:'약·상비약',outing:'장소',preschool:'교육기관',living:'생활 정보'};
+const LISTING_ITEM_NAMES={nursery:'수유실',passes:'회원권·패스',grocery:'제품',gear:'제품',clinic:'병원·의료기관',medicine:'약·상비약',outing:'장소',preschool:'교육기관',living:'생활 정보'};
 let authorToken;
 function authorHeaders(extra={}){
  if(!authorToken){
@@ -1274,7 +1307,7 @@ function authorHeaders(extra={}){
  return {...extra,'x-sgbg-author':authorToken};
 }
 const listingPhotoUrl=id=>'/api/listing-photos/'+encodeURIComponent(id);
-const listingImage=item=>item.has_photo?listingPhotoUrl(item.id):(item.link_photo_url||'');
+const listingImage=item=>item.has_photo?listingPhotoUrl(item.id):(item.listing_extra?.photos?.[0]||item.link_photo_url||'');
 let communityListings=[],recommendationPosts=[];
 function recommendationActions(item){
  const id=item.communityId||item.id;
@@ -1293,6 +1326,7 @@ async function deleteOwnRecommendation(button){
   if(state.category==='recommendations')await loadRecommendations();
   else if(Object.hasOwn(LISTING_SUBCATEGORIES,state.category)){
    if(!getSubset().some(item=>item.sub===state.sub))state.sub='전체';
+   if(state.mall&&!getSubset().some(item=>item.title===state.mall))state.mall='';
    render();
    refreshDirectory(state.category);
   }
@@ -1311,7 +1345,7 @@ function toCommunityListing(item){
   owned:Boolean(item.owned),photo:listingImage(item),uploadedPhoto:Boolean(item.has_photo),
   createdAt:item.created_at,helpfulCount:item.helpful_count||0,helped:Boolean(item.helped),
   age:item.listing_age||[],minAge:item.listing_min_month??null,
-  url:item.url,desc:'',review:item.reason,status:item.category==='outing'?'good':undefined,icon:item.category==='grocery'?'🛒':'🧸'};
+  url:item.url,extra:item.listing_extra||{},seed:Boolean(item.guide_seed),desc:item.guide_seed?item.reason:'',review:item.guide_seed?'':item.reason,status:item.category==='outing'?'good':undefined,icon:item.category==='nursery'?'🍼':item.category==='passes'?'🎟️':item.category==='grocery'?'🛒':'🧸'};
 }
 async function refreshDirectory(category){
  const request=++directoryRequest;
@@ -1327,7 +1361,7 @@ async function refreshDirectory(category){
   listingRatings=new Map(ratingResult.value.items.map(item=>[item.place_key,item]));
   listingRatingsReady=true;
  }
- if(state.category===category){renderSub();renderContent();}
+ if(state.category===category){if(category==='nursery')refreshMallOptions();renderSub();renderContent();}
 }
 function syncListingFields(form){
  const category=form.elements.namedItem('category').value;
@@ -1340,16 +1374,20 @@ function syncListingFields(form){
   if(options.includes(current))sub.value=current;
  }
  const region=form.elements.namedItem('listing_region');
- region.disabled=!['outing','clinic'].includes(category);
+ region.disabled=!['outing','clinic'].includes(category)&&!isFamilyDirectory(category);
+ for(const [id,kind] of [['nurseryListingFields','nursery'],['passListingFields','passes']]){
+  const fields=$('#'+id);
+  fields.hidden=fields.disabled=category!==kind;
+ }
  $('#listingRegion').hidden=region.disabled;
  region.value=category===state.category&&state.region!=='All'?state.region:'Unknown';
  const ageBands=$('#listingAgeBands');
- ageBands.hidden=!category||category==='outing';
+ ageBands.hidden=!category||category==='outing'||isFamilyDirectory(category);
  ageBands.disabled=ageBands.hidden;
  const startingAge=$('#listingStartingAge');
  startingAge.hidden=category!=='outing';
  form.elements.namedItem('listing_min_month').disabled=startingAge.hidden;
- $('#listingNameLabel').textContent=category==='living'?'정보 제목':(LISTING_ITEM_NAMES[category]||'제품·장소')+' 이름';
+ $('#listingNameLabel').textContent=category==='nursery'?'쇼핑몰 이름':category==='passes'?'장소와 회원권 이름':category==='living'?'정보 제목':(LISTING_ITEM_NAMES[category]||'제품·장소')+' 이름';
 }
 function openListingDialog(category='',entry=null){
  const dialog=$('#listingDialog'),form=$('#listingForm');
@@ -1365,6 +1403,12 @@ function openListingDialog(category='',entry=null){
   const values={title:entry.title,url:entry.url,nickname:entry.nickname,reason:entry.reason??entry.review,
    listing_subcategory:entry.listing_subcategory||entry.sub,listing_region:entry.listing_region||entry.region};
   for(const [name,value] of Object.entries(values))if(value!=null)form.elements.namedItem(name).value=value;
+  const extra=entry.listing_extra||entry.extra||{};
+  for(const name of ['floor','directions','visited','price','basis','duration']){
+   form.elements.namedItem('extra_'+name).value=extra[name]??'';
+  }
+  form.elements.namedItem(category==='nursery'?'nursery_notes':'pass_notes').value=extra.notes||'';
+  form.querySelectorAll('[name="extra_features"]').forEach(input=>input.checked=(extra.features||[]).includes(input.value));
   const ages=entry.listing_age||entry.age||[];
   form.querySelectorAll('[name="listing_age"]').forEach(input=>input.checked=ages.includes(input.value));
   form.elements.namedItem('listing_min_month').value=entry.listing_min_month??entry.minAge??'';
@@ -1382,6 +1426,7 @@ function initListingDialog(){
  const category=form.elements.namedItem('category');
  category.replaceChildren(new Option('카테고리 선택',''),...REC_CATEGORIES.map(([id,name])=>new Option(name,id)));
  category.onchange=()=>syncListingFields(form);
+ $('#nurseryListingChoices').innerHTML=Object.entries(NURSERY_FEATURES).map(([id,label])=>'<label><input type="checkbox" name="extra_features" value="'+e(id)+'"> '+e(label)+'</label>').join('');
  $('#listingAgeChoices').innerHTML=LISTING_AGE_BANDS.map(age=>'<label><input type="checkbox" name="listing_age" value="'+age+'"> '+labels[age]+'</label>').join('');
  form.elements.namedItem('listing_min_month').replaceChildren(new Option('월령 미지정',''),...Array.from({length:49},(_,month)=>new Option(month+'개월 이상',String(month))));
  form.onsubmit=async event=>{
@@ -1392,6 +1437,13 @@ function initListingDialog(){
   values.category=category.value;
   if(values.category==='outing')values.listing_min_month=values.listing_min_month===''?null:Number(values.listing_min_month);
   else values.listing_age=fields.getAll('listing_age');
+  if(values.category==='nursery'){
+   values.listing_extra={floor:values.extra_floor,directions:values.extra_directions,visited:values.extra_visited,features:fields.getAll('extra_features'),notes:values.nursery_notes};
+  }
+  if(values.category==='passes'){
+   values.listing_extra={price:values.extra_price===''?null:Number(values.extra_price),basis:values.extra_basis,duration:values.extra_duration,notes:values.pass_notes};
+  }
+  for(const name of Object.keys(values))if(name.startsWith('extra_')||name==='pass_notes'||name==='nursery_notes')delete values[name];
   const id=form.dataset.editId;
   const file=values.photoFile;
   delete values.photoFile;
@@ -1418,7 +1470,7 @@ function initListingDialog(){
    else refreshDirectory(entry.category);
    const outing=entry.category==='outing';
    Object.assign(state,{age:'all',search:entry.title,sub:outing?'전체':entry.sub,kind:outing?entry.kind:'전체',
-    region:outing||entry.category==='clinic'?entry.region:'All',outingMonth:null,rating:'전체'});
+    region:outing||entry.category==='clinic'||isFamilyDirectory(entry.category)?entry.region:'All',outingMonth:null,rating:'전체',mall:'',facilities:[],maxPrice:''});
    render();
    const feedback=$('#listingFeedback');
    feedback.textContent=entry.title+(id?' 항목을 수정했습니다.':' 항목이 이 카테고리에 등록됐습니다.');
@@ -1470,27 +1522,43 @@ async function saveListingRating(button){
 }
 function getSubset(){return [...DATA.records,...communityListings].filter(x=>x.category===state.category)}
 function ageMatch(x){if(x.category==='outing')return state.outingMonth===null||(x.minAge!=null&&x.minAge<=state.outingMonth);if(state.age==='all'||state.age==='parents')return true;return (x.age||[]).includes(state.age)}
-const SEARCH_CATEGORY_NAMES={"clinic":["병원","소아과","병원 소아과","의료기관","clinic","hospital"],"grocery":["장보기","로컬 장보기","먹거리"],"gear":["육아용품","육아 용품"],"medicine":["약","상비약","약 상비약"],"outing":["나들이","키즈카페","가볼만한 곳","가볼 만한 곳","아이와 외출"],"preschool":["어린이집","교육","어린이집 교육"],"living":["생활 정보","싱가포르 생활"]};
+const SEARCH_CATEGORY_NAMES={"nursery":["수유실","쇼핑몰 수유실","기저귀갈이대","nursing room"],"passes":["연간회원권","연간 회원권","시즌패스","시즌 패스","annual pass"],"clinic":["병원","소아과","병원 소아과","의료기관","clinic","hospital"],"grocery":["장보기","로컬 장보기","먹거리"],"gear":["육아용품","육아 용품"],"medicine":["약","상비약","약 상비약"],"outing":["나들이","키즈카페","가볼만한 곳","가볼 만한 곳","아이와 외출"],"preschool":["어린이집","교육","어린이집 교육"],"living":["생활 정보","싱가포르 생활"]};
 function matchesDirectorySearch(item,query){
  const category=Object.keys(SEARCH_CATEGORY_NAMES).find(key=>SEARCH_CATEGORY_NAMES[key].includes(query));
  return category?item.category===category:[item.title,item.sub,item.kind,item.address,item.clinicArea].some(value=>String(value||'').toLocaleLowerCase().includes(query));
 }
-function filterRecords(){return getSubset().filter(x=>{return (state.sub==='전체'||x.sub===state.sub)&&ageMatch(x)&&(state.region==='All'||x.region===state.region)&&(state.kind==='전체'||x.kind===state.kind)&&(state.rating==='전체'||x.status===state.rating)&&(!state.search||matchesDirectorySearch(x,state.search.trim().toLocaleLowerCase()))}).sort((a,b)=>Number(Boolean(b.photo))-Number(Boolean(a.photo)))}
+function filterRecords(){return getSubset().filter(x=>{return (state.sub==='전체'||x.sub===state.sub)&&ageMatch(x)&&(state.region==='All'||x.region===state.region)&&(!state.mall||x.title===state.mall)&&(!state.facilities?.length||state.facilities.every(id=>x.extra?.features?.includes(id)))&&(state.category!=='passes'||!state.maxPrice||(x.extra?.price!=null&&x.extra.price<=Number(state.maxPrice)))&&(state.kind==='전체'||x.kind===state.kind)&&(state.rating==='전체'||x.status===state.rating)&&(!state.search||matchesDirectorySearch(x,state.search.trim().toLocaleLowerCase()))}).sort((a,b)=>Number(Boolean(b.photo))-Number(Boolean(a.photo)))}
 function imageMarkup(x){return x.photo?`<img src="${e(x.photo)}" alt="${e(x.title)} 제품 또는 장소 사진" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback" style="display:none">${x.icon||'🧸'}<span>이미지 준비 중</span></div>`:`<div class="fallback">${x.icon||'🧸'}<span>이미지 준비 중</span></div>`}
 
-function reviewBody(item){
+function reviewBody(item,showHelpful=true){
  let details='',reaction='';
  if(item.communityId){
   const date=new Date(item.createdAt||'');
   const dateLabel=Number.isNaN(date.getTime())?'':new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
   const time=dateLabel?'<time class="review-fold-date" datetime="'+e(item.createdAt)+'">'+e(dateLabel)+'</time>':'';
   details='<div class="review-fold-meta"><strong class="review-fold-author">'+e(item.nickname||'익명')+'</strong>'+time+'</div>';
-  reaction=helpfulButton(item.communityId,item.helpfulCount,item.helped,true);
+  if(showHelpful)reaction=helpfulButton(item.communityId,item.helpfulCount,item.helped,true);
  }
  return '<div class="review">'+details+'<div class="review-fold-text">'+e(item.review)+'</div>'+reaction+'</div>';
 }
 function reviewFold(item,label){
  return item.review?'<details class="review-fold"><summary>'+e(label)+'</summary>'+reviewBody(item)+'</details>':'';
+}
+function familyDirectoryDetails(x){
+ const info=x.extra||{};
+ const labels=(info.features||[]).map(id=>NURSERY_FEATURES[id]).filter(Boolean);
+ const floors=[info.floor,info.directions].filter(Boolean).join(' · ');
+ const price=info.price==null?'가격 미확인':'S$'+new Intl.NumberFormat('en-SG',{maximumFractionDigits:2}).format(info.price);
+ const comparison=[info.basis,info.duration].filter(Boolean).join(' · ');
+ const photos=info.photos||[];
+ const gallery=photos.length>1?'<div class="room-gallery">'+photos.map((src,i)=>'<a href="'+e(src)+'" target="_blank" rel="noopener noreferrer" aria-label="사진 '+(i+1)+' 크게 보기"><img src="'+e(src)+'" alt="수유실 사진 '+(i+1)+'" referrerpolicy="no-referrer" loading="lazy"></a>').join('')+'</div>':'';
+ const credit=info.photoCredit?(info.photoPage?'<a class="official-photo-note" href="'+e(info.photoPage)+'" target="_blank" rel="noopener noreferrer">'+e(info.photoCredit)+' ↗</a>':'<small class="official-photo-note">'+e(info.photoCredit)+'</small>'):'';
+ return (x.category==='passes'?'<div class="pass-price"><strong>'+e(price)+'</strong>'+(comparison?' <span>'+e(comparison)+'</span>':'')+'</div>':'')
+  +(floors?'<p class="room-directions"><strong>'+e(floors)+'</strong></p>':'')
+  +(labels.length?'<ul class="facility-tags">'+labels.map(label=>'<li>'+e(label)+'</li>').join('')+'</ul>':'')
+  +(info.visited?'<small>방문일 '+e(info.visited)+'</small>':'')
+  +(info.notes?'<div class="note">'+e(info.notes)+'</div>':'')+gallery+credit
+  +(x.communityId?helpfulButton(x.communityId,x.helpfulCount,x.helped,true):'');
 }
 function cardHTML(x){
  const badge=x.status==='bad'?'비추천':x.status==='good'?'추천':'';
@@ -1500,17 +1568,19 @@ function cardHTML(x){
  const visual=x.category==='living'&&!x.photo?'':'<div class="visual">'+imageMarkup(x)+(badge?'<span class="flag '+(x.status==='bad'?'bad':'')+'">'+badge+'</span>':'')+'</div>';
  const photoSource=x.photoCaption?'<small class="official-photo-note">'+e(x.photoCaption)+'</small>':'';
  const description=x.desc?'<p>'+e(x.desc)+'</p>':'';
- const canReview=['grocery','gear','medicine','clinic'].includes(x.category);
+ const family=isFamilyDirectory(x.category);
+ const reviewTitle=family?'listing:'+x.communityId:x.title;
+ const canReview=family||['grocery','gear','medicine','clinic'].includes(x.category);
  const review=canReview?'':reviewFold(x,'이용 후기 보기');
- const clinic=x.category==='clinic';
+ const clinic=x.category==='clinic'||family;
  const clinicArea=clinic?'<div class="clinic-card-area">📍 '+e(x.clinicArea||CLINIC_REGIONS[x.region]||CLINIC_REGIONS.Unknown)+'</div>':'';
- const reviewMeter=canReview?'<span class="review-meter review-meter-empty" data-category="'+e(x.category)+'" data-title="'+e(x.title)+'">'+e(summaryLine(x.category,x.title))+'</span>':'';
+ const reviewMeter=canReview?'<span class="review-meter review-meter-empty" data-category="'+e(x.category)+'" data-title="'+e(reviewTitle)+'">'+e(summaryLine(x.category,reviewTitle))+'</span>':'';
  const warning=x.warning&&x.category==='medicine'?'<div class="note">'+e(x.warning)+'</div>':'';
- const link=x.url?'<a class="go" href="'+e(x.url)+'" target="_blank" rel="noopener noreferrer">'+(x.communityId?'추천 링크':x.category==='living'?'공식 상세 안내':'제품·상세 정보')+' ↗</a>':'';
+ const link=x.url?'<a class="go" href="'+e(x.url)+'" target="_blank" rel="noopener noreferrer">'+(x.seed?'출처·이용 안내':x.communityId?'추천 링크':x.category==='living'?'공식 상세 안내':'제품·상세 정보')+' ↗</a>':'';
  const productReviews=canReview?
- '<details class="product-review-widget" data-category="'+e(x.category)+'" data-title="'+e(x.title)+'">'
+ '<details class="product-review-widget" data-category="'+e(x.category)+'" data-title="'+e(reviewTitle)+'">'
  +'<summary>💬 '+(clinic?'방문 후기 보기':'이용 후기 보기')+' · 후기 남기기</summary>'
- +(x.review?reviewBody(x):'')
+ +(x.review?reviewBody(x,!family):'')
  +'<div class="product-review-inner"><div class="product-review-feed" aria-live="polite">후기를 불러오는 중입니다…</div>'
  +'<form class="product-review-form"><label>닉네임 (선택)<input name="nickname" maxlength="24" placeholder="익명"></label>'
  +'<label>'+(clinic?'방문 경험':'사용 경험')+'<select name="sentiment"><option value="good">만족해요</option><option value="neutral">보통이에요</option><option value="bad">아쉬워요</option></select></label>'
@@ -1521,22 +1591,45 @@ function cardHTML(x){
  +'<button type="submit">후기 등록</button><span class="product-review-status" aria-live="polite"></span></form>'
  +'<small class="product-review-privacy">후기는 다른 방문자에게 공개됩니다. 아이 이름이나 개인정보는 작성하지 마세요.</small></div></details>':'';
 
- return '<article class="product '+(x.category==='living'&&!x.photo?'living-text-only':'')+'">'+visual+'<div class="product-body">'+top+'<h3>'+e(x.title)+'</h3>'+clinicArea+description+warning+reviewMeter+listingRatingHTML(x)+photoSource+review+productReviews+link+recommendationActions(x)+'</div></article>';
+ return '<article class="product '+(x.category==='living'&&!x.photo?'living-text-only':'')+'">'+visual+'<div class="product-body">'+top+'<h3>'+e(x.title)+'</h3>'+clinicArea+description+(family?familyDirectoryDetails(x):'')+warning+reviewMeter+listingRatingHTML(x)+photoSource+review+productReviews+link+recommendationActions(x)+'</div></article>';
 }
 
 
+function refreshMallOptions(){
+ const select=$('#mallFilter');
+ if(!select)return;
+ const malls=[...new Set(getSubset().map(item=>item.title))].sort((a,b)=>a.localeCompare(b));
+ select.replaceChildren(new Option('전체 쇼핑몰',''),...malls.map(mall=>new Option(mall,mall)));
+ select.value=state.mall||'';
+}
 function renderToolbar(){
  const c=state.category;let bits=['<input id="search" class="search" type="search" placeholder="이 카테고리에서 검색" aria-label="검색">'];
  if(['grocery','gear','clinic','preschool','medicine'].includes(c))
    bits.push('<select id="age" aria-label="월령">'+Object.entries(labels).map(([v,n])=>'<option value="'+v+'" '+(state.age===v?'selected':'')+'>'+n+'</option>').join('')+'</select>');
  if(c==='outing')
    bits.push('<select id="rating" aria-label="추천/비추천"><option value="전체">추천 · 비추천 모두</option><option value="good" '+(state.rating==='good'?'selected':'')+'>추천 장소</option><option value="bad" '+(state.rating==='bad'?'selected':'')+'>비추천 후기</option></select>');
- if(c==='clinic'){
+ if(c==='clinic'||isFamilyDirectory(c)){
   const options=Object.entries(CLINIC_REGIONS).map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('');
-  bits.push('<select id="clinicRegion" aria-label="병원 지역">'+options+'</select>');
+  bits.push('<select id="clinicRegion" aria-label="지역 선택">'+options+'</select>');
+ }
+ if(c==='nursery'){
+  bits.push('<select id="mallFilter" aria-label="쇼핑몰 선택"></select>');
+  bits.push('<div class="nursery-filter"><strong>시설 필터</strong><div class="feature-choices">'
+   +Object.entries(NURSERY_FEATURES).map(([id,label])=>'<label><input type="checkbox" value="'+e(id)+'" '+(state.facilities.includes(id)?'checked':'')+'> '+e(label)+'</label>').join('')+'</div></div>');
+ }
+ if(c==='passes'){
+  bits.push('<label class="pass-filter">최대 가격 (S$)<input id="passPriceFilter" type="number" min="0" step="0.01" inputmode="decimal" placeholder="금액 입력"></label>');
  }
  if(Object.hasOwn(LISTING_SUBCATEGORIES,c))bits.push('<button type="button" id="addListingButton">+ '+LISTING_ITEM_NAMES[c]+' 추가</button>');
  $('#toolbar').innerHTML=bits.join('');
+ const mall=$('#mallFilter');
+ if(mall){refreshMallOptions();mall.onchange=()=>{state.mall=mall.value;renderContent();};}
+ document.querySelectorAll('.nursery-filter input').forEach(input=>input.onchange=()=>{
+  state.facilities=[...document.querySelectorAll('.nursery-filter input:checked')].map(choice=>choice.value);
+  renderContent();
+ });
+ const price=$('#passPriceFilter');
+ if(price){price.value=state.maxPrice;price.oninput=()=>{state.maxPrice=price.validity.valid?price.value:'';renderContent();};}
  const add=$('#addListingButton');if(add)add.onclick=()=>openListingDialog(c);
  const search=$('#search');if(search){search.value=state.search;search.oninput=ev=>{state.search=ev.target.value;renderContent()}}
  const age=$('#age');if(age)age.onchange=ev=>{state.age=ev.target.value;renderContent()};
@@ -1567,7 +1660,7 @@ function clinicCards(items){
   return group.length?'<h3 class="clinic-region-heading">'+e(label)+'</h3>'+group.map(cardHTML).join(''):'';
  }).join('');
 }
-function renderContent(){const cat=state.category;$('#prepPanel').classList.toggle('hide',cat!=='prep');$('#benefitPanel').classList.toggle('hide',cat!=='benefit');$('#recPanel').classList.toggle('hide',cat!=='recommendations');$('#playdatePanel').classList.toggle('hide',cat!=='playdate');$('#comparePanel').classList.toggle('hide',cat!=='compare');$('#outings').classList.toggle('hide',cat!=='outing');$('#fruits').classList.toggle('hide',cat!=='fruit');$('#cards').classList.toggle('hide',['outing','fruit','prep','benefit','recommendations','playdate','compare'].includes(cat));$('#toolbar').classList.toggle('hide',['prep','benefit','fruit','recommendations','playdate','compare'].includes(cat));if(cat==='prep'){renderPrep();$('#disclaimer').textContent='';return}if(cat==='benefit'){renderBenefit();$('#disclaimer').textContent='';return}if(cat==='recommendations'){renderRecommendations();$('#disclaimer').textContent='';return}if(cat==='playdate'){renderPlaydates();$('#disclaimer').textContent='';return}if(cat==='compare'){renderComparison();$('#disclaimer').textContent='';return}if(cat==='outing'){renderPlaces();return}if(cat==='fruit'){renderFruits();return}const arr=filterRecords();if(cat==='preschool'){const reviews=arr.filter(x=>x.sub!=='유치원 가이드');$('#cards').innerHTML=`<div class="preschool-guide"><div class="preschool-heading"><span class="preschool-badge">PRESCHOOL GUIDE</span><h3>🏫 싱가포르 유치원 가이드</h3><p>우리 아이에게 맞는 어린이집을 찾는 첫 단계</p></div><div class="guide-steps"><div><b>Infant Care</b><small>약 2~18개월</small></div><div><b>Playgroup</b><small>약 18개월~2세</small></div><div><b>N1 · N2</b><small>3~4세</small></div><div><b>K1 · K2</b><small>5~6세</small></div></div><p>지점별 교사 구성·언어·식단·대기 기간·입학비를 비교해 보세요.</p><h3>부모들이 남긴 유치원 후기</h3></div>`+reviews.map(cardHTML).join('')+addListingTile(cat);return;}$('#cards').innerHTML=(arr.length?(cat==='clinic'?clinicCards(arr):arr.map(cardHTML).join('')):'<div class="empty">조건에 맞는 정보가 없어요. 필터를 바꿔보세요.</div>')+addListingTile(cat);$('#disclaimer').textContent=cat==='medicine'?'의약품의 실제 허가 연령·농도·사용량은 약사 또는 의료진에게 확인해 주세요.':cat==='living'?'신청 조건과 규정은 변경될 수 있으므로 연결된 정부 기관의 최신 안내를 확인해 주세요.':'방문 후기와 제품 사용감은 개인에 따라 다를 수 있습니다.';}
+function renderContent(){const cat=state.category;$('#prepPanel').classList.toggle('hide',cat!=='prep');$('#benefitPanel').classList.toggle('hide',cat!=='benefit');$('#recPanel').classList.toggle('hide',cat!=='recommendations');$('#playdatePanel').classList.toggle('hide',cat!=='playdate');$('#comparePanel').classList.toggle('hide',cat!=='compare');$('#outings').classList.toggle('hide',cat!=='outing');$('#fruits').classList.toggle('hide',cat!=='fruit');$('#cards').classList.toggle('hide',['outing','fruit','prep','benefit','recommendations','playdate','compare'].includes(cat));$('#toolbar').classList.toggle('hide',['prep','benefit','fruit','recommendations','playdate','compare'].includes(cat));if(cat==='prep'){renderPrep();$('#disclaimer').textContent='';return}if(cat==='benefit'){renderBenefit();$('#disclaimer').textContent='';return}if(cat==='recommendations'){renderRecommendations();$('#disclaimer').textContent='';return}if(cat==='playdate'){renderPlaydates();$('#disclaimer').textContent='';return}if(cat==='compare'){renderComparison();$('#disclaimer').textContent='';return}if(cat==='outing'){renderPlaces();return}if(cat==='fruit'){renderFruits();return}const arr=filterRecords();if(cat==='preschool'){const reviews=arr.filter(x=>x.sub!=='유치원 가이드');$('#cards').innerHTML=`<div class="preschool-guide"><div class="preschool-heading"><span class="preschool-badge">PRESCHOOL GUIDE</span><h3>🏫 싱가포르 유치원 가이드</h3><p>우리 아이에게 맞는 어린이집을 찾는 첫 단계</p></div><div class="guide-steps"><div><b>Infant Care</b><small>약 2~18개월</small></div><div><b>Playgroup</b><small>약 18개월~2세</small></div><div><b>N1 · N2</b><small>3~4세</small></div><div><b>K1 · K2</b><small>5~6세</small></div></div><p>지점별 교사 구성·언어·식단·대기 기간·입학비를 비교해 보세요.</p><h3>부모들이 남긴 유치원 후기</h3></div>`+reviews.map(cardHTML).join('')+addListingTile(cat);return;}$('#cards').innerHTML=(arr.length?(cat==='clinic'?clinicCards(arr):arr.map(cardHTML).join('')):'<div class="empty">조건에 맞는 정보가 없어요. 필터를 바꿔보세요.</div>')+addListingTile(cat);$('#disclaimer').textContent=cat==='passes'?'가격 필터는 카드에 표시된 기준가를 사용합니다. 1인권·가족권, 대상 연령과 방문 조건은 구매 전 공식 안내에서 확인해 주세요.':cat==='nursery'?'시설 필터는 표시된 시설을 모두 갖춘 곳을 보여줘요. 같은 몰에서도 층마다 시설이 다를 수 있습니다.':cat==='medicine'?'의약품의 실제 허가 연령·농도·사용량은 약사 또는 의료진에게 확인해 주세요.':cat==='living'?'신청 조건과 규정은 변경될 수 있으므로 연결된 정부 기관의 최신 안내를 확인해 주세요.':'방문 후기와 제품 사용감은 개인에 따라 다를 수 있습니다.';}
 function oldRenderFruits(){const max={'all':90,'parents':90,'0-6m':5,'6-12m':11,'12-24m':23,'24m+':90}[state.age];const arr=DATA.fruit.filter(x=>x.minAge<=max&&(x.title+x.text+x.fruit.join(' ')).toLowerCase().includes(state.search.toLowerCase()));$('#fruits').innerHTML=arr.map(x=>`<div class="fruit"><h3>${e(x.title)}</h3><div class="icons">${x.fruit.map(f=>`<span title="${e(f)}">${e(f.split(' ')[0])}</span>`).join('')}</div><p>${e(x.fruit.map(f=>f.split(' ').slice(1).join(' ')).join(' · '))}</p><p>${e(x.text)}</p></div>`).join('')||'<div class="empty">해당 월령의 과일 정보가 없어요.</div>';$('#disclaimer').textContent='특정 과일별로 절대적인 시작 월령이 정해져 있지는 않습니다. 이유식 준비 상태와 질식 위험에 맞춰 제공하세요.';}
 
 function renderPlaces(){
@@ -1674,7 +1767,7 @@ function renderPrep(){let saved=prepSaved(),items=PREP_GROUPS[prepSelected];$('#
 function renderBenefit(){
  $('#benefitPanel').innerHTML='<div class="benefit-card"><h3>🇰🇷 부모급여 계산기</h3><p>출생월과 출입국 날짜를 입력하면 월별 수급 예상과 입국 일정 계산을 바로 확인할 수 있어요.</p><iframe title="부모급여 계산기" src="./planner/" class="planner-frame" loading="lazy"></iframe><small>계산 결과는 예상치입니다. 실제 지급 여부는 담당 기관에 확인해 주세요. 온라인 동기화 기능은 제공하지 않습니다.</small></div>';
 }
-const REC_CATEGORIES=[["grocery","로컬 장보기"],["gear","육아용품"],["clinic","병원·소아과"],["medicine","약·상비약"],["outing","키즈카페·나들이"],["preschool","어린이집·교육"],["living","싱가포르 생활"]];
+const REC_CATEGORIES=[["grocery","로컬 장보기"],["gear","육아용품"],["clinic","병원·소아과"],["medicine","약·상비약"],["outing","키즈카페·나들이"],["nursery","쇼핑몰 수유실"],["passes","연간회원권·시즌패스"],["preschool","어린이집·교육"],["living","싱가포르 생활"]];
 
 let adminDeleteMode=false;
 async function renderRecommendations(){

@@ -1,6 +1,8 @@
 // Cloudflare Pages advanced worker, with a D1 binding named DB.
-const CATEGORIES=new Set(["grocery","clinic","medicine","gear","outing","preschool","fruit","living","prep"]);
-const LISTING_SUBCATEGORIES={"grocery":["치즈","요거트","분유","버터","떡뻥·간식","이유식 재료","생선·단백질","이유식·간편식","기타"],"gear":["기저귀","유모차","보습 로션·크림","이유식용품","목욕용품","놀이용품","위생·건강","기타"],"outing":["관람·체험","실내 놀이터","야외","식당"],"clinic":["소아과·병원","치과","기타 의료기관"],"medicine":["상비약","기타"],"preschool":["유치원 후기","Infant Care","Childcare","기타 교육"],"living":["예방접종","건강 가이드","어린이집","비자","도우미","기타 생활 정보"]};
+const CATEGORIES=new Set(["grocery","clinic","medicine","gear","outing","preschool","fruit","living","prep","nursery","passes"]);
+const LISTING_SUBCATEGORIES={"nursery":["수유실","가족화장실"],"passes":["연간회원권","시즌패스"],"grocery":["치즈","요거트","분유","버터","떡뻥·간식","이유식 재료","생선·단백질","이유식·간편식","기타"],"gear":["기저귀","유모차","보습 로션·크림","이유식용품","목욕용품","놀이용품","위생·건강","기타"],"outing":["관람·체험","실내 놀이터","야외","식당"],"clinic":["소아과·병원","치과","기타 의료기관"],"medicine":["상비약","기타"],"preschool":["유치원 후기","Infant Care","Childcare","기타 교육"],"living":["예방접종","건강 가이드","어린이집","비자","도우미","기타 생활 정보"]};
+const isFamilyDirectory=category=>category==="nursery"||category==="passes";
+const NURSERY_FEATURES=new Set(['changing', 'water', 'chair', 'sink', 'private', 'lock', 'outlet', 'stroller', 'toilet', 'child-seat', 'auto-door']);
 const LISTING_REGIONS=new Set(["West","North","Central","East","South","Unknown"]);
 const LISTING_AGE_BANDS=new Set(["0-6m","6-12m","12-24m","24m+"]);
 const CURATED_LISTINGS=new Set(["grocery:Organic Valley Baby Swiss","grocery:Arla Natural Mozzarella Block 200g","grocery:Tamar Valley Greek Style Yoghurt","grocery:Jalna Greek Yoghurt","grocery:Lurpak Unsalted Butter 250g","grocery:질마재 유기농 현미귀리 스틱","gear:Nosiboo Pro 콧물흡입기","gear:MamyPoko Air Fit Marshmallow 팬티","gear:하기스 네이처메이드","gear:하기스 네이처메이드 오버나이트","gear:Pampers Premium Care","gear:Rascal + Friends 밤기저귀","gear:Merries Premium","gear:Doona","gear:Bugaboo Dragonfly","gear:Stokke YOYO3","gear:Silver Cross Dune","outing:Singapore Oceanarium","outing:Curiosity Cove","outing:Exploria","outing:National Gallery Singapore","outing:Children’s Museum Singapore","outing:Jacob Ballas Children’s Garden","outing:Kiztopia @ Jewel Changi","outing:Kiztopia @ New Bahru","outing:Paragon 실내 미끄럼틀 (Paragon Junior)","outing:HomeTeamNS T-Play @ Bukit Batok","outing:Marché @ 313 Somerset","outing:Marché @ VivoCity","outing:Amazonia @ Great World","outing:T-Play · 지점 미확인 후기","grocery:Fassler Sashimi Grade Salmon Portion Skinless (3pcs)","gear:Cetaphil Baby Daily Lotion","gear:Mustela Hydra Bébé Body Lotion","gear:ATOPALM MLE Cream","gear:Physiogel Calming Relief A.I. Cream","gear:Aveeno Baby Daily Moisture Lotion","gear:Richell Hinyari Shinai Bath Chair R","gear:Sudocrem Antiseptic Healing Cream","gear:Konny Bib Muslin Bandana","grocery:맘마밀 실온 이유식","gear:ATOPALM MLE Lotion","gear:Physiogel Soothing Care A.I. Cream","gear:ZEROID Intensive Oint-Cream","gear:Richell Soft Baby Chair","gear:Shnuggle Baby Bath","grocery:Aptamil Gold+ Infant Milk Formula Stage 1 900g","grocery:Nestlé NAN OPTIPRO Stage 1 800g","grocery:Abbott Similac Infant Milk Formula Stage 1 850g","clinic:KKH","clinic:NUH","clinic:Aglow @ United Square","clinic:Kinder Clinic (Paragon / Mount E Novena)"]);
@@ -149,6 +151,82 @@ function listingPhotoError(photo,consent){
   }catch{}
   return reply({error:"지원하지 않는 사진입니다."},415);
 }
+const JEWEL_PHOTOS=["https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZCor6VbhcegPJb7sWSapy4goM9910ZtMd8Y6mB2DCMKyCRXFarIHSv_I6VMeALbh6YyW6bqHBVefbKRUUQdftR310ISLBkuSE7UDTHFOxXV5oQP_bqB_YDKyUw8jM7P1FjePWpAFiUWF3/s800/jewelnursingroom2.jpg", "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0wt3VG3wS_FW_9XMzxGyx5UY_vQ_JANDpfLB8sT0ZerN1kEJ65TYKNnEPZcM3RZxsaJnZlX3MSefUNAKuT1yMEPRAVxiJL9dsLaLEmzfOYOw9OT6CyyC4Q2HsiLUwKTVOpTC-zMENlw_t/s800/jewelnursingroom3.jpg", "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiL2eQi0yM-FeT-dYMwoWfFtTc_1cldhkNdG_EmYqFpeJmykcqhp46Tk2k34shuKeAcw0NJOTUiGzsjblHZRh3IcvhWM8zv28qAb0Xm3gJjF-tBEUyZxwSUitWCp0Rx7KnXHGFEieafKhyY/s800/jewelnursingroom4.jpg"];
+const ROOM_PHOTOS="https://www.littledayout.com/wp-content/uploads/";
+const ROOM_GUIDES="https://www.littledayout.com/";
+const FAMILY_SEEDS=[
+  ["101","nursery","The Woodleigh Mall","Central","수유실","https://thewoodleighmall.com/visit",
+    "공식 안내에는 B1, L1, L2에 수유실이 표시돼요. 아래 사진과 길 안내는 B1의 가족화장실형 공간입니다.",
+    {floor:"B1",directions:"Woodleigh MRT에서 나와 몰 에스컬레이터를 타고 올라오자마자 바로 왼쪽",
+      features:["changing","sink","toilet","child-seat","auto-door"],
+      notes:"사진에서 유아 변기와 벽걸이 유아 안전의자를 확인할 수 있어요. 정수기와 수유의자는 B1 사진에서 확인되지 않았어요.",
+      photos:["/woodleigh-changing.jpg","/woodleigh-entrance.jpg","/woodleigh-sinks.jpg"],photoCredit:"Woodleigh Mall B1 현장 사진 · 이용자 제공"}],
+  ["102","nursery","City Square Mall","Central","수유실","https://www.citysquaremall.com.sg/about-us/the-mall/amenities/",
+    "몰 안내 기준 B1과 L2 화장실 옆에 베이비 케어룸이 있어요.",
+    {floor:"B1 · L2",directions:"각 층 화장실 옆",features:["changing"],
+      notes:"이용자 메모: 방문 당시 기저귀갈이대 쪽에 에어컨 바람이 나오지 않았고, 공간이 좁아 이용하기 불편하게 느껴졌어요.",
+      photos:[ROOM_PHOTOS+"e02-city-square-mall.jpg"],photoCredit:"예전 방문 사진 · Little Day Out",photoPage:ROOM_GUIDES+"city-square-mall-nursing-room/"}],
+  ["103","nursery","Velocity @ Novena Square","Central","수유실",ROOM_GUIDES+"velocity-novena-square-nursing-room/",
+    "L2에 기저귀를 갈 수 있는 공간과 잠글 수 있는 별도 수유실이 소개돼 있어요.",
+    {floor:"L2",features:["changing","water","chair","sink","private","lock","outlet"],
+      notes:"노비나 방문 메모는 Velocity에 우선 정리했어요. 시설과 사진은 2019년 현장 가이드 기준이에요.",
+      photos:[ROOM_PHOTOS+"01-Velocity-Nursing-Room.jpg",ROOM_PHOTOS+"02-Velocity-Nursing-Room.jpg"],photoCredit:"2019년 방문 사진 · Little Day Out",photoPage:ROOM_GUIDES+"velocity-novena-square-nursing-room/"}],
+  ["104","nursery","Takashimaya","Central","수유실","https://www.takashimayasc.com.sg/",
+    "쇼핑센터 층별 안내에 L3 수유실이 표시돼요. 예전 방문 가이드는 백화점 L4의 별도 수유 공간을 소개합니다.",
+    {floor:"쇼핑센터 L3 · 백화점 L4(예전 안내)",features:["changing","water","sink","private","lock","stroller"],
+      notes:"시설과 사진은 2019년 백화점 L4 방문 자료 기준이에요. L3 시설과 백화점 L4의 현재 운영 여부는 현장 안내를 확인해 주세요. 이용자 메모: 이용하기 좋았어요.",
+      photos:[ROOM_PHOTOS+"01-Orchard-Road-Nursing-Rooms-4.jpg",ROOM_PHOTOS+"09-takashimaya-nursing-room-7.jpg"],photoCredit:"2019년 백화점 L4 방문 사진 · Little Day Out",photoPage:ROOM_GUIDES+"takashimaya-nursing-room/"}],
+  ["105","nursery","Paragon","Central","수유실",ROOM_GUIDES+"paragon-mall-nursing-room/",
+    "L3과 L5에 Parents’ Room이 있어요. 별도 수유 구역, 기저귀갈이 공간과 세면대가 방문 가이드에 소개돼 있습니다.",
+    {floor:"L3 · L5",directions:"화장실 근처 · L5는 Lobby A 뒤쪽",features:["changing","water","chair","sink","private","lock","outlet"],
+      notes:"이용자 메모: 이용하기 좋았어요. 사진과 세부 시설 정보는 2019년 방문 가이드 기준이에요.",
+      photos:[ROOM_PHOTOS+"e05-paragon-nursing-room.jpg",ROOM_PHOTOS+"e04-paragon-nursing-room.jpg"],photoCredit:"2019년 방문 사진 · Little Day Out",photoPage:ROOM_GUIDES+"paragon-mall-nursing-room/"}],
+  ["106","nursery","Jewel Changi Airport","East","수유실","https://www.jewelchangiairport.com/en/amenities-services.html",
+    "몰 공식 안내에 따르면 B2부터 L4까지 층마다 기저귀갈이대, 온·냉수 정수기, 별도 수유 칸이 있어요.",
+    {floor:"B2–L4",features:["changing","water","private","sink"],
+      notes:"이용자 메모: 시설이 잘 되어 있다고 들었어요. 세면대는 사진에 나온 공간에서 확인돼요.",
+      photos:JEWEL_PHOTOS,photoCredit:"2019년 방문 사진 · Momorange Lifestyle",photoPage:"https://momorangelifestyle.blogspot.com/2019/05/parenthood-nursing-rooms-jewel-changi-airport.html"}],
+  ["201","passes","Singapore Zoo · Friends of Mandai Starter (개인)","North","연간회원권","https://www.mandai.com/en/memberships/friends-of-mandai-starter.html",
+    "Mandai 야생동물 공원과 일부 실내 체험을 조합해 이용하는 12개월 회원권이에요.",
+    {price:265,basis:"성인 1인",duration:"12개월",notes:"가입 시 공원 선택과 실내 시설 방문 횟수 제한을 확인하세요. 어린이·청소년권 S$225는 공식 안내상 현장 가입 대상이에요."}],
+  ["202","passes","Singapore Zoo · Friends of Mandai Starter (가족)","North","연간회원권","https://www.mandai.com/en/memberships/friends-of-mandai-starter.html",
+    "가족 구성원으로 등록해 함께 이용하는 Mandai Starter 연간회원권이에요.",
+    {price:545,basis:"성인 2명 + 어린이·청소년 1명",duration:"12개월",notes:"성인 2명과 어린이·청소년 2명은 S$565. 가입 시 공원 선택, 자격, 추가 인원 요금을 확인하세요."}],
+  ["203","passes","Singapore Oceanarium · 시즌패스 (성인)","South","시즌패스","https://www.rwsentosa.com/en/play/singapore-oceanarium/season-pass",
+    "센토사 오셔나리움을 유효기간 내 여러 번 방문할 수 있는 시즌패스예요.",
+    {price:135,basis:"성인 1인 (13–59세)",duration:"기본 6개월",notes:"2027년 1월 3일까지 구매 시 공식 안내상 1개월 추가. 첫 방문일과 최신 판매 조건을 확인하세요."}],
+  ["204","passes","Singapore Oceanarium · 시즌패스 (어린이·시니어)","South","시즌패스","https://www.rwsentosa.com/en/play/singapore-oceanarium/season-pass",
+    "센토사 오셔나리움 어린이·시니어용 시즌패스예요.",
+    {price:100,basis:"어린이 또는 시니어 1인",duration:"기본 6개월",notes:"2027년 1월 3일까지 구매 시 공식 안내상 1개월 추가. 연령 구분과 첫 방문일을 구매 화면에서 확인하세요."}],
+  ["205","passes","National Gallery Singapore · Gallery Insider (시민·PR)","Central","연간회원권","https://www.nationalgallery.sg/sg/en/membership.html",
+    "갤러리 전시를 자주 보러 갈 때 비교할 수 있는 12개월 개인 멤버십이에요.",
+    {price:20,basis:"싱가포르 시민·PR 1인",duration:"12개월",notes:"공식 안내상 해당 할인 대상은 S$5 할인. 방문하려는 전시의 포함 여부를 확인하세요."}],
+  ["206","passes","National Gallery Singapore · Gallery Insider (그 외 국적)","Central","연간회원권","https://www.nationalgallery.sg/sg/en/membership.html",
+    "싱가포르 시민·PR 이외 방문자용 Gallery Insider 회원권이에요.",
+    {price:35,basis:"그 외 국적 1인",duration:"12개월",notes:"공식 안내상 해당 할인 대상은 S$5 할인. 방문하려는 전시의 포함 여부를 확인하세요."}],
+  ["207","passes","Gardens by the Bay · Friends of the Gardens (성인)","Central","연간회원권","https://friends.gardensbythebay.com.sg/p/membership-plans",
+    "Flower Dome, Cloud Forest, OCBC Skyway를 포함하는 가입 옵션이에요.",
+    {price:68,basis:"성인 1인 (13–59세)",duration:"12개월",notes:"어린이(3–12세) S$34, 시니어(60세 이상) S$60. 시설별 이용 조건을 확인하세요."}],
+  ["208","passes","Gardens by the Bay · Friends of the Gardens (가족)","Central","연간회원권","https://friends.gardensbythebay.com.sg/p/membership-plans",
+    "Flower Dome, Cloud Forest, OCBC Skyway를 포함하는 가족 멤버십이에요.",
+    {price:180,basis:"성인·시니어 2명 + 어린이 최대 3명",duration:"12개월",notes:"가족권의 어린이는 3–12세 기준이에요. 시설별 이용 조건을 확인하세요."}],
+  ["209","passes","ArtScience Museum · ArtScience Friends","Central","연간회원권","https://www.marinabaysands.com/museum/artscience-friends-order.html",
+    "ArtScience Museum 전시를 반복 관람하거나 일행과 함께 갈 때 비교할 수 있는 멤버십이에요.",
+    {price:218,basis:"Duo 시작가",duration:"12개월",notes:"동반 인원, 제외 행사, 전시 예약 방법을 공식 사이트에서 확인하세요."}]
+];
+
+async function seedFamilyDirectories(db){
+  await db.prepare("CREATE TABLE IF NOT EXISTS family_guide_imports (version TEXT PRIMARY KEY)").run();
+  const version="2026-11-30";
+  if(await db.prepare("SELECT version FROM family_guide_imports WHERE version=?").bind(version).first())return;
+  const inserts=FAMILY_SEEDS.map(([suffix,category,title,region,sub,url,reason,extra])=>db.prepare(`
+    INSERT OR IGNORE INTO recommendations
+      (id,category,title,url,reason,created_at,approved,nickname,listing_subcategory,listing_region,link_photo_checked,listing_extra,guide_seed)
+    SELECT ?,?,?,?,?,?,1,'육아백과',?,?,1,?,1 WHERE NOT EXISTS (SELECT 1 FROM family_guide_imports WHERE version=?)
+  `).bind("610b5a6f-fad0-4f1f-a617-20261130"+suffix.padStart(4,"0"),category,title,url,reason,"2026-11-30T00:00:00Z",sub,region,JSON.stringify(extra),version));
+  await db.batch([...inserts,db.prepare("INSERT OR IGNORE INTO family_guide_imports (version) VALUES (?)").bind(version)]);
+}
+
 async function prepare(db){
   await db.prepare("CREATE TABLE IF NOT EXISTS recommendations (id TEXT PRIMARY KEY, category TEXT NOT NULL, title TEXT NOT NULL, url TEXT, reason TEXT NOT NULL, created_at TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 1, nickname TEXT NOT NULL DEFAULT '익명')").run();
   await db.prepare("CREATE TABLE IF NOT EXISTS product_reviews (id TEXT PRIMARY KEY, category TEXT NOT NULL, product_title TEXT NOT NULL, nickname TEXT NOT NULL DEFAULT '익명', body TEXT NOT NULL, sentiment TEXT NOT NULL DEFAULT 'good', created_at TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 1)").run();
@@ -170,6 +248,8 @@ async function prepare(db){
   await ensureColumn(db,"recommendations","listing_min_month","INTEGER",info.results||[]);
   await ensureColumn(db,"recommendations","link_photo_url","TEXT",info.results||[]);
   await ensureColumn(db,"recommendations","link_photo_checked","INTEGER",info.results||[]);
+  await ensureColumn(db,"recommendations","listing_extra","TEXT",info.results||[]);
+  await ensureColumn(db,"recommendations","guide_seed","INTEGER NOT NULL DEFAULT 0",info.results||[]);
 }
 export default {async fetch(req,env){
   const url=new URL(req.url);
@@ -356,7 +436,7 @@ export default {async fetch(req,env){
       const q=norm(url.searchParams.get("q"),65);
       if(q.length<2)return reply({items:[]});
       const pattern="%"+q.replace(/[\\%_]/g, v=>"\\"+v)+"%";
-      const categories={"clinic":["병원","소아과","병원 소아과","의료기관","clinic","hospital"],"grocery":["장보기","로컬 장보기","먹거리"],"gear":["육아용품","육아 용품"],"medicine":["약","상비약","약 상비약"],"outing":["나들이","키즈카페","가볼만한 곳","가볼 만한 곳","아이와 외출"],"preschool":["어린이집","교육","어린이집 교육"],"living":["생활 정보","싱가포르 생활"]};
+      const categories={"nursery":["수유실","쇼핑몰 수유실","기저귀갈이대","nursing room"],"passes":["연간회원권","연간 회원권","시즌패스","시즌 패스","annual pass"],"clinic":["병원","소아과","병원 소아과","의료기관","clinic","hospital"],"grocery":["장보기","로컬 장보기","먹거리"],"gear":["육아용품","육아 용품"],"medicine":["약","상비약","약 상비약"],"outing":["나들이","키즈카페","가볼만한 곳","가볼 만한 곳","아이와 외출"],"preschool":["어린이집","교육","어린이집 교육"],"living":["생활 정보","싱가포르 생활"]};
       const category=Object.keys(categories).find(key=>categories[key].includes(q.toLowerCase()))||null;
       const rec=await env.DB.prepare("SELECT CASE WHEN listing_subcategory IS NULL THEN 'recommendation' ELSE 'listing' END AS kind,category,title,listing_subcategory AS snippet,id FROM recommendations WHERE approved=1 AND ((? IS NOT NULL AND category=?) OR (? IS NULL AND (title LIKE ? ESCAPE '\\' OR listing_subcategory LIKE ? ESCAPE '\\'))) ORDER BY created_at DESC LIMIT 6").bind(category,category,category,pattern,pattern).all();
       const plays=category?null:await env.DB.prepare("SELECT 'playdate' AS kind,'playdate' AS category,place AS title,NULL AS snippet,id FROM playdates WHERE approved=1 AND place LIKE ? ESCAPE '\\' ORDER BY starts_at DESC LIMIT 5").bind(pattern).all();
@@ -384,15 +464,17 @@ export default {async fetch(req,env){
           (SELECT COUNT(*) FROM listing_helpful_votes v WHERE v.listing_id=r.id) AS helpful_count,
           EXISTS(SELECT 1 FROM listing_helpful_votes v WHERE v.listing_id=r.id AND v.browser_hash=?) AS helped,
           'listing' AS kind,r.link_photo_url,r.url,r.link_photo_checked
-        FROM recommendations r WHERE r.approved=1 AND r.listing_subcategory IS NOT NULL
+        FROM recommendations r WHERE r.approved=1 AND r.listing_subcategory IS NOT NULL AND r.guide_seed=0
       `:"";
       const rows=await env.DB.prepare(`
-        SELECT r.id,r.nickname,r.body,r.sentiment,r.created_at,r.category,r.product_title,
+        SELECT r.id,r.nickname,r.body,r.sentiment,r.created_at,r.category,COALESCE(place.title,r.product_title) AS product_title,
           r.photo_data IS NOT NULL AS has_photo,
           (SELECT COUNT(*) FROM review_helpful_votes v WHERE v.review_id=r.id) AS helpful_count,
           EXISTS(SELECT 1 FROM review_helpful_votes v WHERE v.review_id=r.id AND v.browser_hash=?) AS helped,
           'review' AS kind,NULL AS link_photo_url,NULL AS url,NULL AS link_photo_checked
-        FROM product_reviews r WHERE r.approved=1
+        FROM product_reviews r
+        LEFT JOIN recommendations place ON r.product_title='listing:'||place.id AND place.category=r.category AND place.approved=1
+        WHERE r.approved=1 AND (r.category NOT IN ('nursery','passes') OR place.id IS NOT NULL)
         ${listingFeed}
         ORDER BY created_at DESC,id DESC LIMIT 6
       `).bind(hash,...(listingToken?[await helpfulBrowserHash(listingToken)]:[])).all();
@@ -417,7 +499,7 @@ export default {async fetch(req,env){
           FROM listing_ratings
           WHERE place_key LIKE 'curated:%' OR EXISTS (
             SELECT 1 FROM recommendations r
-            WHERE r.id=substr(place_key,11) AND r.approved=1 AND r.category IN ('grocery','gear','outing','clinic') AND r.listing_subcategory IS NOT NULL
+            WHERE r.id=substr(place_key,11) AND r.approved=1 AND r.category IN ('grocery','gear','outing','clinic','nursery','passes') AND r.listing_subcategory IS NOT NULL
           )
           GROUP BY place_key
         `).bind(hash).all();
@@ -438,7 +520,7 @@ export default {async fetch(req,env){
         const saved=await env.DB.prepare(`
           INSERT INTO listing_ratings(place_key,browser_hash,stars)
           SELECT ?,?,? FROM recommendations
-          WHERE id=? AND approved=1 AND category IN ('grocery','gear','outing','clinic') AND listing_subcategory IS NOT NULL
+          WHERE id=? AND approved=1 AND category IN ('grocery','gear','outing','clinic','nursery','passes') AND listing_subcategory IS NOT NULL
           ON CONFLICT(place_key,browser_hash) DO UPDATE SET stars=excluded.stars
         `).bind(placeKey,hash,stars,placeKey.slice(10)).run();
         if(!saved.meta?.changes)return reply({error:"항목을 찾을 수 없습니다."},404);
@@ -513,7 +595,11 @@ export default {async fetch(req,env){
         try{const rawImage=atob(d.photo.slice("data:image/jpeg;base64,".length));if(rawImage.length>170000||rawImage.charCodeAt(0)!==255||rawImage.charCodeAt(1)!==216||rawImage.charCodeAt(2)!==255)throw Error();}catch{return reply({error:"지원하지 않는 이미지입니다."},415)}
         photo=d.photo;
       }
-      if(!["grocery","gear","medicine","clinic"].includes(category)||title.length<2||body.length<8||!["good","neutral","bad"].includes(sentiment))return reply({error:"제품명·후기(8자 이상)·평가를 확인해 주세요."},400);
+      if(!(["grocery","gear","medicine","clinic"].includes(category)||isFamilyDirectory(category))||title.length<2||body.length<8||!["good","neutral","bad"].includes(sentiment))return reply({error:"제품명·후기(8자 이상)·평가를 확인해 주세요."},400);
+      if(isFamilyDirectory(category)){
+        const place=await env.DB.prepare("SELECT id FROM recommendations WHERE id=? AND approved=1 AND category=? AND listing_subcategory IS NOT NULL").bind(title.startsWith("listing:")?title.slice(8):"",category).first();
+        if(!place)return reply({error:"등록된 수유실 또는 회원권을 확인해 주세요."},400);
+      }
       const id=crypto.randomUUID(),createdAt=new Date().toISOString();
       await env.DB.prepare("INSERT INTO product_reviews (id,category,product_title,nickname,body,sentiment,created_at,approved,photo_data,author_hash) VALUES (?,?,?,?,?,?,?,1,?,?)").bind(id,category,title,nickname,body,sentiment,createdAt,photo,author).run();
       return reply({ok:true,id},201);
@@ -521,22 +607,23 @@ export default {async fetch(req,env){
     if(isHealth)return reply({database:"connected",table:"ready",admin_delete_password:(env.ADMIN_DELETE_SECRET&&env.ADMIN_DELETE_SECRET.length>=8)?"configured":"not_configured"});
     if(req.method==="GET"&&!deleteMatch){
       const listings=url.searchParams.get("listings")==="1";
+      if(listings)await seedFamilyDirectories(env.DB);
       const existingToken=helpfulBrowserToken(req,listingHelpfulCookie);
       const token=existingToken||crypto.randomUUID();
       const hash=await helpfulBrowserHash(token);
       await prepareListingHelpful(env.DB);
       const columns=`r.id,r.category,r.title,r.url,r.reason,r.nickname,r.created_at,r.listing_subcategory,r.listing_region,
-        r.listing_age,r.listing_min_month,r.photo_data IS NOT NULL AS has_photo,r.link_photo_url,r.link_photo_checked,
+        r.listing_age,r.listing_min_month,r.listing_extra,r.guide_seed,r.photo_data IS NOT NULL AS has_photo,r.link_photo_url,r.link_photo_checked,
         COALESCE(r.author_hash=?,0) AS owned,
         (SELECT COUNT(*) FROM listing_helpful_votes v WHERE v.listing_id=r.id) AS helpful_count,
         EXISTS(SELECT 1 FROM listing_helpful_votes v WHERE v.listing_id=r.id AND v.browser_hash=?) AS helped`;
       const rows=await env.DB.prepare(listings
         ?"SELECT "+columns+" FROM recommendations r WHERE r.approved=1 AND r.listing_subcategory IS NOT NULL ORDER BY r.created_at DESC"
-        :"SELECT "+columns+" FROM recommendations r WHERE r.approved=1 ORDER BY r.created_at DESC LIMIT 150").bind(author,hash).all();
+        :"SELECT "+columns+" FROM recommendations r WHERE r.approved=1 AND r.guide_seed=0 ORDER BY r.created_at DESC LIMIT 150").bind(author,hash).all();
       const items=rows.results||[];
       await fillLinkPhotos(env.DB,items);
       const headers=helpfulCookieHeaders(existingToken?null:token,listingHelpfulCookie);
-      return new Response(JSON.stringify({items:items.map(item=>({...item,listing_age:JSON.parse(item.listing_age||"[]")}))}),{headers});
+      return new Response(JSON.stringify({items:items.map(item=>({...item,listing_age:JSON.parse(item.listing_age||"[]"),listing_extra:JSON.parse(item.listing_extra||"{}")}))}),{headers});
     }
     if(req.method!=="POST"&&!recommendationEdit)return reply({error:"허용되지 않은 요청입니다."},405);
     if(recommendationEdit&&!author)return reply({error:"작성자만 수정할 수 있습니다."},403);
@@ -557,7 +644,8 @@ export default {async fetch(req,env){
     if(listingSubcategory&&(!Object.hasOwn(LISTING_SUBCATEGORIES,category)||!LISTING_SUBCATEGORIES[category].includes(listingSubcategory))){
       return reply({error:"등록할 세부 분류를 선택해 주세요."},400);
     }
-    if(listingSubcategory&&(category==="outing"||category==="clinic"&&listingRegion)&&!LISTING_REGIONS.has(listingRegion)){
+    if(isFamilyDirectory(category)&&!listingSubcategory)return reply({error:"등록할 세부 분류를 선택해 주세요."},400);
+    if(listingSubcategory&&(isFamilyDirectory(category)||category==="outing"||category==="clinic"&&listingRegion)&&!LISTING_REGIONS.has(listingRegion)){
       return reply({error:"장소가 있는 지역을 선택해 주세요."},400);
     }
     if(!CATEGORIES.has(category)||title.length<2||reason.length<8||nickname.length<2)return reply({error:"카테고리·닉네임·제목·추천 이유를 확인해 주세요."},400);
@@ -568,7 +656,23 @@ export default {async fetch(req,env){
     if(month!=null&&(!Number.isInteger(month)||month<0||month>48))
       return reply({error:"추천 시작 월령은 0~48개월 사이에서 선택해 주세요."},400);
     const savedAges=ages?.length?JSON.stringify([...new Set(ages)]):null;
-    const sub=listingSubcategory||null,region=sub&&["outing","clinic"].includes(category)?listingRegion||"Unknown":null;
+    let extra=null;
+    if(isFamilyDirectory(category)){
+      const data=d.listing_extra||{};
+      const notes=norm(data.notes,350);
+      if(category==="nursery"){
+        const features=Array.isArray(data.features)?[...new Set(data.features.filter(id=>NURSERY_FEATURES.has(id)))]:[];
+        const visited=typeof data.visited==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(data.visited)?data.visited:"";
+        extra=JSON.stringify({floor:norm(data.floor,45),directions:norm(data.directions,180),visited,features,notes});
+      }else{
+        const price=data.price??null;
+        if(price!==null&&(!Number.isFinite(price)||price<0||price>100000))return reply({error:"가격을 싱가포르 달러로 확인해 주세요."},400);
+        const basis=norm(data.basis,75);
+        if(price!==null&&!basis)return reply({error:"가격 기준을 적어 주세요. 예: 성인 1인, 가족권, 시작가."},400);
+        extra=JSON.stringify({price,basis,duration:norm(data.duration,45),notes});
+      }
+    }
+    const sub=listingSubcategory||null,region=sub&&["outing","clinic","nursery","passes"].includes(category)?listingRegion||"Unknown":null;
     if(recommendationEdit){
       const id=deleteMatch[1];
       const previous=await env.DB.prepare("SELECT url,photo_data IS NOT NULL AS has_photo,link_photo_url,link_photo_checked FROM recommendations WHERE id=? AND approved=1 AND author_hash=?").bind(id,author).first();
@@ -578,13 +682,13 @@ export default {async fetch(req,env){
       const linkPhoto=hasPhoto?(sameLink?previous.link_photo_url:null):await findLinkPhoto(link);
       const linkChecked=hasPhoto?(sameLink?previous.link_photo_checked:null):1;
       const updated=await env.DB.prepare(`
-        UPDATE recommendations SET category=?,title=?,url=?,reason=?,nickname=?,listing_subcategory=?,listing_region=?,
+        UPDATE recommendations SET category=?,title=?,url=?,reason=?,nickname=?,listing_subcategory=?,listing_region=?,listing_extra=?,
           photo_data=CASE WHEN ? THEN ? ELSE photo_data END,
           listing_age=CASE WHEN ? THEN ? ELSE listing_age END,
           listing_min_month=CASE WHEN ? THEN ? ELSE listing_min_month END,
           link_photo_url=?,link_photo_checked=?
         WHERE id=? AND approved=1 AND author_hash=?
-      `).bind(category,title,link,reason,nickname,sub,region,d.photo!==undefined?1:0,d.photo??null,
+      `).bind(category,title,link,reason,nickname,sub,region,extra,d.photo!==undefined?1:0,d.photo??null,
         ages!==undefined?1:0,savedAges,month!==undefined?1:0,month??null,linkPhoto,linkChecked,id,author).run();
       if(!updated.meta?.changes)return reply({error:"이 추천 글을 수정할 권한이 없습니다."},403);
       const item=await env.DB.prepare("SELECT photo_data IS NOT NULL AS has_photo,link_photo_url,created_at FROM recommendations WHERE id=?").bind(id).first();
@@ -592,8 +696,8 @@ export default {async fetch(req,env){
     }
     const id=crypto.randomUUID(),created_at=new Date().toISOString();
     const photo=d.photo?null:await findLinkPhoto(link);
-    await env.DB.prepare("INSERT INTO recommendations (id,category,title,url,reason,created_at,approved,nickname,listing_subcategory,listing_region,photo_data,author_hash,listing_age,listing_min_month,link_photo_url,link_photo_checked) VALUES (?,?,?,?,?,?,1,?,?,?,?,?,?,?,?,?)")
-      .bind(id,category,title,link,reason,created_at,nickname,sub,region,d.photo??null,author,savedAges,month??null,photo,d.photo?null:1).run();
+    await env.DB.prepare("INSERT INTO recommendations (id,category,title,url,reason,created_at,approved,nickname,listing_subcategory,listing_region,photo_data,author_hash,listing_age,listing_min_month,link_photo_url,link_photo_checked,listing_extra) VALUES (?,?,?,?,?,?,1,?,?,?,?,?,?,?,?,?,?)")
+      .bind(id,category,title,link,reason,created_at,nickname,sub,region,d.photo??null,author,savedAges,month??null,photo,d.photo?null:1,extra).run();
     return reply({ok:true,id,created_at,has_photo:d.photo?1:0,link_photo_url:photo},201);
   }catch(err){return reply({error:"데이터베이스 처리 중 오류가 발생했습니다. 배포 및 D1 설정을 확인해 주세요."},500)}
 }};
