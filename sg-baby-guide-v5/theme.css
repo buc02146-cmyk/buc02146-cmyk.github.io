@@ -1,0 +1,357 @@
+:root{
+  color-scheme:light dark;
+  --bg:#F8F3FE;--surface:#FFFFFF;--primary:#6B3FC4;--primary-soft:#F3E9FC;
+  --text:#2B1B45;--text-muted:#6B5B85;--accent:#FFB59E;--accent-2:#FFD97A;--verified:#7ED8B8;
+  --edge:#DECDEC;--primary-edge:#7952AD;--focus:#6B3FC4;--action-ink:#2B1B45;
+  --region-ink:#2B1B45;--west:#ded1f1;--north:#f2dfb9;--central:#efd0df;--east:#ccdeef;--south:#cee6d8;
+  --heading-font:'Gowun Dodum','Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+  --text-font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;
+  --card-shadow:0 3px 12px rgb(43 27 69 / .07);
+}
+@media(prefers-color-scheme:dark){
+ :root{
+   --bg:#17101F;--surface:#231A33;--primary:#B79BFF;--primary-soft:#2E2243;
+   --text:#EDE6F7;--text-muted:#B5A8C9;--edge:#57476C;--primary-edge:#9574C4;--focus:#B79BFF;
+   --card-shadow:0 3px 12px rgb(0 0 0 / .18);
+ }
+}
+:root{--canvas:var(--bg);--white:var(--surface);--ink:var(--text);--body:var(--text);--muted:var(--text-muted);--line:var(--edge);--accentSoft:var(--primary-soft);--sage:var(--primary);--sageSoft:var(--primary-soft)}
+body{background:var(--bg)!important;color:var(--text)!important;font-family:var(--text-font)}
+h1,h2,h3,.site-logo,.category b{font-family:var(--heading-font);font-weight:800!important}
+a{color:var(--primary)}
+button:not(.honeypot),a.ui-button,input:not([type=checkbox]):not([type=radio]):not([type=range]):not(.honeypot),select{min-block-size:44px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--focus)!important;outline-offset:3px}
+button:active,.ui-button:active{transform:translateY(1px)}
+button:disabled{cursor:not-allowed;opacity:.65}
+button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
+.ui-icon{width:1.25em;height:1.25em;display:inline-grid;place-items:center;flex:none;vertical-align:-.17em;color:inherit}
+.ui-icon svg{width:100%;height:100%;fill:currentColor;shape-rendering:crispEdges}
+.ui-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 13px;border:1px solid var(--edge);border-radius:10px;background:var(--primary-soft);color:var(--text);font-weight:750;text-decoration:none}
+.ui-button.primary-action,.hero-actions .primary-action,.mobile-actions .primary-action{background:var(--accent);border-color:var(--primary-edge);color:var(--action-ink)}
+.topbar{background:var(--surface)!important;border-color:var(--edge)!important}
+.site-logo,.topnote{color:var(--text)!important}
+.site-logo span,.kakao-openchat{background:var(--accent-2)!important;color:var(--action-ink)!important;border-color:var(--edge)!important}
+#homeLanding .hero{background:var(--primary-soft)!important;border:1px solid var(--primary-edge)!important;border-radius:19px;box-shadow:var(--card-shadow);min-height:0}
+#homeLanding .hero h1{color:var(--text)!important;line-height:1.13}
+#homeLanding .hero p,#homeLanding #heroAnimation::after{color:var(--text-muted)!important}
+#homeLanding .hero-stardust{--sparkle-lilac:var(--primary)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 0}
+#homeLanding .landing-action-card.home-playdate{display:block!important;background:var(--surface)!important;border:1px solid var(--primary-edge)!important;border-radius:18px!important;box-shadow:var(--card-shadow)!important}
+#homeLanding .home-playdate .home-playdate-recruiting{margin:0}
+#homeLanding .home-playdate .home-playdate-grid{margin-top:7px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+#homeLanding .home-playdate-recruiting h2,#homeLanding .home-playdate h2,#homeLanding .home-playdate-recruiting p{color:var(--text)!important}
+#homeLanding .home-playdate-recruiting h2{font-size:1.22rem!important}
+#homeLanding .home-playdate-teaser,.nearby-section .home-playdate-teaser{background:var(--primary-soft)!important;border-color:var(--edge)!important;color:var(--text)!important}
+#homeLanding .home-playdate-teaser strong,#homeLanding .home-playdate-teaser small,#homeLanding .home-playdate-teaser .playdate-edition,#homeLanding .home-playdate-teaser .playdate-small-count{color:var(--text)!important}
+#homeLanding .home-playdate .playdate-countdown{background:var(--accent-2)!important;color:var(--action-ink)!important}
+.guide-entry{margin:18px 0 8px;}
+.guide-entry h2{font-size:1.25rem;margin:8px 0}
+.guide-tabs{display:flex;gap:6px;border-bottom:1px solid var(--edge);padding-bottom:6px}
+.guide-tabs button[aria-selected=true]{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+.guide-panel{padding:10px 0}
+.guide-panel[hidden],.route-preview[hidden],.skip-link:not(:focus){display:none!important}
+#homeLanding .category,.product,.location,.recent-item,.playdate-item,.playdate-listbox,.playdate-formbox,.map-shell,.rec-listbox,.rec-formbox,.compare-product{
+  background:var(--surface)!important;border:1px solid var(--edge)!important;border-radius:18px!important;box-shadow:var(--card-shadow)!important;color:var(--text)!important
+}
+#homeLanding .category b,.product h3,.recent-item b,.playdate-item h4,#detail .detail-head h2{color:var(--text)!important}
+#homeLanding .category small,.card-intro p,.card-intro .subline,.clinic-card-area,.place-freshness,.recent-item p,.recent-item small,.official-photo-note,.detail-head p,.map-heading small,.source-note,.disclaimer,.review-meter,.review-meter-empty,.product-review-privacy,.footer,.topnote{color:var(--text-muted)!important}
+#homeLanding .category .cat-art,.product-review-widget>summary,.review-fold summary,.group-tab,.subnav button,.age-quick button,.map-switch button,.homebtn,.home-contribute button,.purchase-country{
+  background:var(--primary-soft)!important;color:var(--text)!important;border-color:var(--edge)!important
+}
+.group-tab.active,.subnav button.on,.age-quick button.on,.map-switch button.on,.guide-tabs button[aria-selected=true]{background:var(--primary-soft)!important;color:var(--primary)!important;border:1px solid var(--primary)!important}
+.region-tag,.nearby-zones a[data-nearby-zone],.map-switch button[data-zone]:not([data-zone=All]){
+  color:var(--region-ink)!important;background:var(--region-color,var(--primary-soft))!important;
+  border:1px solid var(--primary-edge)!important;
+}
+.region-tag{display:inline-flex;border-radius:6px;padding:2px 7px;font-size:.72rem;font-weight:750;margin:0 4px 4px 0}
+.nearby-zones a{min-height:44px}
+.nearby-zones a[data-nearby-zone][aria-current=page],.map-switch button[data-zone].on{box-shadow:inset 0 0 0 2px var(--region-ink)}
+[data-zone=West],[data-nearby-zone=West],[data-region=West]{--region-color:var(--west)}
+[data-zone=North],[data-nearby-zone=North],[data-region=North]{--region-color:var(--north)}
+[data-zone=Central],[data-nearby-zone=Central],[data-region=Central]{--region-color:var(--central)}
+[data-zone=East],[data-nearby-zone=East],[data-region=East]{--region-color:var(--east)}
+[data-zone=South],[data-nearby-zone=South],[data-region=South]{--region-color:var(--south)}
+.sg-map-svg .map-region path{fill:var(--region-color);stroke:var(--bg)}
+.sg-map-svg .map-region text{fill:var(--region-ink)!important}
+.sg-map-svg .map-region .map-label{fill:var(--region-color);opacity:1}
+.sg-map-svg .map-region.is-muted{opacity:1}
+.sg-map-svg .map-region.is-muted path{opacity:.44}
+.sg-map-svg .map-region:focus-visible .map-label,.sg-map-svg .map-region.is-active .map-label{stroke:var(--region-ink);stroke-width:2.5}
+.member-experience,.recent-helpful[aria-pressed=true]{background:var(--verified)!important;color:var(--action-ink)!important;border-color:var(--primary-edge)!important;}
+.recent-review-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;margin-bottom:5px}
+.recent-review-meta .member-experience{margin:0}
+.recent-review-date{white-space:nowrap}
+.state-message,.skeleton-grid{grid-column:1/-1}
+.state-message{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--primary-soft);color:var(--text);border:1px solid var(--edge);border-radius:16px;padding:12px}
+.state-message p{margin:0 0 5px;color:var(--text)!important}
+.state-message img{width:68px;height:52px;object-fit:contain}
+.skeleton-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px}
+.skeleton-item{display:grid;gap:8px;padding:12px;border-radius:16px;border:1px solid var(--edge);background:var(--surface)}
+.skeleton-item span{height:12px;border-radius:6px;background:var(--primary-soft);animation:placeholder-pulse 1.4s ease-in-out infinite alternate}
+.skeleton-item span:first-child{height:25px}.skeleton-item span:last-child{width:64%}
+@keyframes placeholder-pulse{to{opacity:.55}}
+.visually-hidden,.skip-link:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link:focus{position:fixed;top:8px;left:8px;z-index:50;background:var(--surface);color:var(--text);padding:8px 13px}
+.age-exact{margin-top:7px;color:var(--text)}
+.age-exact summary{cursor:pointer;width:max-content;padding:8px 0;min-height:44px}
+.age-exact input{width:min(100%,320px);min-height:44px;accent-color:var(--primary)}
+.age-quick button{min-inline-size:47px}
+.medical-note{border-left:3px solid var(--primary);padding:7px 11px;background:var(--primary-soft);color:var(--text);margin:9px 0 10px;font-size:.86rem}
+.footer a,.footer button{color:var(--primary)}
+.footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 16px;}
+.footer button,.footer a{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
+.guide-dialog{width:min(460px,calc(100% - 30px));background:var(--surface);color:var(--text);border:1px solid var(--edge);border-radius:17px;padding:20px}
+.guide-dialog::backdrop{background:rgb(23 16 31 / .56)}
+.route-preview{padding:18px;margin-block:12px;background:var(--surface);border:1px solid var(--edge);border-radius:18px}
+.mobile-actions{display:none}
+@media(max-width:600px){
+ body{--bottom-action-space:calc(68px + env(safe-area-inset-bottom,0px))}
+ body:not(.detail-open){padding-bottom:var(--bottom-action-space)}
+ #homeLanding .hero{padding:13px 14px!important}
+ #homeLanding .hero h1{font-size:clamp(29px,8vw,40px)!important}
+ .hero-actions .ui-button{flex:1;white-space:nowrap;padding-inline:9px}
+ .mobile-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;position:fixed;inset:auto 0 0;z-index:9;padding:7px 14px calc(7px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--edge);background:var(--surface)}
+ body.detail-open .mobile-actions,body:has(dialog[open]) .mobile-actions{display:none}
+ .homeLanding,.wrap{min-width:0}
+ .age-quick{display:flex;flex-wrap:wrap;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* Compatibility colors used by the original component rules. */
+:root{
+  --legacy-00000022:#00000022;--legacy-00000029:#00000029;--legacy-00000033:#00000033;--legacy-00000044:#00000044;
+  --legacy-111111:#111111;--legacy-16131f:#16131f;--legacy-17121f:#17121f;--legacy-17151a:#17151a;
+  --legacy-1f2c3d:#1f2c3d;--legacy-203a2d:#203a2d;--legacy-21153275:#21153275;--legacy-211a2c:#211a2c;
+  --legacy-221c30:#221c30;--legacy-225e42:#225e42;--legacy-244534:#244534;--legacy-251e31:#251e31;
+  --legacy-263b34:#263b34;--legacy-281f35:#281f35;--legacy-282033:#282033;--legacy-282034:#282034;
+  --legacy-282333:#282333;--legacy-292135:#292135;--legacy-292331:#292331;--legacy-29233f:#29233f;
+  --legacy-294e3b:#294e3b;--legacy-2b164a55:#2b164a55;--legacy-2b2236:#2b2236;--legacy-2b2238:#2b2238;
+  --legacy-2b2336:#2b2336;--legacy-2c233b:#2c233b;--legacy-2d233b:#2d233b;--legacy-2e253a:#2e253a;
+  --legacy-2f223d:#2f223d;--legacy-30213d:#30213d;--legacy-30223e:#30223e;--legacy-302342:#302342;
+  --legacy-30234d:#30234d;--legacy-30243c:#30243c;--legacy-30253f:#30253f;--legacy-302639:#302639;
+  --legacy-304a3720:#304a3720;--legacy-312441:#312441;--legacy-322345:#322345;--legacy-32263d:#32263d;
+  --legacy-322645:#322645;--legacy-322700:#322700;--legacy-332846:#332846;--legacy-332a4c:#332a4c;
+  --legacy-332b00:#332b00;--legacy-34264b:#34264b;--legacy-343927:#343927;--legacy-34543d:#34543d;
+  --legacy-345b42:#345b42;--legacy-345b45:#345b45;--legacy-35234f:#35234f;--legacy-352640:#352640;
+  --legacy-35264b:#35264b;--legacy-35264e:#35264e;--legacy-352745:#352745;--legacy-352747:#352747;
+  --legacy-35283f:#35283f;--legacy-352843:#352843;--legacy-352940:#352940;--legacy-352b42:#352b42;
+  --legacy-352e00:#352e00;--legacy-362334:#362334;--legacy-36234f:#36234f;--legacy-362449:#362449;
+  --legacy-36244c:#36244c;--legacy-362b4a:#362b4a;--legacy-365c46:#365c46;--legacy-37264e:#37264e;
+  --legacy-372845:#372845;--legacy-372a50:#372a50;--legacy-382435:#382435;--legacy-38264e:#38264e;
+  --legacy-38284c:#38284c;--legacy-382a49:#382a49;--legacy-382b58:#382b58;--legacy-385e47:#385e47;
+  --legacy-393049:#393049;--legacy-3a2b4c:#3a2b4c;--legacy-3b2850:#3b2850;--legacy-3b2852:#3b2852;
+  --legacy-3b2b50:#3b2b50;--legacy-3b2e4c:#3b2e4c;--legacy-3c2858:#3c2858;--legacy-3c2a4e:#3c2a4e;
+  --legacy-3d2748:#3d2748;--legacy-3d2847:#3d2847;--legacy-3d6850:#3d6850;--legacy-3e285e:#3e285e;
+  --legacy-3e2b56:#3e2b56;--legacy-3e2b5c:#3e2b5c;--legacy-3e3048:#3e3048;--legacy-3e5543:#3e5543;
+  --legacy-3f2c51:#3f2c51;--legacy-403052:#403052;--legacy-40574a:#40574a;--legacy-406d4d:#406d4d;
+  --legacy-42285b:#42285b;--legacy-42304e:#42304e;--legacy-426e57:#426e57;--legacy-426f55:#426f55;
+  --legacy-427553:#427553;--legacy-432d62:#432d62;--legacy-433056:#433056;--legacy-43305f:#43305f;
+  --legacy-433155:#433155;--legacy-436f57:#436f57;--legacy-44354f:#44354f;--legacy-453752:#453752;
+  --legacy-46335d:#46335d;--legacy-466b51:#466b51;--legacy-467254:#467254;--legacy-47305f:#47305f;
+  --legacy-483066:#483066;--legacy-483568:#483568;--legacy-485950:#485950;--legacy-486f53:#486f53;
+  --legacy-49335d:#49335d;--legacy-49335f:#49335f;--legacy-493958:#493958;--legacy-494050:#494050;
+  --legacy-496f59:#496f59;--legacy-4b2d72:#4b2d72;--legacy-4b3261:#4b3261;--legacy-4b3570:#4b3570;
+  --legacy-4b7859:#4b7859;--legacy-4b795c:#4b795c;--legacy-4d3566:#4d3566;--legacy-4d6c56:#4d6c56;
+  --legacy-4d795b:#4d795b;--legacy-4e3774:#4e3774;--legacy-4e3a61:#4e3a61;--legacy-4e3a75:#4e3a75;
+  --legacy-4e7a5c:#4e7a5c;--legacy-502482:#502482;--legacy-514060:#514060;--legacy-514078:#514078;
+  --legacy-514c66:#514c66;--legacy-523b73:#523b73;--legacy-52685a:#52685a;--legacy-526a57:#526a57;
+  --legacy-52765d:#52765d;--legacy-53318f:#53318f;--legacy-536858:#536858;--legacy-536f5c:#536f5c;
+  --legacy-542785:#542785;--legacy-547e61:#547e61;--legacy-553544:#553544;--legacy-556d5a:#556d5a;
+  --legacy-557961:#557961;--legacy-563979:#563979;--legacy-56715d:#56715d;--legacy-573777:#573777;
+  --legacy-57735d:#57735d;--legacy-58446c:#58446c;--legacy-58685c:#58685c;--legacy-58725f:#58725f;
+  --legacy-59418d1a:#59418d1a;--legacy-59456f:#59456f;--legacy-59476a:#59476a;--legacy-596b5e:#596b5e;
+  --legacy-5a6d5d:#5a6d5d;--legacy-5b36a0:#5b36a0;--legacy-5b4872:#5b4872;--legacy-5b6c61:#5b6c61;
+  --legacy-5b6e62:#5b6e62;--legacy-5b7c67:#5b7c67;--legacy-5b8068:#5b8068;--legacy-5b866f:#5b866f;
+  --legacy-5b8b6d:#5b8b6d;--legacy-5c456d:#5c456d;--legacy-5c4770:#5c4770;--legacy-5d438e:#5d438e;
+  --legacy-5d4675:#5d4675;--legacy-5d7064:#5d7064;--legacy-60328c:#60328c;--legacy-603caa:#603caa;
+  --legacy-604576:#604576;--legacy-604a70:#604a70;--legacy-607a65:#607a65;--legacy-614a76:#614a76;
+  --legacy-614c7c:#614c7c;--legacy-623e9e:#623e9e;--legacy-62409d:#62409d;--legacy-624991:#624991;
+  --legacy-624a6f:#624a6f;--legacy-624b84:#624b84;--legacy-624e76:#624e76;--legacy-62683a:#62683a;
+  --legacy-627c6c:#627c6c;--legacy-628068:#628068;--legacy-633fa9:#633fa9;--legacy-6340a1:#6340a1;
+  --legacy-63457f:#63457f;--legacy-6346a5:#6346a5;--legacy-634a73:#634a73;--legacy-634d7b:#634d7b;
+  --legacy-634d80:#634d80;--legacy-64428d:#64428d;--legacy-64429a:#64429a;--legacy-647268:#647268;
+  --legacy-647666:#647666;--legacy-647969:#647969;--legacy-64806c:#64806c;--legacy-6541a7:#6541a7;
+  --legacy-65428c0d:#65428c0d;--legacy-6544b0:#6544b0;--legacy-654585:#654585;--legacy-655078:#655078;
+  --legacy-657b6b:#657b6b;--legacy-658f76:#658f76;--legacy-667b6a:#667b6a;--legacy-667e6c:#667e6c;
+  --legacy-66816c:#66816c;--legacy-668e70:#668e70;--legacy-669c7e:#669c7e;--legacy-674c7f:#674c7f;
+  --legacy-674da9:#674da9;--legacy-675473:#675473;--legacy-675a77:#675a77;--legacy-67796b:#67796b;
+  --legacy-6837a1:#6837a1;--legacy-68479b:#68479b;--legacy-684c7d:#684c7d;--legacy-68509f:#68509f;
+  --legacy-687c6d:#687c6d;--legacy-694395:#694395;--legacy-6943ac:#6943ac;--legacy-694b92:#694b92;
+  --legacy-694c81:#694c81;--legacy-695777:#695777;--legacy-695876:#695876;--legacy-6b40a51e:#6b40a51e;
+  --legacy-6b429c24:#6b429c24;--legacy-6b498d:#6b498d;--legacy-6b4da1:#6b4da1;--legacy-6b7c6e:#6b7c6e;
+  --legacy-6c489710:#6c489710;--legacy-6c7b70:#6c7b70;--legacy-6d43a5:#6d43a5;--legacy-6d4ba1:#6d4ba1;
+  --legacy-6d507d:#6d507d;--legacy-6d5099:#6d5099;--legacy-6d5284:#6d5284;--legacy-6d568c:#6d568c;
+  --legacy-6d587f:#6d587f;--legacy-6e4da5:#6e4da5;--legacy-6e4dab:#6e4dab;--legacy-6e53aa:#6e53aa;
+  --legacy-6e577f:#6e577f;--legacy-6e6185:#6e6185;--legacy-6f4da7:#6f4da7;--legacy-6f5c85:#6f5c85;
+  --legacy-6f637e:#6f637e;--legacy-6f8173:#6f8173;--legacy-6f9376:#6f9376;--legacy-7050ae:#7050ae;
+  --legacy-705985:#705985;--legacy-705e85:#705e85;--legacy-706389:#706389;--legacy-708573:#708573;
+  --legacy-7147a6:#7147a6;--legacy-714cad:#714cad;--legacy-7152ae:#7152ae;--legacy-7153b8:#7153b8;
+  --legacy-7155aa:#7155aa;--legacy-715c88:#715c88;--legacy-7257bf:#7257bf;--legacy-734dae:#734dae;
+  --legacy-735295:#735295;--legacy-7355b8:#7355b8;--legacy-735e86:#735e86;--legacy-736385:#736385;
+  --legacy-7450ad:#7450ad;--legacy-7452b9:#7452b9;--legacy-74568b:#74568b;--legacy-745a8a:#745a8a;
+  --legacy-7545a8:#7545a8;--legacy-7552b1:#7552b1;--legacy-7553a8:#7553a8;--legacy-7553bd:#7553bd;
+  --legacy-755595:#755595;--legacy-7555b9:#7555b9;--legacy-76509c10:#76509c10;--legacy-7650ad:#7650ad;
+  --legacy-7651ad:#7651ad;--legacy-7653ac:#7653ac;--legacy-7654b7:#7654b7;--legacy-7655a1:#7655a1;
+  --legacy-7655a3:#7655a3;--legacy-7656ab:#7656ab;--legacy-76618f:#76618f;--legacy-766288:#766288;
+  --legacy-773cad:#773cad;--legacy-7751b013:#7751b013;--legacy-7752b0:#7752b0;--legacy-7752b8:#7752b8;
+  --legacy-7753b7:#7753b7;--legacy-7753bc:#7753bc;--legacy-7754b6:#7754b6;--legacy-775699:#775699;
+  --legacy-77579f:#77579f;--legacy-775b97:#775b97;--legacy-775b9d:#775b9d;--legacy-776583:#776583;
+  --legacy-77658f:#77658f;--legacy-77927d:#77927d;--legacy-77947c:#77947c;--legacy-7853ba:#7853ba;
+  --legacy-7853bb:#7853bb;--legacy-78937e:#78937e;--legacy-7954b3:#7954b3;--legacy-7955b5:#7955b5;
+  --legacy-7955ba:#7955ba;--legacy-7955bc27:#7955bc27;--legacy-7956bb:#7956bb;--legacy-7957b2:#7957b2;
+  --legacy-7957b9:#7957b9;--legacy-7957ba:#7957ba;--legacy-7958a114:#7958a114;--legacy-7958aa:#7958aa;
+  --legacy-7959a81b:#7959a81b;--legacy-796889:#796889;--legacy-79ad88:#79ad88;--legacy-7a59b6:#7a59b6;
+  --legacy-7a59be:#7a59be;--legacy-7a5aa6:#7a5aa6;--legacy-7b56b8:#7b56b8;--legacy-7b5aa51a:#7b5aa51a;
+  --legacy-7b5cb7:#7b5cb7;--legacy-7b6b94:#7b6b94;--legacy-7b877c:#7b877c;--legacy-7b8c80:#7b8c80;
+  --legacy-7c57b9:#7c57b9;--legacy-7c5bab:#7c5bab;--legacy-7c64ab:#7c64ab;--legacy-7c698f:#7c698f;
+  --legacy-7c897e:#7c897e;--legacy-7c8980:#7c8980;--legacy-7d8d80:#7d8d80;--legacy-7e8b80:#7e8b80;
+  --legacy-7fac90:#7fac90;--legacy-8050ac:#8050ac;--legacy-8054b9:#8054b9;--legacy-8056ad:#8056ad;
+  --legacy-805700:#805700;--legacy-8057bd:#8057bd;--legacy-805fa5:#805fa5;--legacy-8062b7:#8062b7;
+  --legacy-8065b2:#8065b2;--legacy-806e99:#806e99;--legacy-81536b:#81536b;--legacy-8154b6:#8154b6;
+  --legacy-8154bd:#8154bd;--legacy-816b96:#816b96;--legacy-817591:#817591;--legacy-819181:#819181;
+  --legacy-827a97:#827a97;--legacy-829388:#829388;--legacy-8360b4:#8360b4;--legacy-8458bd:#8458bd;
+  --legacy-845eb0:#845eb0;--legacy-8465ae:#8465ae;--legacy-849343:#849343;--legacy-855bc2:#855bc2;
+  --legacy-8568a4:#8568a4;--legacy-85738c:#85738c;--legacy-85738f:#85738f;--legacy-8659b070:#8659b070;
+  --legacy-867991:#867991;--legacy-86b193:#86b193;--legacy-875bc1:#875bc1;--legacy-87958a:#87958a;
+  --legacy-8865ac:#8865ac;--legacy-88948a:#88948a;--legacy-88978a:#88978a;--legacy-895cae:#895cae;
+  --legacy-896d52:#896d52;--legacy-897594:#897594;--legacy-89988e:#89988e;--legacy-89b69c:#89b69c;
+  --legacy-8a61ae:#8a61ae;--legacy-8a6aa8:#8a6aa8;--legacy-8a978e:#8a978e;--legacy-8b54c6:#8b54c6;
+  --legacy-8b62bd22:#8b62bd22;--legacy-8c62bf:#8c62bf;--legacy-8c7b98:#8c7b98;--legacy-8c7b9c:#8c7b9c;
+  --legacy-8c7ca6:#8c7ca6;--legacy-8c9a8d:#8c9a8d;--legacy-8d65b32b:#8d65b32b;--legacy-8d7d9e:#8d7d9e;
+  --legacy-8d7fa0:#8d7fa0;--legacy-8d998e:#8d998e;--legacy-8d9b8f:#8d9b8f;--legacy-8d9b90:#8d9b90;
+  --legacy-8e65bc:#8e65bc;--legacy-8f76bc:#8f76bc;--legacy-9065b5:#9065b5;--legacy-907da7:#907da7;
+  --legacy-936e72:#936e72;--legacy-936f26:#936f26;--legacy-946450:#946450;--legacy-94a097:#94a097;
+  --legacy-957ca4:#957ca4;--legacy-9589a3:#9589a3;--legacy-9784a3:#9784a3;--legacy-978eaa:#978eaa;
+  --legacy-9888a7:#9888a7;--legacy-98a49a:#98a49a;--legacy-9985a8:#9985a8;--legacy-9987ad:#9987ad;
+  --legacy-99a49b:#99a49b;--legacy-99a59b:#99a59b;--legacy-9a72ce:#9a72ce;--legacy-9a75ba:#9a75ba;
+  --legacy-9aa49c:#9aa49c;--legacy-9ac7a7:#9ac7a7;--legacy-9b85c9:#9b85c9;--legacy-9c5ca434:#9c5ca434;
+  --legacy-9c6e50:#9c6e50;--legacy-9c70ca:#9c70ca;--legacy-9c90ac:#9c90ac;--legacy-9c91a6:#9c91a6;
+  --legacy-9ca99b:#9ca99b;--legacy-9d8cab:#9d8cab;--legacy-a27fc3:#a27fc3;--legacy-a289c8:#a289c8;
+  --legacy-a43859:#a43859;--legacy-a46c52:#a46c52;--legacy-a494b2:#a494b2;--legacy-a4b0a6:#a4b0a6;
+  --legacy-a54763:#a54763;--legacy-a695b6:#a695b6;--legacy-a76860:#a76860;--legacy-a77bc8:#a77bc8;
+  --legacy-a787cc:#a787cc;--legacy-a86b65:#a86b65;--legacy-a8788c:#a8788c;--legacy-a87bd0:#a87bd0;
+  --legacy-a89db5:#a89db5;--legacy-a96956:#a96956;--legacy-ab71cf:#ab71cf;--legacy-ac9bc2:#ac9bc2;
+  --legacy-acd7ec:#acd7ec;--legacy-ad83d7:#ad83d7;--legacy-ae9bda:#ae9bda;--legacy-af87dd:#af87dd;
+  --legacy-afa0c2:#afa0c2;--legacy-b092d0:#b092d0;--legacy-b25148:#b25148;--legacy-b26b59:#b26b59;
+  --legacy-b28ce0:#b28ce0;--legacy-b371c9:#b371c9;--legacy-b6a8c6:#b6a8c6;--legacy-b7a7cf:#b7a7cf;
+  --legacy-b84567:#b84567;--legacy-b85a78:#b85a78;--legacy-b894f1:#b894f1;--legacy-b89dd5:#b89dd5;
+  --legacy-b8d3bf:#b8d3bf;--legacy-b8ddc4:#b8ddc4;--legacy-b96074:#b96074;--legacy-b99aec:#b99aec;
+  --legacy-ba6575:#ba6575;--legacy-baa9ca:#baa9ca;--legacy-baa9d7:#baa9d7;--legacy-bb872d:#bb872d;
+  --legacy-bc7771:#bc7771;--legacy-bd91d8:#bd91d8;--legacy-bda4da:#bda4da;--legacy-bdaacf:#bdaacf;
+  --legacy-be9cdc:#be9cdc;--legacy-black:black;--legacy-c06677:#c06677;--legacy-c1b1d1:#c1b1d1;
+  --legacy-c3afd3:#c3afd3;--legacy-c597ed80:#c597ed80;--legacy-c5b5d4:#c5b5d4;--legacy-c6a6e4:#c6a6e4;
+  --legacy-c6b0d8:#c6b0d8;--legacy-c7a7e8:#c7a7e8;--legacy-c8aee3:#c8aee3;--legacy-c8b5d5:#c8b5d5;
+  --legacy-c8efda:#c8efda;--legacy-c9aae3:#c9aae3;--legacy-cadbd0:#cadbd0;--legacy-cbb0eb:#cbb0eb;
+  --legacy-cbb7ee:#cbb7ee;--legacy-cbbbdf:#cbbbdf;--legacy-ccd9cd:#ccd9cd;--legacy-cdb4e3:#cdb4e3;
+  --legacy-cdb8ea:#cdb8ea;--legacy-cdddcf:#cdddcf;--legacy-d1c4e0:#d1c4e0;--legacy-d1e6d6:#d1e6d6;
+  --legacy-d27c8e:#d27c8e;--legacy-d2b8fb:#d2b8fb;--legacy-d3b9ec:#d3b9ec;--legacy-d576a3:#d576a3;
+  --legacy-d5b1ff:#d5b1ff;--legacy-d5c4e5:#d5c4e5;--legacy-d5e5da:#d5e5da;--legacy-d6aafb:#d6aafb;
+  --legacy-d6b9ff:#d6b9ff;--legacy-d6e6d9:#d6e6d9;--legacy-d7b7ed:#d7b7ed;--legacy-d7baf5:#d7baf5;
+  --legacy-d7c7e6:#d7c7e6;--legacy-d7c9e5:#d7c9e5;--legacy-d7e4d9:#d7e4d9;--legacy-d8c3f242:#d8c3f242;
+  --legacy-d8c5ed:#d8c5ed;--legacy-d8c9e9:#d8c9e9;--legacy-d8e6db:#d8e6db;--legacy-d8e8d9:#d8e8d9;
+  --legacy-d9b7ff:#d9b7ff;--legacy-d9b9ef:#d9b9ef;--legacy-d9c5e9:#d9c5e9;--legacy-d9cdeb:#d9cdeb;
+  --legacy-d9cfe9:#d9cfe9;--legacy-d9e8da:#d9e8da;--legacy-dae5dc:#dae5dc;--legacy-dae7dc:#dae7dc;
+  --legacy-dbbaf7:#dbbaf7;--legacy-dbcee7:#dbcee7;--legacy-dcc8f5:#dcc8f5;--legacy-dccde9:#dccde9;
+  --legacy-dcd0f0:#dcd0f0;--legacy-dce6dd:#dce6dd;--legacy-dce7df:#dce7df;--legacy-dce8db:#dce8db;
+  --legacy-dce8dc:#dce8dc;--legacy-dce8df:#dce8df;--legacy-dceb7e:#dceb7e;--legacy-ddc8f4:#ddc8f4;
+  --legacy-ddc9ef:#ddc9ef;--legacy-ddcbea:#ddcbea;--legacy-ddccec:#ddccec;--legacy-ddcdea:#ddcdea;
+  --legacy-ddcdec:#ddcdec;--legacy-ddebe0:#ddebe0;--legacy-decff0:#decff0;--legacy-dfbef9:#dfbef9;
+  --legacy-dfc5f7:#dfc5f7;--legacy-dfcdf0:#dfcdf0;--legacy-dfcdf3:#dfcdf3;--legacy-dfd0f4:#dfd0f4;
+  --legacy-dfd2ee:#dfd2ee;--legacy-dfe9df:#dfe9df;--legacy-dfe9e0:#dfe9e0;--legacy-dfebe1:#dfebe1;
+  --legacy-e0bcff:#e0bcff;--legacy-e0cfee:#e0cfee;--legacy-e0d6f8:#e0d6f8;--legacy-e0e7e0:#e0e7e0;
+  --legacy-e0eae1:#e0eae1;--legacy-e1b8fd:#e1b8fd;--legacy-e1baff:#e1baff;--legacy-e1ccf9:#e1ccf9;
+  --legacy-e1d4f1:#e1d4f1;--legacy-e1d5ed:#e1d5ed;--legacy-e1e9e0:#e1e9e0;--legacy-e1ece3:#e1ece3;
+  --legacy-e1eee2:#e1eee2;--legacy-e1eee5:#e1eee5;--legacy-e2c9f8:#e2c9f8;--legacy-e2cfee:#e2cfee;
+  --legacy-e2d4f2:#e2d4f2;--legacy-e2d5ed:#e2d5ed;--legacy-e2d6f0:#e2d6f0;--legacy-e2d7ea:#e2d7ea;
+  --legacy-e2d7f0:#e2d7f0;--legacy-e2d8f1:#e2d8f1;--legacy-e2e9e1:#e2e9e1;--legacy-e2eae1:#e2eae1;
+  --legacy-e2eae2:#e2eae2;--legacy-e2eae3:#e2eae3;--legacy-e3c4fb:#e3c4fb;--legacy-e3ccee:#e3ccee;
+  --legacy-e3d5f2:#e3d5f2;--legacy-e3d7ef:#e3d7ef;--legacy-e3d8ee:#e3d8ee;--legacy-e3eee5:#e3eee5;
+  --legacy-e4cff7:#e4cff7;--legacy-e4d2f6:#e4d2f6;--legacy-e4d3f3:#e4d3f3;--legacy-e4d5f1:#e4d5f1;
+  --legacy-e4d6f1:#e4d6f1;--legacy-e4d7ee:#e4d7ee;--legacy-e4d7f2:#e4d7f2;--legacy-e4d8ee:#e4d8ee;
+  --legacy-e4d9ef:#e4d9ef;--legacy-e4e9e3:#e4e9e3;--legacy-e4ede3:#e4ede3;--legacy-e4f2e6:#e4f2e6;
+  --legacy-e5bdff:#e5bdff;--legacy-e5d4f4:#e5d4f4;--legacy-e5d6f2:#e5d6f2;--legacy-e5d7f0:#e5d7f0;
+  --legacy-e5d7f1:#e5d7f1;--legacy-e5d9ef:#e5d9ef;--legacy-e5dcec:#e5dcec;--legacy-e6d9ef:#e6d9ef;
+  --legacy-e6d9f0:#e6d9f0;--legacy-e6dcf1:#e6dcf1;--legacy-e6dcf4:#e6dcf4;--legacy-e6def1:#e6def1;
+  --legacy-e6eafb:#e6eafb;--legacy-e6eee5:#e6eee5;--legacy-e7929e:#e7929e;--legacy-e7d2f2:#e7d2f2;
+  --legacy-e7d7f4:#e7d7f4;--legacy-e7d8f3:#e7d8f3;--legacy-e7d9fa:#e7d9fa;--legacy-e7daef:#e7daef;
+  --legacy-e7dbf0:#e7dbf0;--legacy-e7dff0:#e7dff0;--legacy-e7ebe5:#e7ebe5;--legacy-e7eee8:#e7eee8;
+  --legacy-e7f2f6:#e7f2f6;--legacy-e7f3e9:#e7f3e9;--legacy-e7f3eb:#e7f3eb;--legacy-e87593:#e87593;
+  --legacy-e8a1b0:#e8a1b0;--legacy-e8d7f8:#e8d7f8;--legacy-e8d8f2:#e8d8f2;--legacy-e8d8f3:#e8d8f3;
+  --legacy-e8d9f3:#e8d9f3;--legacy-e8d9f6:#e8d9f6;--legacy-e8d9f7:#e8d9f7;--legacy-e8daf8:#e8daf8;
+  --legacy-e8dbf1:#e8dbf1;--legacy-e8dcf2:#e8dcf2;--legacy-e8dcf9:#e8dcf9;--legacy-e8ddf0:#e8ddf0;
+  --legacy-e8def0:#e8def0;--legacy-e8dff0:#e8dff0;--legacy-e8dff1:#e8dff1;--legacy-e8e0ef:#e8e0ef;
+  --legacy-e8e1f0:#e8e1f0;--legacy-e8ede7:#e8ede7;--legacy-e8f5ed:#e8f5ed;--legacy-e96082:#e96082;
+  --legacy-e96d83:#e96d83;--legacy-e9859b:#e9859b;--legacy-e9c9ff:#e9c9ff;--legacy-e9d6fa:#e9d6fa;
+  --legacy-e9d9d6:#e9d9d6;--legacy-e9d9f1:#e9d9f1;--legacy-e9dbf3:#e9dbf3;--legacy-e9dbf7:#e9dbf7;
+  --legacy-e9dcef:#e9dcef;--legacy-e9ddf2:#e9ddf2;--legacy-e9ddf5:#e9ddf5;--legacy-e9dff0:#e9dff0;
+  --legacy-e9dff1:#e9dff1;--legacy-e9dff2:#e9dff2;--legacy-e9dff3:#e9dff3;--legacy-e9dff4:#e9dff4;
+  --legacy-e9dff5:#e9dff5;--legacy-e9e0f0:#e9e0f0;--legacy-e9e0f3:#e9e0f3;--legacy-e9e1ef:#e9e1ef;
+  --legacy-e9e1f0:#e9e1f0;--legacy-e9f3ed:#e9f3ed;--legacy-ead5ff:#ead5ff;--legacy-ead7ed:#ead7ed;
+  --legacy-ead9ff:#ead9ff;--legacy-eadbff:#eadbff;--legacy-eadcf1:#eadcf1;--legacy-eadcf3:#eadcf3;
+  --legacy-eadcf8:#eadcf8;--legacy-eadcfb:#eadcfb;--legacy-eae0f1:#eae0f1;--legacy-eae0f2:#eae0f2;
+  --legacy-eaf3eb:#eaf3eb;--legacy-eaf4eb:#eaf4eb;--legacy-eb8793:#eb8793;--legacy-ebdcfa:#ebdcfa;
+  --legacy-ebddf4:#ebddf4;--legacy-ebe2f3:#ebe2f3;--legacy-ebe4f2:#ebe4f2;--legacy-ebe5f5:#ebe5f5;
+  --legacy-ec99a5:#ec99a5;--legacy-ecd9ff:#ecd9ff;--legacy-ecdef6:#ecdef6;--legacy-ece4f1:#ece4f1;
+  --legacy-ece4fa:#ece4fa;--legacy-ecf6ee:#ecf6ee;--legacy-edc3f151:#edc3f151;--legacy-edc8d2:#edc8d2;
+  --legacy-edd5ff:#edd5ff;--legacy-edd6fa:#edd6fa;--legacy-eddcff:#eddcff;--legacy-edf5ef:#edf5ef;
+  --legacy-edf6ee:#edf6ee;--legacy-ee7c82:#ee7c82;--legacy-eee0fa:#eee0fa;--legacy-eee1fb:#eee1fb;
+  --legacy-eee1fd:#eee1fd;--legacy-eee2fa:#eee2fa;--legacy-eee4f4:#eee4f4;--legacy-eee4fb:#eee4fb;
+  --legacy-eee6fa:#eee6fa;--legacy-eee6fc:#eee6fc;--legacy-eee8f3:#eee8f3;--legacy-eeeaff:#eeeaff;
+  --legacy-eef1f9:#eef1f9;--legacy-efe4fb:#efe4fb;--legacy-efe6fa:#efe6fa;--legacy-efe8f8:#efe8f8;
+  --legacy-efe8fb:#efe8fb;--legacy-eff3ec:#eff3ec;--legacy-eff5ec:#eff5ec;--legacy-eff7f0:#eff7f0;
+  --legacy-f0d8ff:#f0d8ff;--legacy-f0dbff:#f0dbff;--legacy-f0dfff:#f0dfff;--legacy-f0e1d8:#f0e1d8;
+  --legacy-f0e6fb:#f0e6fb;--legacy-f0e6fc:#f0e6fc;--legacy-f0e6ff:#f0e6ff;--legacy-f0e7fb:#f0e7fb;
+  --legacy-f0e8f9:#f0e8f9;--legacy-f0e8fa:#f0e8fa;--legacy-f0e8ff:#f0e8ff;--legacy-f0eafb:#f0eafb;
+  --legacy-f0f7ef:#f0f7ef;--legacy-f1e3ff:#f1e3ff;--legacy-f1e4ff:#f1e4ff;--legacy-f1e6ff:#f1e6ff;
+  --legacy-f1e7fc:#f1e7fc;--legacy-f1e9fc:#f1e9fc;--legacy-f1eafb:#f1eafb;--legacy-f1ebfa:#f1ebfa;
+  --legacy-f1edf8:#f1edf8;--legacy-f1f7f0:#f1f7f0;--legacy-f1f9b2:#f1f9b2;--legacy-f2c4cf:#f2c4cf;
+  --legacy-f2e2ff:#f2e2ff;--legacy-f2e4ff:#f2e4ff;--legacy-f2e5ff:#f2e5ff;--legacy-f2e6ff:#f2e6ff;
+  --legacy-f2e7fc:#f2e7fc;--legacy-f2e8ff:#f2e8ff;--legacy-f2eafb:#f2eafb;--legacy-f2ecfc:#f2ecfc;
+  --legacy-f2f7d3:#f2f7d3;--legacy-f2f8f2:#f2f8f2;--legacy-f3b1ba:#f3b1ba;--legacy-f3d9dc:#f3d9dc;
+  --legacy-f3e1ff:#f3e1ff;--legacy-f3e8fa:#f3e8fa;--legacy-f3e8ff:#f3e8ff;--legacy-f3eafc:#f3eafc;
+  --legacy-f3ebfc:#f3ebfc;--legacy-f3edfc:#f3edfc;--legacy-f3f6f2:#f3f6f2;--legacy-f4d8c1:#f4d8c1;
+  --legacy-f4d9d4:#f4d9d4;--legacy-f4e6ff:#f4e6ff;--legacy-f4e8ff:#f4e8ff;--legacy-f4eaff:#f4eaff;
+  --legacy-f4ebff:#f4ebff;--legacy-f4ecfc:#f4ecfc;--legacy-f4edfc:#f4edfc;--legacy-f4edfd:#f4edfd;
+  --legacy-f4faf5:#f4faf5;--legacy-f5c970:#f5c970;--legacy-f5d6df:#f5d6df;--legacy-f5dc00:#f5dc00;
+  --legacy-f5dfa9:#f5dfa9;--legacy-f5e8ff:#f5e8ff;--legacy-f5ecff:#f5ecff;--legacy-f5edff:#f5edff;
+  --legacy-f5eefd:#f5eefd;--legacy-f5eff6:#f5eff6;--legacy-f5f2f9:#f5f2f9;--legacy-f5f7f5:#f5f7f5;
+  --legacy-f5f8f4:#f5f8f4;--legacy-f5faf5:#f5faf5;--legacy-f6a391:#f6a391;--legacy-f6bfbb:#f6bfbb;
+  --legacy-f6ebff:#f6ebff;--legacy-f6eee9:#f6eee9;--legacy-f6eefb:#f6eefb;--legacy-f6effc:#f6effc;
+  --legacy-f6effd:#f6effd;--legacy-f6effe:#f6effe;--legacy-f6efff:#f6efff;--legacy-f6f0fc:#f6f0fc;
+  --legacy-f6f3ff:#f6f3ff;--legacy-f6f4f8:#f6f4f8;--legacy-f6f9f6:#f6f9f6;--legacy-f6faf6:#f6faf6;
+  --legacy-f7de00:#f7de00;--legacy-f7e8f7:#f7e8f7;--legacy-f7eafb:#f7eafb;--legacy-f7eaff:#f7eaff;
+  --legacy-f7f1fd:#f7f1fd;--legacy-f7f1ff:#f7f1ff;--legacy-f7f2ff:#f7f2ff;--legacy-f7f3e6:#f7f3e6;
+  --legacy-f7f3fa:#f7f3fa;--legacy-f7f6ff:#f7f6ff;--legacy-f7faf6:#f7faf6;--legacy-f8dec7:#f8dec7;
+  --legacy-f8e6f0:#f8e6f0;--legacy-f8f4fd:#f8f4fd;--legacy-f8f5e9:#f8f5e9;--legacy-f8f5ff:#f8f5ff;
+  --legacy-f8f8f5:#f8f8f5;--legacy-f8faf8:#f8faf8;--legacy-f9cdd997:#f9cdd997;--legacy-f9f0e9:#f9f0e9;
+  --legacy-f9f2ff:#f9f2ff;--legacy-f9f4fd:#f9f4fd;--legacy-f9f6fc:#f9f6fc;--legacy-f9fbf8:#f9fbf8;
+  --legacy-f9fcf8:#f9fcf8;--legacy-fadce1:#fadce1;--legacy-fae6f4:#fae6f4;--legacy-fae7c4:#fae7c4;
+  --legacy-faeee9:#faeee9;--legacy-faf2ff:#faf2ff;--legacy-faf6fd:#faf6fd;--legacy-faf6ff:#faf6ff;
+  --legacy-faf7fc:#faf7fc;--legacy-fafcf9:#fafcf9;--legacy-fbe5f1:#fbe5f1;--legacy-fbf4ff:#fbf4ff;
+  --legacy-fbf6ff:#fbf6ff;--legacy-fbf7ef:#fbf7ef;--legacy-fbf7ff:#fbf7ff;--legacy-fbf8ff:#fbf8ff;
+  --legacy-fbf9fe:#fbf9fe;--legacy-fbf9ff:#fbf9ff;--legacy-fbfaff:#fbfaff;--legacy-fbfcfa:#fbfcfa;
+  --legacy-fbfdfb:#fbfdfb;--legacy-fcf6ee:#fcf6ee;--legacy-fcf9ff:#fcf9ff;--legacy-fcfaff:#fcfaff;
+  --legacy-fcfdfb:#fcfdfb;--legacy-fdfaff:#fdfaff;--legacy-fdfbff:#fdfbff;--legacy-fdfefc:#fdfefc;
+  --legacy-fee500:#fee500;--legacy-ffa4ce:#ffa4ce;--legacy-ffaebf:#ffaebf;--legacy-ffb8cb:#ffb8cb;
+  --legacy-ffc6d9:#ffc6d9;--legacy-ffdc8c:#ffdc8c;--legacy-ffe3d5:#ffe3d5;--legacy-ffe4a58c:#ffe4a58c;
+  --legacy-ffe5a0:#ffe5a0;--legacy-ffe5ed:#ffe5ed;--legacy-ffe9e4:#ffe9e4;--legacy-ffeb30:#ffeb30;
+  --legacy-ffedee:#ffedee;--legacy-fff0eb:#fff0eb;--legacy-fff0ef:#fff0ef;--legacy-fff0f2:#fff0f2;
+  --legacy-fff0ff:#fff0ff;--legacy-fff1ed:#fff1ed;--legacy-fff1f2:#fff1f2;--legacy-fff2db:#fff2db;
+  --legacy-fff2f5:#fff2f5;--legacy-fff3f4:#fff3f4;--legacy-fff5ec:#fff5ec;--legacy-fff6e7:#fff6e7;
+  --legacy-fff6fc:#fff6fc;--legacy-fff7f4:#fff7f4;--legacy-fff7ff:#fff7ff;--legacy-fff8ff:#fff8ff;
+  --legacy-fff8ffbb:#fff8ffbb;--legacy-fff9ed:#fff9ed;--legacy-fff9f6:#fff9f6;--legacy-fff9fc:#fff9fc;
+  --legacy-fff9ff:#fff9ff;--legacy-fffaff:#fffaff;--legacy-fffdf5:#fffdf5;--legacy-fffdf9:#fffdf9;
+  --legacy-fffefa:#fffefa;--legacy-fffefe:#fffefe;--legacy-ffffff:#ffffff;--legacy-ffffffa8:#ffffffa8;
+  --legacy-rgb-0-0-0-p22:rgba(0,0,0,.22);--legacy-rgb-103-73-151-p055:rgba(103,73,151,.055);--legacy-rgb-106-74-159-p13:rgba(106,74,159,.13);--legacy-rgb-113-79-190-p14:rgba(113,79,190,.14);
+  --legacy-rgb-123-84-168-p075:rgba(123,84,168,.075);--legacy-rgb-229-134-153-p12:rgba(229,134,153,.12);--legacy-rgb-234-218-254-p24:rgba(234,218,254,.24);--legacy-rgb-248-222-199-p25:rgba(248,222,199,.25);
+  --legacy-rgb-255-221-226-p13:rgba(255,221,226,.13);--legacy-rgb-255-255-253-p90:rgba(255,255,253,.90);--legacy-rgb-255-255-255-p6:rgba(255,255,255,.6);--legacy-rgb-255-255-255-p75:rgba(255,255,255,.75);
+  --legacy-rgb-255-255-255-p8:rgba(255,255,255,.8);--legacy-rgb-255-255-255-p94:rgba(255,255,255,.94);--legacy-rgb-42-66-52-p045:rgba(42,66,52,.045);--legacy-rgb-45-28-68-p45:rgba(45,28,68,.45);
+  --legacy-rgb-45-82-58-p10:rgba(45,82,58,.10);--legacy-rgb-54-92-67-p045:rgba(54,92,67,.045);--legacy-rgb-55-91-69-p045:rgba(55,91,69,.045);--legacy-rgb-63-35-105-p045:rgba(63,35,105,.045);
+  --legacy-rgb-69-42-112-p10:rgba(69,42,112,.10);--legacy-rgb-7-3-12-p78:rgba(7,3,12,.78);--legacy-rgb-70-45-106-p045:rgba(70,45,106,.045);--legacy-rgb-73-33-108-p12:rgba(73,33,108,.12);
+  --legacy-rgb-75-56-111-p065:rgba(75,56,111,.065);--legacy-rgb-80-48-117-p065:rgba(80,48,117,.065);--legacy-rgb-83-54-151-p08:rgba(83,54,151,.08);--legacy-rgb-85-45-128-p13:rgba(85,45,128,.13);
+  --legacy-rgb-89-59-133-p13:rgba(89,59,133,.13);--legacy-rgb-90-58-136-p075:rgba(90,58,136,.075);--legacy-rgb-91-60-154-p12:rgba(91,60,154,.12);--legacy-rgb-92-55-134-p075:rgba(92,55,134,.075);
+  --legacy-rgb-92-62-136-p08:rgba(92,62,136,.08);--legacy-rgb-94-61-133-p055:rgba(94,61,133,.055);--legacy-transparent:transparent;--legacy-white:white;
+}

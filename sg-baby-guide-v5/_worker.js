@@ -297,8 +297,95 @@ async function prepare(db){
   await ensureColumn(db,"recommendations","listing_extra","TEXT",info.results||[]);
   await ensureColumn(db,"recommendations","guide_seed","INTEGER NOT NULL DEFAULT 0",info.results||[]);
 }
+const PUBLIC_SITE="https://sg-baby-guide.pages.dev";
+const DIRECTORY_ROUTES={
+  playdate:["플레이데이트","싱가포르에서 아이 또래 친구를 만나고, 가까운 동네 모임을 열어보세요."],
+  grocery:["로컬 장보기","싱가포르에서 구하기 쉬운 분유, 이유식 재료와 어린이 간식 정보를 찾아보세요."],
+  clinic:["병원·소아과","싱가포르 지역별 소아과 위치와 보호자 방문 후기를 찾아보세요."],
+  medicine:["약·상비약","싱가포르와 한국에서 구입하는 육아 상비약과 제품 정보를 모았어요."],
+  gear:["육아용품","기저귀, 유모차와 아기용품의 실사용 정보를 살펴보세요."],
+  compare:["제품 비교","기저귀와 분유의 제품 설명과 사용 후기를 나란히 비교해 보세요."],
+  outing:["키즈카페·나들이","싱가포르에서 아이와 가기 좋은 장소를 월령과 지역으로 찾아보세요."],
+  preschool:["어린이집·교육","싱가포르 영유아 보육과 유치원 정보를 찾아보세요."],
+  fruit:["월령별 과일","아기 월령에 맞춘 과일 손질과 제공 방법을 살펴보세요."],
+  nursery:["쇼핑몰 수유실","싱가포르 쇼핑몰 수유실의 위치와 기저귀 교환대, 정수기 등 편의시설을 찾아보세요."],
+  passes:["연간회원권·시즌패스","아이와 자주 가는 동물원, 전시관과 가족 시설의 회원권을 살펴보세요."],
+  prep:["외출·여행 체크리스트","아기와 외출하거나 여행할 때 챙길 준비물을 확인해 보세요."],
+  benefit:["부모급여 계산기","한국 출입국 일정에 따른 부모급여 예상액을 확인해 보세요."],
+  living:["싱가포르 생활","비자, 예방접종, 육아 행정과 일상 정보를 모았어요."],
+  recommendations:["우리들의 추천","싱가포르에 사는 부모가 공유한 제품과 장소를 찾아보세요."]
+};
+const PUBLIC_REGIONS={west:"서부",north:"북부",central:"중부",east:"동부",south:"남부"};
+const REGION_TOPICS=["nursery","outing","clinic","passes","preschool","playdate"];
+const GROUP_ROUTE_ALIASES={goingout:"outing",shopping:"grocery",babygear:"gear",health:"clinic",livinggroup:"living"};
+const escapePage=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
+
+function directoryRoute(path){
+  const category=path.match(/^\/category\/([a-z]+)\/?$/)?.[1];
+  if(category&&(Object.hasOwn(DIRECTORY_ROUTES,category)||Object.hasOwn(GROUP_ROUTE_ALIASES,category))){
+    const actual=GROUP_ROUTE_ALIASES[category]||category;
+    const [title,description]=DIRECTORY_ROUTES[actual];
+    return {title,description,category:actual,canonical:"/category/"+actual};
+  }
+  const region=path.match(/^\/region(?:\/([a-z]+)(?:\/([a-z]+))?)?\/?$/);
+  if(!region)return null;
+  const [,zone,topic]=region;
+  if((zone&&zone!=="all"&&!Object.hasOwn(PUBLIC_REGIONS,zone))||(topic&&!REGION_TOPICS.includes(topic)))return null;
+  const place=PUBLIC_REGIONS[zone]?"싱가포르 "+PUBLIC_REGIONS[zone]:"싱가포르 지역별";
+  const topicTitle=topic?DIRECTORY_ROUTES[topic][0]:"육아 정보";
+  const description=place+"의 "+(topic?topicTitle+" 정보를":"수유실, 나들이, 병원과 모임 정보를")+" 한곳에서 찾아보세요.";
+  return {title:place+" "+topicTitle,description,region:zone,topic,
+    canonical:"/region"+(zone&&zone!=="all"||topic?"/"+zone:"")+(topic?"/"+topic:"")};
+}
+
+async function serveDirectoryPage(req,env,route){
+  const asset=await env.ASSETS.fetch(new Request(new URL("/",req.url),{method:"GET"}));
+  if(!asset.ok)return asset;
+  const input=await asset.text();
+  const dataLine=input.split("\n").find(line=>line.startsWith("const DATA="));
+  const recordsText=dataLine?.slice("const DATA=".length).trimEnd().replace(/;$/,"");
+  let records=[];
+  if(recordsText){
+    try{records=JSON.parse(recordsText).records||[];}catch{}
+  }
+  const zone=route.region&&route.region!=="all"?route.region:null;
+  const topic=route.category||route.topic;
+  const matches=records.filter(item=>(!topic||item.category===topic)&&(!zone||item.region?.toLowerCase()===zone)&&(!route.canonical.startsWith("/region")||REGION_TOPICS.includes(item.category)));
+  const seeds=[...FAMILY_SEEDS,...NEW_NURSERY_SEEDS].flatMap(([,category,title,region,,,desc])=>
+    (!topic||category===topic)&&(!zone||region.toLowerCase()===zone)?[{title,desc}]:[]);
+  const preview=[...matches,...seeds].slice(0,4).map(item=>
+    "<li><strong>"+escapePage(item.title)+"</strong>"+(item.desc?"<p>"+escapePage(item.desc)+"</p>":"")+"</li>").join("");
+  const links=(route.region!==undefined||route.canonical==="/region"?
+    Object.entries(PUBLIC_REGIONS).map(([key,label])=>["/region/"+key,label]):
+    ["outing","clinic","nursery","playdate"].map(key=>["/category/"+key,DIRECTORY_ROUTES[key][0]]))
+    .map(([href,label])=>'<a class="ui-button" href="'+href+'">'+escapePage(label)+'</a>').join(" ");
+  const title=escapePage(route.title+" | 싱가포르 육아백과"),desc=escapePage(route.description),canonical=PUBLIC_SITE+route.canonical;
+  const html=input.replace(/<title>[^<]*<\/title>/,()=>"<title>"+title+"</title>")
+    .replace(/(<meta (?:name="twitter:title"|property="og:title") content=")[^"]+/g,(_,prefix)=>prefix+title)
+    .replace(/(<meta (?:name="description"|name="twitter:description"|property="og:description") content=")[^"]+/g,(_,prefix)=>prefix+desc)
+    .replace(/(<meta property="og:url" content="|<link rel="canonical" href=")[^"]+/g,(_,prefix)=>prefix+canonical)
+    .replace('id="homeLanding" class="homeLanding"','id="homeLanding" class="homeLanding hide"')
+    .replace("<!-- ROUTE_PREVIEW -->",()=>'<section id="routePreview" class="route-preview"><h1>'+escapePage(route.title)+'</h1><p>'+desc+'</p>'+
+      (preview?"<ul>"+preview+"</ul>":"")+'<nav aria-label="관련 육아 정보">'+links+'</nav></section>');
+  return new Response(req.method==="HEAD"?null:html,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=300"}});
+}
+
+function directorySitemap(){
+  const paths=["/","/region",...Object.keys(DIRECTORY_ROUTES).map(key=>"/category/"+key),
+    ...Object.keys(PUBLIC_REGIONS).flatMap(zone=>["/region/"+zone,...REGION_TOPICS.map(topic=>"/region/"+zone+"/"+topic)])];
+  return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+
+    paths.map(path=>"<url><loc>"+PUBLIC_SITE+path+"</loc></url>").join("")+"</urlset>";
+}
+
 export default {async fetch(req,env){
   const url=new URL(req.url);
+  if(req.method==="GET"||req.method==="HEAD"){
+    if(url.pathname==="/sitemap.xml")return new Response(req.method==="HEAD"?null:directorySitemap(),{headers:{"content-type":"application/xml; charset=utf-8"}});
+    if(url.pathname==="/robots.txt")return new Response(req.method==="HEAD"?null:"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: "+PUBLIC_SITE+"/sitemap.xml\n",{headers:{"content-type":"text/plain; charset=utf-8"}});
+    const route=directoryRoute(url.pathname);
+    if(route)return serveDirectoryPage(req,env,route);
+    if(/^\/(category|region)(?:\/|$)/.test(url.pathname))return new Response("페이지를 찾을 수 없어요.",{status:404,headers:{"content-type":"text/plain; charset=utf-8"}});
+  }
   const isHealth=url.pathname==="/api/status";
   const deleteMatch=url.pathname.match(/^\/api\/recommendations\/([0-9a-fA-F-]{36})$/);
   const productDelete=url.pathname.match(/^\/api\/product-reviews\/([0-9a-fA-F-]{36})$/);
