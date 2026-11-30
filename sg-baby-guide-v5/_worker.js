@@ -2,6 +2,8 @@
 const CATEGORIES=new Set(["grocery","clinic","medicine","gear","outing","preschool","fruit","living","prep","nursery","passes"]);
 const LISTING_SUBCATEGORIES={"nursery":["수유실","가족화장실"],"passes":["연간회원권","시즌패스"],"grocery":["치즈","요거트","분유","버터","떡뻥·간식","이유식 재료","생선·단백질","이유식·간편식","기타"],"gear":["기저귀","유모차","보습 로션·크림","이유식용품","목욕용품","놀이용품","위생·건강","기타"],"outing":["관람·체험","실내 놀이터","야외","식당"],"clinic":["소아과·병원","치과","기타 의료기관"],"medicine":["상비약","기타"],"preschool":["유치원 후기","Infant Care","Childcare","기타 교육"],"living":["예방접종","건강 가이드","어린이집","비자","도우미","기타 생활 정보"]};
 const isFamilyDirectory=category=>category==="nursery"||category==="passes";
+const LOCAL_LISTING_CATEGORIES=new Set(["nursery","outing","clinic","passes","preschool"]);
+const TEST_PLAYDATE_PLACE="[TEST] PLQ몰 키즈카페";
 const NURSERY_FEATURES=new Set(['changing', 'water', 'chair', 'sink', 'private', 'lock', 'outlet', 'stroller', 'toilet', 'child-seat', 'auto-door']);
 const LISTING_REGIONS=new Set(["West","North","Central","East","South","Unknown"]);
 const LISTING_AGE_BANDS=new Set(["0-6m","6-12m","12-24m","24m+"]);
@@ -235,6 +237,10 @@ function directoryListing(row){
       if(suffix===105){row.url=photoPage;listing_extra.notes="이용자 메모: 이용하기 좋았어요. 세부 시설 정보는 2019년 방문 가이드 기준이에요.";}
     }
     if(suffix===103)row.url="https://www.velocitynovena.com/about-us/";
+    if(row.category==="passes"||row.category==="nursery"){
+      listing_extra.checked="2026-11-30";
+      listing_extra.checkedLabel=row.category==="passes"?"공식 가격 확인일":"공식 위치 확인일";
+    }
   }
   return {...row,listing_age,listing_extra};
 }
@@ -403,8 +409,9 @@ export default {async fetch(req,env){
             p.details,p.notes,p.region,p.created_at,n.number AS edition,
             COALESCE(p.author_hash=?,0) AS owned
           FROM playdates p JOIN playdate_numbers n ON n.playdate_id=p.id
-          WHERE p.approved=1 ORDER BY p.starts_at ASC LIMIT 120
-        `).bind(author).all();
+          WHERE p.approved=1 AND (p.place<>? OR p.author_hash=?)
+          ORDER BY p.starts_at ASC LIMIT 120
+        `).bind(author,TEST_PLAYDATE_PLACE,author).all();
         const participants=await env.DB.prepare("SELECT playdate_id,nickname,child_month FROM playdate_participants ORDER BY joined_at ASC LIMIT 3000").all();
         const byId=new Map();
         for(const p of participants.results||[]){
@@ -462,7 +469,7 @@ export default {async fetch(req,env){
       const categories={"nursery":["수유실","쇼핑몰 수유실","기저귀갈이대","nursing room"],"passes":["연간회원권","연간 회원권","시즌패스","시즌 패스","annual pass"],"clinic":["병원","소아과","병원 소아과","의료기관","clinic","hospital"],"grocery":["장보기","로컬 장보기","먹거리"],"gear":["육아용품","육아 용품"],"medicine":["약","상비약","약 상비약"],"outing":["나들이","키즈카페","가볼만한 곳","가볼 만한 곳","아이와 외출"],"preschool":["어린이집","교육","어린이집 교육"],"living":["생활 정보","싱가포르 생활"]};
       const category=Object.keys(categories).find(key=>categories[key].includes(q.toLowerCase()))||null;
       const rec=await env.DB.prepare("SELECT CASE WHEN listing_subcategory IS NULL THEN 'recommendation' ELSE 'listing' END AS kind,category,title,listing_subcategory AS snippet,id FROM recommendations WHERE approved=1 AND ((? IS NOT NULL AND category=?) OR (? IS NULL AND (title LIKE ? ESCAPE '\\' OR listing_subcategory LIKE ? ESCAPE '\\'))) ORDER BY created_at DESC LIMIT 6").bind(category,category,category,pattern,pattern).all();
-      const plays=category?null:await env.DB.prepare("SELECT 'playdate' AS kind,'playdate' AS category,place AS title,NULL AS snippet,id FROM playdates WHERE approved=1 AND place LIKE ? ESCAPE '\\' ORDER BY starts_at DESC LIMIT 5").bind(pattern).all();
+      const plays=category?null:await env.DB.prepare("SELECT 'playdate' AS kind,'playdate' AS category,place AS title,NULL AS snippet,id FROM playdates WHERE approved=1 AND place<>? AND place LIKE ? ESCAPE '\\' ORDER BY starts_at DESC LIMIT 5").bind(TEST_PLAYDATE_PLACE,pattern).all();
       return reply({items:[...(rec.results||[]),...(plays?.results||[])]});
     }
     if(summaryPath){
@@ -680,22 +687,28 @@ export default {async fetch(req,env){
       return reply({error:"추천 시작 월령은 0~48개월 사이에서 선택해 주세요."},400);
     const savedAges=ages?.length?JSON.stringify([...new Set(ages)]):null;
     let extra=null;
+    const data=d.listing_extra||{};
+    const visited=LOCAL_LISTING_CATEGORIES.has(category)?norm(data.visited,16):"";
+    const date=Date.parse(visited+"T00:00:00Z");
+    if(visited&&(!/^\d{4}-\d{2}-\d{2}$/.test(visited)||!Number.isFinite(date)||new Date(date).toISOString().slice(0,10)!==visited)){
+      return reply({error:"방문일 또는 가격 확인일을 확인해 주세요."},400);
+    }
     if(isFamilyDirectory(category)){
-      const data=d.listing_extra||{};
       const notes=norm(data.notes,350);
       if(category==="nursery"){
         const features=Array.isArray(data.features)?[...new Set(data.features.filter(id=>NURSERY_FEATURES.has(id)))]:[];
-        const visited=typeof data.visited==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(data.visited)?data.visited:"";
         extra=JSON.stringify({floor:norm(data.floor,45),directions:norm(data.directions,180),visited,features,notes});
       }else{
         const price=data.price??null;
         if(price!==null&&(!Number.isFinite(price)||price<0||price>100000))return reply({error:"가격을 싱가포르 달러로 확인해 주세요."},400);
         const basis=norm(data.basis,75);
         if(price!==null&&!basis)return reply({error:"가격 기준을 적어 주세요. 예: 성인 1인, 가족권, 시작가."},400);
-        extra=JSON.stringify({price,basis,duration:norm(data.duration,45),notes});
+        extra=JSON.stringify({price,basis,duration:norm(data.duration,45),visited,notes});
       }
+    }else if(visited){
+      extra=JSON.stringify({visited});
     }
-    const sub=listingSubcategory||null,region=sub&&["outing","clinic","nursery","passes","preschool"].includes(category)?listingRegion||"Unknown":null;
+    const sub=listingSubcategory||null,region=sub&&LOCAL_LISTING_CATEGORIES.has(category)?listingRegion||"Unknown":null;
     if(recommendationEdit){
       const id=deleteMatch[1];
       const previous=await env.DB.prepare("SELECT url,photo_data IS NOT NULL AS has_photo,link_photo_url,link_photo_checked FROM recommendations WHERE id=? AND approved=1 AND author_hash=?").bind(id,author).first();

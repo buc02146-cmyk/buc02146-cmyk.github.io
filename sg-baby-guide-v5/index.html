@@ -622,7 +622,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 /* New mobile-first hero, grid, playful stickers and robust dark mode */
 .homeLanding .hero-copy{align-self:center}
 .homeLanding .hero-art-interactive{margin:0;max-width:430px!important;padding-bottom:15px;overflow:visible}
-.homeLanding .hero-art-interactive::after{content:'TAP TO TALK ✦'!important;right:10px!important;bottom:-1px!important;color:#8154b6!important;font-size:10px!important;letter-spacing:.12em}
+.homeLanding .hero-art-interactive::after{content:'아기들을 눌러보세요'!important;right:10px!important;bottom:-1px!important;color:#8154b6!important;font-size:10px!important;letter-spacing:.12em}
 .homeLanding .pixel-hero-scene{image-rendering:auto!important;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:contain;transform-origin:50% 78%;display:block;filter:drop-shadow(0 10px 15px rgba(73,33,108,.12))}
 .homeLanding .hero-speech{z-index:5;right:3%;top:-9%;padding:12px 18px;border-radius:19px 19px 6px 19px;box-shadow:0 9px 24px rgba(85,45,128,.13);background:#fff!important;color:#64429a!important;border-color:#e4d5f1!important}
 .homeLanding .hero-talker{position:absolute;top:15px;left:8px;background:#f5ecff;border:1px solid #e4d2f6;border-radius:999px;color:#7a5aa6;padding:5px 9px;font-size:10px;font-weight:800;pointer-events:none;z-index:4;opacity:0;transition:opacity .2s}
@@ -1045,7 +1045,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .listing-age-bands>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .listing-dialog .listing-age-bands label{display:flex;align-items:center;gap:6px;margin:0}
 .listing-dialog .listing-age-bands input{width:auto;margin:0}
-.listing-dialog #listingStartingAge[hidden]{display:none}
+.listing-dialog #listingStartingAge[hidden],.listing-dialog #listingSourceDate[hidden]{display:none}
 @media(prefers-color-scheme:dark){.listing-age-bands{border-color:#735e86}}
 #homeLanding .home-playdate-teaser{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding-inline-end:12px}
 #homeLanding .home-playdate-teaser::after{display:none}
@@ -1105,6 +1105,52 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  .nearby-zones a{background:#2f223d;border-color:#845eb0;color:#f0d8ff}
  .nearby-zones a:hover,.nearby-zones a[aria-current="page"]{background:#8050ac;border-color:#ad83d7}
  }
+ /* The home header carries the animation. Directories use quieter surfaces. */
+ #homeLanding .landing-action-card::before,
+ #homeLanding .home-heading h2::before,#homeLanding .home-recent::before,
+ #homeLanding .category::before,#homeLanding .category::after{content:none!important;display:none!important}
+ #homeLanding .category .cat-art{transform:none;box-shadow:none}
+ #homeLanding .category{background:#fff!important;box-shadow:none!important;border:1px solid #e5dcec!important}
+ #homeLanding .category:hover{border-color:#a787cc!important}
+ #homeLanding .landing-action-card.home-nearby{background:#f9f6fc!important;box-shadow:none!important;border-color:#e4d7ee!important}
+ #homeLanding .home-nearby p{margin:5px 0 9px!important}
+ #homeLanding .landing-action-card.home-playdate{background:#f0e6fb!important;box-shadow:none!important}
+ #homeLanding .home-search{margin:12px 0 16px;padding:0;border:0;box-shadow:none;background:transparent!important}
+ #homeLanding .home-search-row input{min-height:44px}
+ #homeLanding .home-field-note{margin:14px 0 18px;}
+ #homeLanding .home-field-note h2{font-size:1rem;margin:0 0 7px;}
+ .home-field-link{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid #dbcee7;border-bottom:1px solid #dbcee7;padding:9px 6px 9px 0;color:inherit;text-decoration:none;}
+ .home-field-link:hover strong{text-decoration:underline;text-underline-offset:3px;}
+ .home-field-link img{width:104px;height:81px;object-fit:cover;object-position:center 26%;border-radius:7px;}
+ .home-field-link div{display:grid;gap:2px;}
+ .home-field-link strong{font-size:1rem;}
+ .home-field-link div span,.home-field-link small{font-size:.79rem;}
+ .field-note-region,.home-field-link small{color:var(--muted);}
+ .field-note-arrow{color:#7147a6;font-size:1.2rem;}
+ .home-contribute{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:15px 0 12px;padding:10px 0;border-block:1px solid #e2d7ea;}
+ .home-contribute p{margin:0;font-size:.87rem;}
+ .home-contribute div{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+ .home-contribute button{min-height:42px;border:1px solid #6d43a5;border-radius:8px;background:#6d43a5;color:white;padding:6px 12px;font-weight:700;}
+ .home-contribute a{font-size:.82rem;}
+ .place-freshness{display:block;margin:5px 0 8px;font-size:.74rem;color:var(--muted);line-height:1.45;}
+ @media(min-width:821px){
+  #homeLanding .landing-action-card.home-playdate{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+  #homeLanding .home-playdate .landing-card-inner{display:grid;gap:10px;}
+  #homeLanding .home-playdate .landing-card-actions{justify-content:start}
+  #homeLanding .home-playdate .home-playdate-recruiting{margin:0}
+  #homeLanding .home-playdate .home-playdate-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+ }
+ @media(max-width:430px){
+  .home-field-link{grid-template-columns:75px minmax(0,1fr) auto;gap:9px;}
+  .home-field-link img{width:75px;height:80px;}
+ }
+ @media(prefers-color-scheme:dark){
+  #homeLanding .category{background:#2b2336!important;border-color:#5d4675!important;}
+  #homeLanding .landing-action-card.home-nearby{background:#2b2236!important;border-color:#674c7f!important;}
+  #homeLanding .landing-action-card.home-playdate{background:#3a2b4c!important;}
+  .home-field-link,.home-contribute{border-color:#614a76;}
+  .field-note-arrow{color:#dfbef9;}
+ }
 </style>
 </head>
 <body>
@@ -1115,7 +1161,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  <div class="hero">
   <div class="hero-stardust" aria-hidden="true"></div>
   <div class="hero-copy">
-    <div class="eyebrow"><span class="eyebrow-dot"></span> OUR LITTLE SINGAPORE</div>
     <h1>싱가포르<br class="hero-mobile-break"> 육아백과</h1>
     <p>장보기, 병원, 교육 정보부터 우리 아이 또래 친구를 만나는 플레이데이트까지.<br class="hero-desktop-break"> 나만의 육아 추천템과 좋았던 장소를 직접 남기고, 육아 경험도 함께 나눠요.</p>
     
@@ -1130,7 +1175,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </div>
 
  <section class="landing-action-card home-playdate" aria-labelledby="homePlaydateTitle">
-  <div class="landing-card-inner"><div class="landing-card-copy"><span class="landing-card-eyebrow">MEET &amp; PLAY</span>
+  <div class="landing-card-inner"><div class="landing-card-copy">
    <h2 id="homePlaydateTitle">🧸 곧 열리는 플레이데이트</h2>
    <p>처음 참여하는 분도 환영해요 💜<br>가까운 동네에서 우리 아이 또래 친구도 만나고, 엄마·아빠도 편하게 소통해 보세요.</p></div>
    <div class="landing-card-actions"><button id="homePlaydateOpen" class="landing-primary-btn" type="button">모임 모집하기 <span aria-hidden="true">↗</span></button>
@@ -1157,28 +1202,32 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
    <a href="#passes" data-home-shortcut="passes">🎟️ <span>연간회원권</span></a>
   </div>
  </nav>
- <section class="landing-action-card home-search" aria-labelledby="homeSearchHeading">
-  <div class="landing-card-inner">
-   <div class="landing-card-copy">
-    <span class="landing-card-eyebrow">SEARCH &amp; FIND</span>
-    <h2 id="homeSearchHeading">🔎 찾고 싶은 육아정보가 있나요?</h2>
+ <section class="home-search" role="search" aria-label="육아정보 통합검색">
+  <div class="home-search-row"><input id="globalSearch" type="search" autocomplete="off" placeholder="예: 소아과, 수유실, 분유" aria-label="육아정보 통합검색"><button id="globalSearchClear" type="button" aria-label="검색 지우기">지우기</button></div>
+  <div id="globalResults" class="global-results hide"></div>
+ </section>
+ <section class="home-field-note" aria-labelledby="homeFieldNoteTitle">
+  <h2 id="homeFieldNoteTitle">동네에서 찾은 육아 정보</h2>
+  <a class="home-field-link" href="#nearby/Central/nursery" data-home-woodleigh>
+   <img src="/woodleigh-entrance.jpg" alt="The Woodleigh Mall 지하 1층 가족화장실 입구" width="128" height="96" loading="lazy" decoding="async">
+   <div><span class="field-note-region">Woodleigh · B1</span><strong>The Woodleigh Mall 수유실</strong>
+    <span>MRT에서 나와 에스컬레이터를 타고 올라오면 바로 왼쪽이에요.</span>
+    <small>이용자 제보 · <time datetime="2026-11-30">2026.11.30</time></small>
    </div>
-   <div class="home-search-row"><input id="globalSearch" type="search" autocomplete="off" placeholder="제품, 장소, 병원 검색" aria-label="육아정보 통합검색"><button id="globalSearchClear" type="button" aria-label="검색 지우기">지우기</button></div>
-  </div><div id="globalResults" class="global-results hide"></div>
+   <span aria-hidden="true" class="field-note-arrow">→</span>
+  </a>
  </section>
  <div class="home-heading home-categories-heading"><h2><span class="category-heading-icon" aria-hidden="true">📚</span> <span>카테고리 둘러보기</span></h2></div>
  <div id="categories" class="categories"></div>
- <section class="landing-action-card quick-recommend" aria-labelledby="quickRecommendHeading">
-  <div class="landing-card-inner"><div class="landing-card-copy"><span class="landing-card-eyebrow">SHARE YOUR FAVORITES</span>
-   <h2 id="quickRecommendHeading">💡 추천하고 싶은 장소나 물건이 있나요?</h2>
-   <p>우리 가족이 좋았던 제품, 병원, 키즈카페, 외출 장소를 함께 나눠 주세요. <a class="community-list-link" href="#recommendations" data-home-shortcut="recommendations">우리들의 추천 보기</a></p></div>
-   <div class="landing-card-actions"><button id="quickRecommendOpen" class="landing-primary-btn" type="button">추천 남기기 <span aria-hidden="true">↗</span></button></div>
-  </div>
+ <section class="home-contribute" aria-label="추천 나누기">
+  <p>다른 부모에게 알려주고 싶은 제품이나 장소가 있나요?</p>
+  <div><button id="quickRecommendOpen" type="button">추천 남기기</button>
+   <a class="community-list-link" href="#recommendations" data-home-shortcut="recommendations">우리들의 추천 보기</a></div>
  </section>
  <section class="home-recent"><div class="home-heading"><h2>💬 새로 올라온 사용 후기</h2><p>이웃이 남긴 후기와 새로 등록한 추천을 만나보세요.</p></div><div id="homeRecentReviews" class="recent-grid"><p class="muted">최신 후기를 불러오는 중입니다…</p></div></section>
 </section>
 <section id="detail" class="detail" aria-live="polite">
- <div class="detail-head"><div><small>Singapore Parenting Guide</small><h2 id="sectionTitle"></h2><p id="sectionDescription"></p></div><button class="homebtn" id="backHome">← 전체 카테고리</button></div>
+ <div class="detail-head"><div><h2 id="sectionTitle"></h2><p id="sectionDescription"></p></div><button class="homebtn" id="backHome">← 전체 카테고리</button></div>
  <nav id="groupTabs" class="group-tabs hide" aria-label="카테고리 내부 메뉴"></nav>
  <div id="subnav" class="subnav"></div>
  <div id="toolbar" class="toolbar"></div>
@@ -1236,7 +1285,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
    <fieldset id="nurseryListingFields" class="listing-age-bands" hidden disabled><legend>수유실 정보</legend>
     <label>층<input name="extra_floor" maxlength="45" placeholder="예: B1"></label>
     <label>찾아가는 길<input name="extra_directions" maxlength="180" placeholder="예: MRT 에스컬레이터 바로 왼쪽"></label>
-    <label>방문일 (선택)<input name="extra_visited" type="date"></label>
     <p>직접 확인한 시설을 선택해 주세요.</p><div id="nurseryListingChoices" class="feature-choices"></div>
     <label>특이사항<textarea name="nursery_notes" rows="2" maxlength="350" placeholder="예: 보호자 출입 안내, 유모차가 들어갈 수 있는지, 문 여는 방법"></textarea></label>
    </fieldset>
@@ -1246,6 +1294,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <label>유효기간<input name="extra_duration" maxlength="45" placeholder="예: 12개월"></label>
     <label>이용 조건·특이사항<textarea name="pass_notes" rows="2" maxlength="350" placeholder="예: 거주지 요건, 예약, 제외일"></textarea></label>
    </fieldset>
+   <label id="listingSourceDate" hidden><span id="listingSourceDateText">마지막 방문일 (선택)</span><input name="extra_visited" type="date" disabled></label>
    <fieldset id="listingAgeBands" class="listing-age-bands" hidden disabled><legend>추천 월령대 (선택)</legend><div id="listingAgeChoices"></div></fieldset>
    <label id="listingStartingAge" hidden>추천 시작 월령 (선택)<select name="listing_min_month" disabled></select></label>
    <label id="listingNameLabel" for="listingName"></label><input id="listingName" name="title" minlength="2" maxlength="90" required>
@@ -1362,6 +1411,7 @@ window.addEventListener('hashchange',restoreNavigationFromUrl);
 const LISTING_SUBCATEGORIES={"nursery":["수유실","가족화장실"],"passes":["연간회원권","시즌패스"],"grocery":["치즈","요거트","분유","버터","떡뻥·간식","이유식 재료","생선·단백질","이유식·간편식","기타"],"gear":["기저귀","유모차","보습 로션·크림","이유식용품","목욕용품","놀이용품","위생·건강","기타"],"outing":["관람·체험","실내 놀이터","야외","식당"],"clinic":["소아과·병원","치과","기타 의료기관"],"medicine":["상비약","기타"],"preschool":["유치원 후기","Infant Care","Childcare","기타 교육"],"living":["예방접종","건강 가이드","어린이집","비자","도우미","기타 생활 정보"]};
 const RATED_LISTING_CATEGORIES=new Set(['grocery','gear','outing','clinic','nursery','passes']);
 const isFamilyDirectory=category=>category==='nursery'||category==='passes';
+const LOCAL_LISTING_CATEGORIES=new Set(['nursery','outing','clinic','passes','preschool']);
 const NURSERY_FEATURES={'changing': '기저귀갈이대', 'water': '온·냉수 정수기', 'chair': '수유의자', 'sink': '세면대', 'private': '분리된 수유 공간', 'lock': '잠금장치', 'outlet': '콘센트', 'stroller': '유모차 공간', 'toilet': '유아 변기', 'child-seat': '유아 안전의자', 'auto-door': '자동문'};
 const CLINIC_REGIONS={All:'전체 지역',Central:'Central · 중부',West:'West · 서부',East:'East · 동부',North:'North · 북부',South:'South · 남부',Unknown:'기타 · 지역 미지정'};
 const LISTING_ITEM_NAMES={nursery:'수유실',passes:'회원권·패스',grocery:'제품',gear:'제품',clinic:'병원·의료기관',medicine:'약·상비약',outing:'장소',preschool:'교육기관',living:'생활 정보'};
@@ -1454,6 +1504,10 @@ function syncListingFields(form){
  }
  $('#listingRegion').hidden=region.disabled;
  region.value=state.category==='nearby'&&nearbyRegion?nearbyRegion:category===state.category&&state.region!=='All'?state.region:'Unknown';
+ const sourceDate=$('#listingSourceDate');
+ sourceDate.hidden=!LOCAL_LISTING_CATEGORIES.has(category);
+ form.elements.namedItem('extra_visited').disabled=sourceDate.hidden;
+ $('#listingSourceDateText').textContent=category==='passes'?'가격 확인일 (선택)':'마지막 방문일 (선택)';
  const ageBands=$('#listingAgeBands');
  ageBands.hidden=!category||category==='outing'||isFamilyDirectory(category);
  ageBands.disabled=ageBands.hidden;
@@ -1514,8 +1568,9 @@ function initListingDialog(){
    values.listing_extra={floor:values.extra_floor,directions:values.extra_directions,visited:values.extra_visited,features:fields.getAll('extra_features'),notes:values.nursery_notes};
   }
   if(values.category==='passes'){
-   values.listing_extra={price:values.extra_price===''?null:Number(values.extra_price),basis:values.extra_basis,duration:values.extra_duration,notes:values.pass_notes};
+   values.listing_extra={price:values.extra_price===''?null:Number(values.extra_price),basis:values.extra_basis,duration:values.extra_duration,visited:values.extra_visited,notes:values.pass_notes};
   }
+  if(!values.listing_extra&&LOCAL_LISTING_CATEGORIES.has(values.category))values.listing_extra={visited:values.extra_visited};
   for(const name of Object.keys(values))if(name.startsWith('extra_')||name==='pass_notes'||name==='nursery_notes')delete values[name];
   const id=form.dataset.editId;
   const file=values.photoFile;
@@ -1625,6 +1680,13 @@ function reviewBody(item,showHelpful=true){
 function reviewFold(item,label){
  return item.review?'<details class="review-fold"><summary>'+e(label)+'</summary>'+reviewBody(item)+'</details>':'';
 }
+function placeFreshness(x){
+ if(!LOCAL_LISTING_CATEGORIES.has(x.category))return '';
+ const {visited,checked,checkedLabel}=x.extra||{};
+ const day=visited||checked;
+ const label=visited?(x.category==='passes'?'가격 확인일 (이용자)':'마지막 방문일'):(checkedLabel||'정보 확인일');
+ return '<small class="place-freshness">'+(day?e(label)+' · <time datetime="'+e(day)+'">'+e(day.replaceAll('-','.'))+'</time>':'최근 확인일 미등록')+'</small>';
+}
 function familyDirectoryDetails(x){
  const info=x.extra||{};
  const labels=(info.features||[]).map(id=>NURSERY_FEATURES[id]).filter(Boolean);
@@ -1637,7 +1699,6 @@ function familyDirectoryDetails(x){
  return (x.category==='passes'?'<div class="pass-price"><strong>'+e(price)+'</strong>'+(comparison?' <span>'+e(comparison)+'</span>':'')+'</div>':'')
   +(floors?'<p class="room-directions"><strong>'+e(floors)+'</strong></p>':'')
   +(labels.length?'<ul class="facility-tags">'+labels.map(label=>'<li>'+e(label)+'</li>').join('')+'</ul>':'')
-  +(info.visited?'<small>방문일 '+e(info.visited)+'</small>':'')
   +(info.notes?'<div class="note">'+e(info.notes)+'</div>':'')+gallery+credit
   +(x.communityId?helpfulButton(x.communityId,x.helpfulCount,x.helped,true):'');
 }
@@ -1672,7 +1733,7 @@ function cardHTML(x){
  +'<button type="submit">후기 등록</button><span class="product-review-status" aria-live="polite"></span></form>'
  +'<small class="product-review-privacy">후기는 다른 방문자에게 공개됩니다. 아이 이름이나 개인정보는 작성하지 마세요.</small></div></details>':'';
 
- return '<article class="product '+(x.category==='living'&&!x.photo?'living-text-only':'')+'">'+visual+'<div class="product-body">'+top+'<h3>'+e(x.title)+'</h3>'+clinicArea+description+(family?familyDirectoryDetails(x):'')+warning+reviewMeter+listingRatingHTML(x)+photoSource+review+productReviews+link+recommendationActions(x)+'</div></article>';
+ return '<article class="product '+(x.category==='living'&&!x.photo?'living-text-only':'')+'">'+visual+'<div class="product-body">'+top+'<h3>'+e(x.title)+'</h3>'+clinicArea+placeFreshness(x)+description+(family?familyDirectoryDetails(x):'')+warning+reviewMeter+listingRatingHTML(x)+photoSource+review+productReviews+link+recommendationActions(x)+'</div></article>';
 }
 
 
@@ -1815,7 +1876,7 @@ function renderNearby(){
    (html?'<div class="'+(category==='outing'?'location-grid':'cards')+'">'+html+'</div>':
     '<p class="empty">'+(nearbyListingsStatus==='loading'?'정보를 불러오는 중이에요.':'이 지역에 등록된 정보가 없어요.')+'</p>')+'</section>';
  }).join('');
- const posts=playdateCache.filter(post=>post.region===nearbyRegion&&Date.parse(post.starts_at+'+08:00')>Date.now()&&!playdateAttendance(post).full);
+ const posts=playdateCache.filter(post=>!isTestPlaydate(post)&&post.region===nearbyRegion&&Date.parse(post.starts_at+'+08:00')>Date.now()&&!playdateAttendance(post).full);
  const playdateHtml=posts.length?'<div class="home-playdate-grid">'+posts.map(post=>playdateCard(post,true)).join('')+'</div>':
   '<p class="empty">'+(nearbyPlaydatesStatus==='loading'?'모임을 불러오는 중이에요.':nearbyPlaydatesStatus==='error'?'모임을 불러오지 못했어요.':'지금 모집 중인 모임이 없어요.')+'</p>';
  panel.innerHTML=(nearbyListingsStatus==='error'?'<p class="source-note">최근 등록된 정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p>':'')+
@@ -1864,7 +1925,7 @@ function locationHTML(x,n){
  const review=reviewFold(x,'방문 후기 보기');
  const links=(x.url?'<a href="'+e(x.url)+'" target="_blank" rel="noopener noreferrer">시설 안내 ↗</a>':'')+((n||x.communityId)?'<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.title+', '+(x.communityId?'Singapore':address))+'" target="_blank" rel="noopener noreferrer">길찾기 ↗</a>':'');
  const photo=x.photo?'<img class="place-thumb" src="'+e(x.photo)+'" loading="lazy" alt="'+e(x.title)+' 사진" onerror="this.remove()">':'';
- return '<article class="location"><span class="num '+(x.status==='bad'?'bad':'')+'">'+(n||'—')+'</span><div class="location-body"><h3>'+e(x.title)+'</h3><div class="meta">'+e(regionNames[x.region]||x.region)+' · '+e(x.kind||'장소')+(x.status==='bad'?' · 비추천 의견':'')+'</div>'+ageLabel+description+listingRatingHTML(x)+review+'<p>'+e(address)+'</p><div class="location-links">'+links+'</div>'+recommendationActions(x)+'</div>'+photo+'</article>';
+ return '<article class="location"><span class="num '+(x.status==='bad'?'bad':'')+'">'+(n||'—')+'</span><div class="location-body"><h3>'+e(x.title)+'</h3><div class="meta">'+e(regionNames[x.region]||x.region)+' · '+e(x.kind||'장소')+(x.status==='bad'?' · 비추천 의견':'')+'</div>'+ageLabel+placeFreshness(x)+description+listingRatingHTML(x)+review+'<p>'+e(address)+'</p><div class="location-links">'+links+'</div>'+recommendationActions(x)+'</div>'+photo+'</article>';
 }
 
 const MONTHLY_FRUITS={
@@ -2134,6 +2195,7 @@ function setupGlobalSearch(){
  clear.onclick=()=>{input.value='';showSearch();input.focus()};
 }
 const dateLabel=local=>{const date=new Date(local+'+08:00');return Number.isNaN(date.getTime())?local:date.toLocaleString('ko-KR',{timeZone:'Asia/Singapore',month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'})};
+const isTestPlaydate=x=>x.place==='[TEST] PLQ몰 키즈카페';
 const futurePlaydate=x=>Date.parse(x.starts_at+'+08:00')>Date.now()-3600000;
 async function fetchPlaydates(){
  const r=await fetch('/api/playdates',{cache:'no-store',headers:authorHeaders()});const j=await r.json();if(!r.ok)throw Error(j.error||'모임을 불러오지 못했습니다.');
@@ -2176,7 +2238,7 @@ async function showPlaydateHome(){
  try{
   const posts=await fetchPlaydates();
   const now=Date.now();
-  const recruiting=posts.filter(p=>Date.parse(p.starts_at+'+08:00')>now&&!playdateAttendance(p).full);
+  const recruiting=posts.filter(p=>!isTestPlaydate(p)&&Date.parse(p.starts_at+'+08:00')>now&&!playdateAttendance(p).full);
   el.innerHTML=recruiting.map(p=>playdateCard(p,true)).join('')||'<p>지금 모집 중인 모임이 없어요.</p>';
   el.querySelectorAll('[data-playdate-open]').forEach(button=>button.onclick=()=>openHomePlaydate(button.dataset.playdateOpen));
  }catch{el.innerHTML='<p>모임을 불러오지 못했어요. 잠시 후 다시 확인해 주세요.</p>'}
@@ -2442,6 +2504,7 @@ function browseHomePlaydates(){
 }
 function mountHomeWidgets(){
  mountNearbyControls();
+ bindInternalLink($('[data-home-woodleigh]'),()=>openNearby('Central','nursery'));
  document.querySelectorAll('[data-home-shortcut]').forEach(link=>bindInternalLink(link,()=>openCategory(link.dataset.homeShortcut)));
  setupGlobalSearch();
  const c=document.querySelector('#homePlaydateOpen');
