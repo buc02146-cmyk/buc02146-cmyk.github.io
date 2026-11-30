@@ -49,7 +49,7 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
 .guide-tabs{display:flex;gap:6px;border-bottom:1px solid var(--edge);padding-bottom:6px}
 .guide-tabs button[aria-selected=true]{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
 .guide-panel{padding:10px 0}
-.guide-panel[hidden],.route-preview[hidden],.skip-link:not(:focus){display:none!important}
+.guide-panel[hidden],.route-preview[hidden]{display:none!important}
 #homeLanding .category,.product,.location,.recent-item,.playdate-item,.playdate-listbox,.playdate-formbox,.map-shell,.rec-listbox,.rec-formbox,.compare-product{
   background:var(--surface)!important;border:1px solid var(--edge)!important;border-radius:18px!important;box-shadow:var(--card-shadow)!important;color:var(--text)!important
 }
@@ -118,6 +118,17 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto!important}
  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* Small guidance and captions need the same contrast as body text. */
+.outing-ages-top small,.age-hint,.results-heading span,.visual .fallback,.visual .fallback span,
+.preschool-guide .guide-steps small,.fruit-risk,.fruit-main-note,.product .note{
+ color:var(--text-muted)!important;
+}
+.flag.bad,.age-badge.bad{color:var(--text)!important;background:var(--primary-soft)!important;}
+.fruit-main-note,.product .note{background:var(--primary-soft)!important;}
+@media(prefers-color-scheme:dark){
+ .visual{background:var(--primary-soft)!important;}
 }
 
 /* Compatibility colors used by the original component rules. */

@@ -840,10 +840,10 @@ export default {async fetch(req,env){
     if(visited&&(!/^\d{4}-\d{2}-\d{2}$/.test(visited)||!Number.isFinite(date)||new Date(date).toISOString().slice(0,10)!==visited)){
       return reply({error:"방문일 또는 가격 확인일을 확인해 주세요."},400);
     }
+    const features=Array.isArray(data.features)?[...new Set(data.features.filter(id=>NURSERY_FEATURES.has(id)))]:[];
     if(isFamilyDirectory(category)){
       const notes=norm(data.notes,350);
       if(category==="nursery"){
-        const features=Array.isArray(data.features)?[...new Set(data.features.filter(id=>NURSERY_FEATURES.has(id)))]:[];
         extra=JSON.stringify({floor:norm(data.floor,45),directions:norm(data.directions,180),visited,features,notes});
       }else{
         const price=data.price??null;
@@ -852,8 +852,8 @@ export default {async fetch(req,env){
         if(price!==null&&!basis)return reply({error:"가격 기준을 적어 주세요. 예: 성인 1인, 가족권, 시작가."},400);
         extra=JSON.stringify({price,basis,duration:norm(data.duration,45),visited,notes});
       }
-    }else if(visited){
-      extra=JSON.stringify({visited});
+    }else if(LOCAL_LISTING_CATEGORIES.has(category)&&(visited||features.length)){
+      extra=JSON.stringify({visited,features});
     }
     const sub=listingSubcategory||null,region=sub&&LOCAL_LISTING_CATEGORIES.has(category)?listingRegion||"Unknown":null;
     if(recommendationEdit){

@@ -1371,6 +1371,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <label>유효기간<input name="extra_duration" maxlength="45" placeholder="예: 12개월"></label>
     <label>이용 조건·특이사항<textarea name="pass_notes" rows="2" maxlength="350" placeholder="예: 거주지 요건, 예약, 제외일"></textarea></label>
    </fieldset>
+   <fieldset id="placeAccessFields" class="listing-age-bands" hidden disabled><legend>편의시설 (선택)</legend>
+    <div class="feature-choices">
+     <label><input type="checkbox" name="extra_features" value="stroller"> 유모차 접근 가능</label>
+     <label><input type="checkbox" name="extra_features" value="changing"> 기저귀 교환대</label>
+    </div>
+   </fieldset>
    <label id="listingSourceDate" hidden><span id="listingSourceDateText">마지막 방문일 (선택)</span><input name="extra_visited" type="date" disabled></label>
    <fieldset id="listingAgeBands" class="listing-age-bands" hidden disabled><legend>추천 월령대 (선택)</legend><div id="listingAgeChoices"></div></fieldset>
    <label id="listingStartingAge" hidden>추천 시작 월령 (선택)<select name="listing_min_month" disabled></select></label>
@@ -1710,6 +1716,8 @@ function syncListingFields(form){
  }
  $('#listingRegion').hidden=region.disabled;
  region.value=state.category==='nearby'&&nearbyRegion?nearbyRegion:category===state.category&&state.region!=='All'?state.region:'Unknown';
+ const placeAccess=$('#placeAccessFields');
+ placeAccess.hidden=placeAccess.disabled=!['clinic','outing','preschool'].includes(category);
  const sourceDate=$('#listingSourceDate');
  sourceDate.hidden=!LOCAL_LISTING_CATEGORIES.has(category);
  form.elements.namedItem('extra_visited').disabled=sourceDate.hidden;
@@ -1776,7 +1784,7 @@ function initListingDialog(){
   if(values.category==='passes'){
    values.listing_extra={price:values.extra_price===''?null:Number(values.extra_price),basis:values.extra_basis,duration:values.extra_duration,visited:values.extra_visited,notes:values.pass_notes};
   }
-  if(!values.listing_extra&&LOCAL_LISTING_CATEGORIES.has(values.category))values.listing_extra={visited:values.extra_visited};
+  if(!values.listing_extra&&LOCAL_LISTING_CATEGORIES.has(values.category))values.listing_extra={visited:values.extra_visited,features:fields.getAll('extra_features')};
   for(const name of Object.keys(values))if(name.startsWith('extra_')||name==='pass_notes'||name==='nursery_notes')delete values[name];
   const id=form.dataset.editId;
   const file=values.photoFile;
@@ -2862,7 +2870,7 @@ function initHeroGreeting(){
  let lastBaby=-1;
  let nextPhrases=[];
  const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true;
- let count=0,clearSpeech=0,clearEffects=0,interval=0;
+ let count=0,clearSpeech=0,clearEffects=0;
  const greet=()=>{
   if(document.hidden||!art.isConnected)return;
   art.classList.remove('is-bouncing','show-hearts');
@@ -2892,8 +2900,7 @@ function initHeroGreeting(){
  art.addEventListener('click',greet);
  art.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();greet();}});
  // One introductory greeting, then gentle occasional animations only while visible.
- window.setTimeout(greet,1000);
- if(!reduceMotion)interval=window.setInterval(greet,12500);
+ if(!reduceMotion){window.setTimeout(greet,1000);window.setInterval(greet,12500);}
  document.addEventListener('visibilitychange',()=>{if(document.hidden){speech.classList.remove('is-visible');art.classList.remove('is-bouncing','show-hearts');}});
 }
 
