@@ -1191,6 +1191,44 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  @media(prefers-color-scheme:dark){
   .member-experience,.recent-helpful[aria-pressed="true"]{background:#203a2d!important;border-color:#669c7e!important;color:#c8efda!important;}
  }
+ /* Soft Lavender, Pistachio Lime and Ink Black. */
+ :root{--lavender:#ae9bda;--lime:#dceb7e;--ink-black:#111111;--accent:#5d438e;--accentSoft:#f1edf8;}
+ body{background:#f6f4f8;color:var(--ink-black);}
+ .topbar{background:#f6f4f8!important;border-color:#d9cfe9!important;}
+ .site-logo{color:var(--ink-black)!important;}
+ .site-logo span,.kakao-openchat{background:var(--lime)!important;color:var(--ink-black)!important;border-color:var(--ink-black)!important;}
+ #homeLanding .hero{background:var(--lavender)!important;border:1px solid var(--ink-black);box-shadow:none;}
+ #homeLanding .hero h1{color:var(--ink-black)!important;}
+ #homeLanding .hero p,#homeLanding #heroAnimation::after{color:#282033!important;}
+ #homeLanding .hero-stardust{--sparkle-lilac:#f1f9b2;}
+ #homeLanding .landing-action-card.home-playdate{background:var(--lime)!important;border-color:var(--ink-black)!important;}
+ #homeLanding .landing-action-card.home-playdate h2,#homeLanding .landing-action-card.home-playdate p{color:var(--ink-black)!important;}
+ #homeLanding .home-playdate .landing-card-actions .landing-primary-btn,.home-contribute button{background:var(--ink-black)!important;border-color:var(--ink-black)!important;color:#fff!important;}
+ #homeLanding .home-playdate .landing-card-actions .landing-outline-btn{background:transparent!important;border-color:var(--ink-black)!important;color:var(--ink-black)!important;}
+ #homeLanding .home-playdate .playdate-countdown{background:var(--lavender)!important;color:var(--ink-black)!important;}
+ #homeLanding .home-playdate-recruiting h3{color:var(--ink-black)!important;}
+ #homeLanding .landing-action-card.home-nearby{background:#ebe5f5!important;border-color:#baa9d7!important;}
+ #homeLanding .landing-action-card.home-nearby h2,#homeLanding .landing-action-card.home-nearby p{color:var(--ink-black)!important;}
+ .home-shortcut-links a,.nearby-zones a{border-color:#b7a7cf!important;}
+ .nearby-zones a[aria-current="page"],.nearby-zones a:hover,.group-tab.active,.subnav button.on{background:var(--lavender)!important;color:var(--ink-black)!important;border-color:var(--ink-black)!important;}
+ #homeLanding .category .cat-art{background:#efe8f8!important;border-color:#d9cdeb!important;}
+ #homeLanding .category:hover,.home-shortcut-links a:hover{background:#f2f7d3!important;border-color:#849343!important;}
+ .cards>.product.outing-card .visual img{object-fit:cover;}
+ .purchase-country{position:absolute;z-index:1;top:9px;left:9px;display:inline-block;padding:3px 8px;border-radius:5px;background:var(--lime);color:var(--ink-black);font-weight:800;font-size:.72rem;line-height:1.35;border:1px solid #62683a;}
+ .item-experience:empty{display:none;}
+ .product-review-form .cancel-review-edit[hidden]{display:none;}
+ .edit-own-review{border:1px solid #ac9bc2;border-radius:6px;padding:3px 8px;background:none;color:inherit;font-size:.75rem;margin-right:6px;}
+ @media(prefers-color-scheme:dark){
+  body{background:var(--ink-black);color:#f5f2f9;}
+  .topbar{background:#17151a!important;border-color:#494050!important;}
+  .site-logo{color:#f7f3fa!important;}
+  .site-logo span{background:var(--lime)!important;color:var(--ink-black)!important;}
+  #homeLanding .landing-action-card.home-nearby{background:#292331!important;border-color:#675a77!important;}
+  #homeLanding .landing-action-card.home-nearby h2,#homeLanding .landing-action-card.home-nearby p{color:#f7f3fa!important;}
+  #homeLanding .home-playdate-teaser{background:#f7f3e6!important;border-color:var(--ink-black)!important;}
+  #homeLanding .home-playdate-teaser strong,#homeLanding .home-playdate-teaser small,#homeLanding .home-playdate-teaser .playdate-edition,#homeLanding .home-playdate-teaser .playdate-small-count{color:var(--ink-black)!important;}
+  #homeLanding .category:hover,.home-shortcut-links a:hover{background:#343927!important;border-color:var(--lime)!important;}
+ }
 </style>
 </head>
 <body>
@@ -1311,7 +1349,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </svg><small class="map-credit">외출 권역 안내 · 해안선 및 경계 자료 <a href="https://data.gov.sg/datasets/d_bf4d24df9129d5a8ff8cf82e20959ee0/view" target="_blank" rel="noopener noreferrer">URA / data.gov.sg</a></small></div>
       <div class="map-switch" id="mapSwitch"><button data-zone="All" class="on">전체</button><button data-zone="West">West</button><button data-zone="North">North</button><button data-zone="Central">Central</button><button data-zone="East">East</button><button data-zone="South">South</button></div>
    </div>
-   <div class="results-heading"><strong>가볼 만한 곳</strong><span id="regionResultLabel"></span></div><div id="locations" class="location-grid"></div>
+   <div class="results-heading"><strong>가볼 만한 곳</strong><span id="regionResultLabel"></span></div><div id="locations" class="cards"></div>
  </div>
  <div id="fruits" class="fruits hide"></div><div id="prepPanel" class="hide"></div><div id="benefitPanel" class="hide"></div><div id="playdatePanel" class="hide"></div><dialog id="playdateJoinDialog" class="playdate-join-dialog" aria-labelledby="playdateJoinTitle"><div class="join-modal-icon">💜</div><h3 id="playdateJoinTitle">플레이데이트 참여하기</h3><p id="playdateJoinDescription" class="join-description"></p><form id="playdateJoinForm" novalidate><label for="joinNickname">카카오톡에서 사용하는 닉네임</label><input id="joinNickname" name="nickname" minlength="2" maxlength="24" required autocomplete="nickname" placeholder="예: 토끼맘"><label for="joinChildMonth">아기 월령 (개월)</label><input id="joinChildMonth" name="child_month" type="number" inputmode="numeric" min="0" max="120" step="1" required placeholder="예: 8"><p class="join-privacy-note">닉네임과 월령은 신청자 목록에 공개됩니다. 연락처나 아이 실명은 입력하지 마세요.</p><p id="joinError" class="join-error" role="alert"></p><div class="join-modal-actions"><button type="button" id="cancelJoin">취소</button><button type="submit" id="confirmJoin">참여 신청</button></div></form></dialog><div id="comparePanel" class="hide"></div><div id="recPanel" class="hide"></div><div id="cards" class="cards"></div><div id="disclaimer" class="disclaimer"></div>
 </section>
@@ -1507,6 +1545,7 @@ function toCommunityListing(item){
   age:item.listing_age||[],minAge:item.listing_min_month??null,
   url:item.url,extra:item.listing_extra||{},seed:Boolean(item.guide_seed),desc:item.guide_seed?item.reason:'',review:item.guide_seed?'':item.reason,status:item.category==='outing'?'good':undefined,icon:item.category==='nursery'?'🍼':item.category==='passes'?'🎟️':item.category==='grocery'?'🛒':'🧸'};
 }
+let recentReviewTarget=null;
 async function refreshDirectory(category){
  const request=++directoryRequest;
  const [listingResult,ratingResult]=await Promise.allSettled([
@@ -1524,7 +1563,7 @@ async function refreshDirectory(category){
  if(category==='nearby'){
   nearbyListingsStatus=listingResult.status==='fulfilled'&&Array.isArray(listingResult.value?.items)?'ready':'error';
  }
- if(state.category===category){if(category==='nursery')refreshMallOptions();renderSub();renderContent();}
+ if(state.category===category){if(category==='nursery')refreshMallOptions();renderSub();renderContent();openRecentReviewTarget(category);}
 }
 function syncListingFields(form){
  const category=form.elements.namedItem('category').value;
@@ -1695,6 +1734,7 @@ async function saveListingRating(button){
   if(!res.ok)throw Error(data.error||'별점을 저장하지 못했습니다.');
   listingRatings.set(key,data);
   row.innerHTML=listingRatingContent(data);
+  syncExperienceBadges();
   if(document.activeElement===document.body)row.querySelector('[data-stars="'+(stars||selected||1)+'"]')?.focus();
  }catch(err){status.textContent=err.message;buttons.forEach(item=>item.disabled=false);}
 }
@@ -1725,6 +1765,20 @@ function reviewFold(item,label){
 function memberExperienceBadge(){
  return '<span class="member-experience" title="싱가포르 영유아 소통방에서 공유된 직접 경험">✓ 모임 실사용</span>';
 }
+function itemExperienceBadge({confirmed,key,category,title}){
+ const reviews=reviewStats.get(reviewKey(category,title));
+ if(confirmed||Number(reviews?.member_experience))return memberExperienceBadge();
+ if(Number(listingRatings.get(key)?.total)||Number(reviews?.total)){
+  return '<span class="member-experience" title="이 사이트에 별점 또는 사용·방문 후기가 등록된 품목">✓ 실사용 평가</span>';
+ }
+ return '';
+}
+function syncExperienceBadges(){
+ document.querySelectorAll('.item-experience').forEach(el=>{
+  const {confirmed,listingKey:key,category,title}=el.dataset;
+  el.innerHTML=itemExperienceBadge({confirmed:confirmed==='true',key,category,title});
+ });
+}
 function placeFreshness(x){
  if(!LOCAL_LISTING_CATEGORIES.has(x.category))return '';
  const {visited,checked,checkedLabel}=x.extra||{};
@@ -1746,23 +1800,28 @@ function familyDirectoryDetails(x){
   +(labels.length?'<ul class="facility-tags">'+labels.map(label=>'<li>'+e(label)+'</li>').join('')+'</ul>':'')
   +(info.notes?'<div class="note">'+e(info.notes)+'</div>':'')+gallery+credit;
 }
-function cardHTML(x){
+function cardHTML(x,placeNumber=null){
+ const outing=x.category==='outing';
  const badge=x.status==='bad'?'비추천':x.status==='good'?'추천':'';
+ const market=x.title.startsWith('에스로반')?'한국':'싱가포르';
+ const country=x.category==='medicine'?'<span class="purchase-country" aria-label="구매처 '+market+'">'+market+'</span>':'';
  const label=(x.category==='medicine'?'약품':x.category==='grocery'?'먹거리':x.category==='gear'?'육아용품':'정보');
  const ages=x.communityId||x.category==='gear'?(x.age||[]).filter(a=>a!=='parents').map(a=>labels[a]||a).join(' · '):'';
- const top='<div class="subline">'+e(x.sub||label)+(ages?' · '+e(ages):'')+'</div>';
- const visual=x.category==='living'&&!x.photo?'':'<div class="visual">'+imageMarkup(x)+(badge?'<span class="flag '+(x.status==='bad'?'bad':'')+'">'+badge+'</span>':'')+'</div>';
+ const top='<div class="subline">'+(outing&&placeNumber?placeNumber+' · ':'')+e(x.sub||label)+(ages?' · '+e(ages):'')+'</div>';
+ const visual=x.category==='living'&&!x.photo?'':'<div class="visual">'+imageMarkup(x)+country+(badge?'<span class="flag '+(x.status==='bad'?'bad':'')+'">'+badge+'</span>':'')+'</div>';
  const photoSource=x.photoCaption?'<small class="official-photo-note">'+e(x.photoCaption)+'</small>':'';
  const description=x.desc?'<p>'+e(x.desc)+'</p>':'';
  const family=isFamilyDirectory(x.category);
- const reviewTitle=family?'listing:'+x.communityId:x.title;
- const canReview=family||['grocery','gear','medicine','clinic'].includes(x.category);
+ const reviewTitle=(family||outing)&&x.communityId?'listing:'+x.communityId:x.title;
+ const canReview=family||outing||['grocery','gear','medicine','clinic'].includes(x.category);
  const review=canReview?'':reviewFold(x,'이용 후기 보기');
- const clinic=x.category==='clinic'||family;
+ const clinic=x.category==='clinic'||family||outing;
  const clinicArea=clinic?'<div class="clinic-card-area">📍 '+e(x.clinicArea||CLINIC_REGIONS[x.region]||CLINIC_REGIONS.Unknown)+'</div>':'';
  const reviewMeter=canReview?'<span class="review-meter review-meter-empty" data-category="'+e(x.category)+'" data-title="'+e(reviewTitle)+'">'+e(summaryLine(x.category,reviewTitle))+'</span>':'';
+ const ageLabel=outing&&x.minAge!=null?'<span class="age-badge '+(x.status==='bad'?'bad':'')+'">👶 '+(x.status==='bad'?'월령 참고 ':'추천 월령 ')+x.minAge+'M+</span>':'';
+ const directions=outing?'<a class="go" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.title+', '+(x.address||'Singapore'))+'" target="_blank" rel="noopener noreferrer">길찾기 ↗</a>':'';
  const warning=x.warning&&x.category==='medicine'?'<div class="note">'+e(x.warning)+'</div>':'';
- const link=x.url?'<a class="go" href="'+e(x.url)+'" target="_blank" rel="noopener noreferrer">'+(x.seed?'출처·이용 안내':x.communityId?'추천 링크':x.category==='living'?'공식 상세 안내':'제품·상세 정보')+' ↗</a>':'';
+ const link=x.url?'<a class="go" href="'+e(x.url)+'" target="_blank" rel="noopener noreferrer">'+(outing?'시설 안내':x.seed?'출처·이용 안내':x.communityId?'추천 링크':x.category==='living'?'공식 상세 안내':'제품·상세 정보')+' ↗</a>':'';
  const productReviews=canReview?
  '<details class="product-review-widget" data-category="'+e(x.category)+'" data-title="'+e(reviewTitle)+'">'
  +'<summary>💬 '+(clinic?'방문 후기 보기':'이용 후기 보기')+' · 후기 남기기</summary>'
@@ -1774,14 +1833,17 @@ function cardHTML(x){
  +'<label class="photo-upload">📷 후기 사진 첨부 (선택·1장)<input name="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>'
  +'<label class="photo-consent"><input name="photo_consent" type="checkbox" value="yes"> 직접 찍은 사진이며 공개할 수 있고, 다른 사람·아이의 얼굴이나 개인정보가 포함되지 않았습니다.</label>'
  +'<input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off">'
- +'<button type="submit">후기 등록</button><span class="product-review-status" aria-live="polite"></span></form>'
+ +'<button type="submit">후기 등록</button><button type="button" class="cancel-review-edit" hidden>수정 취소</button><span class="product-review-status" aria-live="polite"></span></form>'
  +'<small class="product-review-privacy">후기는 다른 방문자에게 공개됩니다. 아이 이름이나 개인정보는 작성하지 마세요.</small></div></details>':'';
 
  const helpful=family&&x.communityId?helpfulButton(x.communityId,x.helpfulCount,x.helped,true):'';
- const intro=top+'<h3>'+e(x.title)+'</h3>'+(x.memberExperience?memberExperienceBadge():'')+clinicArea+placeFreshness(x)+description+(family?familyDirectoryDetails(x):'')+warning+photoSource;
- return '<article class="product '+(x.category==='living'&&!x.photo?'living-text-only':'')+'">'+(visual||'<div class="card-media-empty" aria-hidden="true"></div>')+
+ const badgeInfo={confirmed:x.memberExperience,key:listingKey(x),category:x.category,title:reviewTitle};
+ const experience='<div class="item-experience" data-listing-key="'+e(badgeInfo.key)+'" data-category="'+e(x.category)+'" data-title="'+e(reviewTitle)+'" data-confirmed="'+Boolean(x.memberExperience)+'">'+itemExperienceBadge(badgeInfo)+'</div>';
+ const intro=top+'<h3>'+e(x.title)+'</h3>'+experience+clinicArea+ageLabel+placeFreshness(x)+description+
+  (outing&&x.address?'<p>'+e(x.address)+'</p>':'')+(family?familyDirectoryDetails(x):'')+warning+photoSource;
+ return '<article class="product '+(x.category==='living'&&!x.photo?'living-text-only':'')+(outing?' outing-card':'')+'">'+(visual||'<div class="card-media-empty" aria-hidden="true"></div>')+
   '<div class="card-intro">'+intro+'</div><div class="card-ratings">'+reviewMeter+listingRatingHTML(x)+'</div>'+
-  '<div class="card-reviews">'+review+productReviews+'</div><div class="card-footer">'+helpful+link+recommendationActions(x)+'</div></article>';
+  '<div class="card-reviews">'+review+productReviews+'</div><div class="card-footer">'+helpful+link+directions+recommendationActions(x)+'</div></article>';
 }
 
 
@@ -1921,7 +1983,7 @@ function renderNearby(){
   const items=records.filter(item=>item.category===category).sort((a,b)=>Number(Boolean(b.photo))-Number(Boolean(a.photo)));
   const html=items.map((item,i)=>category==='outing'?locationHTML(item,i+1):cardHTML(item)).join('');
   return '<section class="nearby-section" aria-label="'+e(label)+'"><h3 class="nearby-heading">'+e(label)+' <small>'+items.length+'개</small></h3>'+
-   (html?'<div class="'+(category==='outing'?'location-grid':'cards')+'">'+html+'</div>':
+   (html?'<div class="'+'cards'+'">'+html+'</div>':
     '<p class="empty">'+(nearbyListingsStatus==='loading'?'정보를 불러오는 중이에요.':'이 지역에 등록된 정보가 없어요.')+'</p>')+'</section>';
  }).join('');
  const posts=playdateCache.filter(post=>post.region===nearbyRegion&&recruitingPlaydate(post));
@@ -1965,21 +2027,7 @@ function renderPlaces(){
 }
 
 
-function locationHTML(x,n){
- const ageLabel=x.minAge==null?'':'<span class="age-badge '+(x.status==='bad'?'bad':'')+'">👶 '+(x.status==='bad'?'월령 참고 ':'추천 월령 ')+x.minAge+'M+</span>';
- const address=x.address||'위치는 상세 안내에서 확인하세요';
- const summary=x.desc||(!x.communityId?(x.review||'방문 경험을 참고해 보세요'):'');
- const description=summary?'<div class="short">'+e(summary)+'</div>':'';
- const review=reviewFold(x,'방문 후기 보기');
- const links=(x.url?'<a href="'+e(x.url)+'" target="_blank" rel="noopener noreferrer">시설 안내 ↗</a>':'')+((n||x.communityId)?'<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.title+', '+(x.communityId?'Singapore':address))+'" target="_blank" rel="noopener noreferrer">길찾기 ↗</a>':'');
- const photo=x.photo?'<img class="place-thumb" src="'+e(x.photo)+'" loading="lazy" alt="'+e(x.title)+' 사진" onerror="this.remove()">':'';
- const media=photo?'<div class="location-visual">'+photo+'</div>':'<div class="card-media-empty" aria-hidden="true"></div>';
- return '<article class="location">'+media+
-  '<div class="card-intro"><div class="meta">'+(n?'<span class="place-number">'+n+'</span> ':'')+e(regionNames[x.region]||x.region)+' · '+e(x.kind||'장소')+(x.status==='bad'?' · 비추천 의견':'')+'</div><h3>'+e(x.title)+'</h3>'+
-  ageLabel+placeFreshness(x)+description+'<p>'+e(address)+'</p></div>'+
-  '<div class="card-ratings">'+listingRatingHTML(x)+'</div><div class="card-reviews">'+review+'</div>'+
-  '<div class="card-footer"><div class="location-links">'+links+'</div>'+recommendationActions(x)+'</div></article>';
-}
+function locationHTML(x,n){return cardHTML(x,n);}
 
 const MONTHLY_FRUITS={
 6:{names:['바나나','사과','배','아보카도'],tip:'처음 먹는 과일은 묽고 부드럽게 으깨거나 익혀서 소량 제공해요.',warnings:['사과·배는 찌거나 갈아 덩어리를 줄여 주세요.','과일만으로 철분이 풍부한 이유식을 대체하지 마세요.']},
@@ -2107,7 +2155,7 @@ async function loadProductReviews(widget){
   feed.innerHTML=data.items?.length?data.items.map(item=>{
    const day=item.created_at?new Date(item.created_at).toLocaleDateString('ko-KR'):'';
    const photo=item.has_photo?'<img class="user-photo" src="/api/review-photos/'+encodeURIComponent(item.id)+'" loading="lazy" alt="제품 사용자 후기 사진">':'';
-   return '<div class="product-review-entry"><div class="review-head"><div class="review-byline"><strong>'+e(item.nickname||'익명')+'</strong><span class="sentiment '+(item.sentiment==='bad'?'bad':'')+'">'+reviewText(item.sentiment)+'</span></div><small>'+e(day)+'</small></div><p>'+e(item.body)+'</p>'+photo+(item.member_experience?memberExperienceBadge():'')+helpfulButton(item.id,item.helpful_count,item.helped)+'<button type="button" class="delete-review" data-id="'+e(item.id)+'" data-owned="'+Boolean(item.owned)+'">'+(item.owned?'내 후기 삭제':'관리자 삭제')+'</button></div>';
+   return '<div class="product-review-entry" data-review-id="'+e(item.id)+'" data-sentiment="'+e(item.sentiment)+'"><div class="review-head"><div class="review-byline"><strong>'+e(item.nickname||'익명')+'</strong><span class="sentiment '+(item.sentiment==='bad'?'bad':'')+'">'+reviewText(item.sentiment)+'</span></div><small>'+e(day)+'</small></div><p>'+e(item.body)+'</p>'+photo+(item.member_experience?memberExperienceBadge():'') +helpfulButton(item.id,item.helpful_count,item.helped)+(item.owned?'<button type="button" class="edit-own-review">내 후기 수정</button>':'')+'<button type="button" class="delete-review" data-id="'+e(item.id)+'" data-owned="'+Boolean(item.owned)+'">'+(item.owned?'내 후기 삭제':'관리자 삭제')+'</button></div>';
   }).join(''):'<div class="empty">아직 등록된 후기가 없어요. 첫 후기를 남겨주세요!</div>';
  }catch(err){feed.innerHTML='<div class="empty">'+e(err.message)+'</div>';}
 }
@@ -2137,7 +2185,8 @@ async function compressReviewPhoto(file){
 document.addEventListener('submit',async event=>{
  const form=event.target;if(!form.matches?.('.product-review-form'))return;
  event.preventDefault();const widget=form.closest('.product-review-widget'),button=form.querySelector('button[type="submit"]'),status=widget.querySelector('.product-review-status');
- button.disabled=true;status.textContent='등록 중…';
+ const editId=form.dataset.editId;
+ button.disabled=true;status.textContent=editId?'수정 중…':'등록 중…';
  try{
   const value=Object.fromEntries(new FormData(form));
   const file=value.photoFile;delete value.photoFile;
@@ -2146,11 +2195,33 @@ document.addEventListener('submit',async event=>{
    value.photo=await compressReviewPhoto(file);
    value.photo_consent=true;
   }
-  const res=await fetch('/api/product-reviews',{method:'POST',headers:authorHeaders({'content-type':'application/json'}),body:JSON.stringify({...value,category:widget.dataset.category,title:widget.dataset.title})});
+  const res=await fetch('/api/product-reviews'+(editId?'/'+encodeURIComponent(editId):''),{method:editId?'PATCH':'POST',headers:authorHeaders({'content-type':'application/json'}),body:JSON.stringify({...value,category:widget.dataset.category,title:widget.dataset.title})});
   const result=await res.json();if(!res.ok)throw Error(result.error||'등록에 실패했습니다.');
-  form.reset();status.textContent='후기가 등록됐습니다.';await loadProductReviews(widget);await refreshReviewSummaries();loadHomeRecentReviews();
+  resetReviewForm(form);status.textContent=editId?'후기를 수정했습니다.':'후기가 등록됐습니다.';await loadProductReviews(widget);await refreshReviewSummaries();loadHomeRecentReviews();
  }catch(err){status.textContent=err.message;}finally{button.disabled=false;}
 },true);
+function resetReviewForm(form){
+ form.reset();
+ delete form.dataset.editId;
+ form.querySelector('[type=submit]').textContent='후기 등록';
+ form.querySelector('.cancel-review-edit').hidden=true;
+}
+document.addEventListener('click',event=>{
+ const edit=event.target.closest?.('.edit-own-review,.cancel-review-edit');
+ if(!edit)return;
+ const widget=edit.closest('.product-review-widget'),form=widget.querySelector('.product-review-form');
+ if(edit.classList.contains('cancel-review-edit')){resetReviewForm(form);return;}
+ const entry=edit.closest('.product-review-entry');
+ form.reset();
+ form.dataset.editId=entry.dataset.reviewId;
+ form.elements.namedItem('nickname').value=entry.querySelector('.review-byline strong').textContent;
+ form.elements.namedItem('sentiment').value=entry.dataset.sentiment;
+ form.elements.namedItem('body').value=entry.querySelector('p').textContent;
+ form.querySelector('[type=submit]').textContent='후기 수정 저장';
+ form.querySelector('.cancel-review-edit').hidden=false;
+ form.querySelector('.product-review-status').textContent='';
+ form.elements.namedItem('body').focus();
+});
 document.addEventListener('click',async event=>{
  const button=event.target.closest?.('.delete-review');if(!button)return;
  const widget=button.closest('.product-review-widget');if(!confirm('이 후기를 삭제하시겠습니까?'))return;
@@ -2162,6 +2233,8 @@ document.addEventListener('click',async event=>{
   const headers=authorHeaders(secret?{'x-admin-secret':secret}:{});
   const res=await fetch('/api/product-reviews/'+encodeURIComponent(button.dataset.id),{method:'DELETE',headers});
   const result=await res.json();if(!res.ok)throw Error(result.error||'삭제할 수 없습니다.');
+  const form=widget.querySelector('.product-review-form');
+  if(form.dataset.editId===button.dataset.id)resetReviewForm(form);
   await loadProductReviews(widget);
   await refreshReviewSummaries();
   loadHomeRecentReviews();
@@ -2200,6 +2273,7 @@ async function refreshReviewSummaries(){
  try{
   const res=await fetch('/api/review-summary',{cache:'no-store'});if(!res.ok)return;
   const data=await res.json();reviewStats=new Map((data.items||[]).map(item=>[reviewKey(item.category,item.product_title),item]));
+  syncExperienceBadges();
   document.querySelectorAll('.review-meter').forEach(el=>{
    const stats=reviewStats.get(reviewKey(el.dataset.category,el.dataset.title));
    el.textContent=summaryLine(el.dataset.category,el.dataset.title);
@@ -2478,6 +2552,17 @@ function helpfulButton(id,count,pressed,listing=false){
   +'<span aria-hidden="true">👍</span> 도움됐어요! <span class="recent-helpful-count" aria-live="polite">'+(Number(count)||0)+'</span></button>'
   +'<span class="recent-helpful-error" role="status"></span></div>';
 }
+function openRecentReviewTarget(category){
+ if(recentReviewTarget?.category!==category)return;
+ const target=recentReviewTarget;
+ recentReviewTarget=null;
+ const card=[...document.querySelectorAll('#detail .product')].find(item=>item.querySelector('.card-intro h3')?.textContent===target.title);
+ const widget=card?.querySelector('.product-review-widget');
+ if(widget){
+  widget.open=true;
+  card.scrollIntoView({block:'center'});
+ }
+}
 function recentReviewCard(review){
  const date=shortReviewDate(review.created_at);
  const time=date?' <time datetime="'+e(review.created_at)+'" class="recent-review-date">· '+date+'</time>':'';
@@ -2486,7 +2571,7 @@ function recentReviewCard(review){
  const photo=src?'<img class="recent-review-photo" src="'+e(src)+'" alt="'+e(review.product_title)+' 첨부 사진" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'';
  const categoryName=REC_CATEGORIES.find(([id])=>id===review.category)?.[1]||'추천';
  const type=listing?'새 추천 · '+categoryName:reviewText(review.sentiment);
- return '<article class="recent-item"><button type="button" class="recent-review-link" data-cat="'+e(review.category)+'" data-title="'+e(review.product_title)+'">'
+ return '<article class="recent-item"><button type="button" class="recent-review-link" data-cat="'+e(review.category)+'" data-title="'+e(review.product_title)+'" data-kind="'+e(review.kind)+'">'
   +'<small>'+e(review.nickname||'익명')+' · '+e(type)+time+'</small>'+(review.member_experience?memberExperienceBadge():'')+'<b>'+e(review.product_title)+'</b>'+photo+'<p>'+e(review.body)+'</p></button>'
   +helpfulButton(review.id,review.helpful_count,review.helped,listing)+'</article>';
 }
@@ -2524,6 +2609,7 @@ async function loadHomeRecentReviews(){
   root.innerHTML=d.items?.length?d.items.map(recentReviewCard).join(''):'<div class="recent-item"><b>첫 후기와 추천을 기다리고 있어요</b><p>제품이나 장소를 추천하고 이용 경험을 나눠 주세요.</p></div>';
   root.querySelectorAll('.recent-helpful').forEach(button=>button.onclick=()=>markReviewHelpful(button));
   root.querySelectorAll('.recent-review-link').forEach(btn=>btn.onclick=()=>{
+   recentReviewTarget=btn.dataset.kind==='review'?{category:btn.dataset.cat,title:btn.dataset.title}:null;
    openCategory(btn.dataset.cat);
    state.search=btn.dataset.title;
    const input=document.querySelector('#search');if(input)input.value=state.search;

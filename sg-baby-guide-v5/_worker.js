@@ -302,6 +302,7 @@ export default {async fetch(req,env){
   const isHealth=url.pathname==="/api/status";
   const deleteMatch=url.pathname.match(/^\/api\/recommendations\/([0-9a-fA-F-]{36})$/);
   const productDelete=url.pathname.match(/^\/api\/product-reviews\/([0-9a-fA-F-]{36})$/);
+  const productEdit=productDelete&&req.method==="PATCH";
   const productPath=url.pathname==="/api/product-reviews";
   const visitorPath=url.pathname==="/api/visitors/today";
   const playdatePath=url.pathname==="/api/playdates";
@@ -318,7 +319,7 @@ export default {async fetch(req,env){
   const playdateEdit=playdateDelete&&req.method==="PATCH";
   const recommendationEdit=deleteMatch&&req.method==="PATCH";
   if(!deleteMatch&&!productDelete&&!productPath&&!visitorPath&&!playdatePath&&!playdateDelete&&!playdateJoin&&!summaryPath&&!recentPath&&!listingRatingsPath&&!helpfulPath&&!listingHelpful&&!searchPath&&!photoGet&&!listingPhoto&&url.pathname!=="/api/recommendations"&&!isHealth)return env.ASSETS.fetch(req);
-  if((deleteMatch||productDelete||playdateDelete)&&req.method!=="DELETE"&&!playdateEdit&&!recommendationEdit)
+  if((deleteMatch||productDelete||playdateDelete)&&req.method!=="DELETE"&&!playdateEdit&&!recommendationEdit&&!productEdit)
     return reply({error:"허용되지 않은 요청입니다."},405);
   const adminAction=(playdateDelete&&!playdateEdit)||
     ((productDelete||deleteMatch&&!recommendationEdit||playdateEdit)&&req.headers.has("x-admin-secret"));
@@ -491,7 +492,15 @@ export default {async fetch(req,env){
     }
     if(summaryPath){
       if(req.method!=="GET")return reply({error:"허용되지 않은 요청입니다."},405);
-      const rows=await env.DB.prepare("SELECT category,product_title,COUNT(*) AS total,SUM(CASE WHEN sentiment='good' THEN 1 ELSE 0 END) AS good,SUM(CASE WHEN sentiment='neutral' THEN 1 ELSE 0 END) AS neutral,SUM(CASE WHEN sentiment='bad' THEN 1 ELSE 0 END) AS bad FROM product_reviews WHERE approved=1 GROUP BY category,product_title").all();
+      const markers=[...MEMBER_REVIEW_IDS].map(()=>"?").join(",");
+      const rows=await env.DB.prepare(`
+        SELECT category,product_title,COUNT(*) AS total,
+          SUM(CASE WHEN sentiment='good' THEN 1 ELSE 0 END) AS good,
+          SUM(CASE WHEN sentiment='neutral' THEN 1 ELSE 0 END) AS neutral,
+          SUM(CASE WHEN sentiment='bad' THEN 1 ELSE 0 END) AS bad,
+          MAX(CASE WHEN id IN (${markers}) THEN 1 ELSE 0 END) AS member_experience
+        FROM product_reviews WHERE approved=1 GROUP BY category,product_title
+      `).bind(...MEMBER_REVIEW_IDS).all();
       return reply({items:rows.results||[]});
     }
     if(recentPath){
@@ -521,7 +530,7 @@ export default {async fetch(req,env){
           'review' AS kind,NULL AS link_photo_url,NULL AS url,NULL AS link_photo_checked
         FROM product_reviews r
         LEFT JOIN recommendations place ON r.product_title='listing:'||place.id AND place.category=r.category AND place.approved=1
-        WHERE r.approved=1 AND (r.category NOT IN ('nursery','passes') OR place.id IS NOT NULL)
+        WHERE r.approved=1 AND (r.product_title NOT LIKE 'listing:%' OR place.id IS NOT NULL)
         ${listingFeed}
         ORDER BY created_at DESC,id DESC LIMIT 6
       `).bind(hash,...(listingToken?[await helpfulBrowserHash(listingToken)]:[])).all();
@@ -619,15 +628,15 @@ export default {async fetch(req,env){
       if(!payload||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(payload))return reply({error:"등록된 사진이 없습니다."},404);
       const binary=atob(payload.slice("data:image/jpeg;base64,".length));
       const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
-      return new Response(bytes,{headers:{"content-type":"image/jpeg","cache-control":"public, max-age=3600","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'"}});
+      return new Response(bytes,{headers:{"content-type":"image/jpeg","cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'none'"}});
     }
-    if(productDelete){
+    if(productDelete&&!productEdit){
       const id=productDelete[1];
       if(!adminAction&&!author)return reply({error:"작성자만 후기를 삭제할 수 있습니다."},403);
       const result=await env.DB.prepare("DELETE FROM product_reviews WHERE id=? AND (?=1 OR author_hash=?)").bind(id,adminAction?1:0,author).run();
       return (result.meta?.changes||0)>0?reply({ok:true}):reply({error:"삭제할 후기를 찾지 못했습니다."},404);
     }
-    if(productPath){
+    if(productPath||productEdit){
       if(req.method==="GET"){
         const category=norm(url.searchParams.get("category"),30);
         const title=norm(url.searchParams.get("title"),130);
@@ -647,10 +656,11 @@ export default {async fetch(req,env){
         return new Response(JSON.stringify({items:(rows.results||[]).map(item=>({...item,member_experience:MEMBER_REVIEW_IDS.has(item.id)}))}),
           {headers:helpfulCookieHeaders(existingToken?null:token)});
       }
-      if(req.method!=="POST")return reply({error:"허용되지 않은 요청입니다."},405);
+      if(req.method!=="POST"&&!productEdit)return reply({error:"허용되지 않은 요청입니다."},405);
       if(!(req.headers.get("content-type")||"").startsWith("application/json"))return reply({error:"JSON 형식으로 입력해 주세요."},415);
       const raw=await req.text();if(raw.length>243000)return reply({error:"내용 또는 사진이 너무 큽니다."},413);
       let d;try{d=JSON.parse(raw)}catch{return reply({error:"입력 형식이 올바르지 않습니다."},400)}
+      if(!d||typeof d!=="object")return reply({error:"후기 정보를 확인해 주세요."},400);
       if(d.website)return reply({ok:true});
       const category=norm(d.category,30),title=norm(d.title,130),nickname=norm(d.nickname,24)||"익명",body=norm(d.body,600),sentiment=norm(d.sentiment,12)||"good";
       let photo=null;
@@ -661,10 +671,24 @@ export default {async fetch(req,env){
         try{const rawImage=atob(d.photo.slice("data:image/jpeg;base64,".length));if(rawImage.length>170000||rawImage.charCodeAt(0)!==255||rawImage.charCodeAt(1)!==216||rawImage.charCodeAt(2)!==255)throw Error();}catch{return reply({error:"지원하지 않는 이미지입니다."},415)}
         photo=d.photo;
       }
-      if(!(["grocery","gear","medicine","clinic"].includes(category)||isFamilyDirectory(category))||title.length<2||body.length<8||!["good","neutral","bad"].includes(sentiment))return reply({error:"제품명·후기(8자 이상)·평가를 확인해 주세요."},400);
-      if(isFamilyDirectory(category)){
+      if(body.length<8||!["good","neutral","bad"].includes(sentiment))return reply({error:"후기(8자 이상)와 평가를 확인해 주세요."},400);
+      if(productEdit){
+        if(!author)return reply({error:"작성자만 후기를 수정할 수 있습니다."},403);
+        const id=productDelete[1];
+        const updated=await env.DB.prepare(`
+          UPDATE product_reviews SET nickname=?,body=?,sentiment=?,photo_data=COALESCE(?,photo_data)
+          WHERE id=? AND approved=1 AND author_hash=?
+        `).bind(nickname,body,sentiment,photo,id,author).run();
+        if(!updated.meta?.changes)return reply({error:"수정할 수 있는 후기가 없습니다."},404);
+        return reply({ok:true,id});
+      }
+      if(!(["grocery","gear","medicine","clinic","outing"].includes(category)||isFamilyDirectory(category))||title.length<2)
+        return reply({error:"후기를 남길 제품 또는 장소를 확인해 주세요."},400);
+      if(isFamilyDirectory(category)||(category==="outing"&&title.startsWith("listing:"))){
         const place=await env.DB.prepare("SELECT id FROM recommendations WHERE id=? AND approved=1 AND category=? AND listing_subcategory IS NOT NULL").bind(title.startsWith("listing:")?title.slice(8):"",category).first();
-        if(!place)return reply({error:"등록된 수유실 또는 회원권을 확인해 주세요."},400);
+        if(!place)return reply({error:"등록된 장소를 확인해 주세요."},400);
+      }else if(category==="outing"&&!CURATED_LISTINGS.has("outing:"+title)){
+        return reply({error:"등록된 장소를 확인해 주세요."},400);
       }
       const id=crypto.randomUUID(),createdAt=new Date().toISOString();
       await env.DB.prepare("INSERT INTO product_reviews (id,category,product_title,nickname,body,sentiment,created_at,approved,photo_data,author_hash) VALUES (?,?,?,?,?,?,?,1,?,?)").bind(id,category,title,nickname,body,sentiment,createdAt,photo,author).run();
