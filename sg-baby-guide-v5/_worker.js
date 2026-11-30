@@ -215,6 +215,29 @@ const FAMILY_SEEDS=[
     {price:218,basis:"Duo 시작가",duration:"12개월",notes:"동반 인원, 제외 행사, 전시 예약 방법을 공식 사이트에서 확인하세요."}]
 ];
 
+const FAMILY_PHOTO_SOURCES=[
+  [[201, 202], "https://www.mandai.com/content/dam/mandai/singapore-zoo/wild-africa-giraffes-1200x630.jpg", "싱가포르 동물원 · Mandai 공식 사진", "https://www.mandai.com/en/singapore-zoo.html"],
+  [[203, 204], "https://s7ap1.scene7.com/is/image/rwsentosa/open_ocean_friends_20250908?wid=900&fmt=jpeg", "Open Ocean · Singapore Oceanarium 공식 사진", "https://www.singaporeoceanarium.com/en/visit/daily-schedule.html/.html"],
+  [[205, 206], "https://www.nationalgallery.sg/content/dam/architecture-history/our-story-masthead-d.webp", "갤러리 외관 · National Gallery Singapore 공식 사진", "https://www.nationalgallery.sg/sg/en/architecture-and-history.html"],
+  [[207, 208], "https://www.gardensbythebay.com.sg/content/dam/gbb-2021/image/things-to-do/attractions/flower-dome/main/flower-dome-main.jpg", "Flower Dome · Gardens by the Bay 공식 사진", "https://www.gardensbythebay.com.sg/en/things-to-do/attractions/flower-dome.html"],
+  [[209], "https://www.marinabaysands.com/content/dam/mbs-asm/common/generic_museum_desktop.jpg", "미술관 외관 · Marina Bay Sands 공식 사진", "https://www.marinabaysands.com/museum.html"],
+  [[105], "https://paragon.com.sg/wp-content/uploads/2024/11/nursing-room.png", "Family & Nursing Rooms · Paragon 공식 사진", "https://paragon.com.sg/paragon-junior/"],
+];
+function directoryListing(row){
+  const listing_extra=JSON.parse(row.listing_extra||"{}");
+  const listing_age=JSON.parse(row.listing_age||"[]");
+  if(row.guide_seed){
+    const suffix=Number(row.id.slice(-4));
+    const source=FAMILY_PHOTO_SOURCES.find(([ids])=>ids.includes(suffix));
+    if(source){
+      const [,photo,photoCredit,photoPage]=source;
+      Object.assign(listing_extra,{photos:[photo],photoCredit,photoPage});
+      if(suffix===105){row.url=photoPage;listing_extra.notes="이용자 메모: 이용하기 좋았어요. 세부 시설 정보는 2019년 방문 가이드 기준이에요.";}
+    }
+    if(suffix===103)row.url="https://www.velocitynovena.com/about-us/";
+  }
+  return {...row,listing_age,listing_extra};
+}
 async function seedFamilyDirectories(db){
   await db.prepare("CREATE TABLE IF NOT EXISTS family_guide_imports (version TEXT PRIMARY KEY)").run();
   const version="2026-11-30";
@@ -623,7 +646,7 @@ export default {async fetch(req,env){
       const items=rows.results||[];
       await fillLinkPhotos(env.DB,items);
       const headers=helpfulCookieHeaders(existingToken?null:token,listingHelpfulCookie);
-      return new Response(JSON.stringify({items:items.map(item=>({...item,listing_age:JSON.parse(item.listing_age||"[]"),listing_extra:JSON.parse(item.listing_extra||"{}")}))}),{headers});
+      return new Response(JSON.stringify({items:items.map(directoryListing)}),{headers});
     }
     if(req.method!=="POST"&&!recommendationEdit)return reply({error:"허용되지 않은 요청입니다."},405);
     if(recommendationEdit&&!author)return reply({error:"작성자만 수정할 수 있습니다."},403);
@@ -645,7 +668,7 @@ export default {async fetch(req,env){
       return reply({error:"등록할 세부 분류를 선택해 주세요."},400);
     }
     if(isFamilyDirectory(category)&&!listingSubcategory)return reply({error:"등록할 세부 분류를 선택해 주세요."},400);
-    if(listingSubcategory&&(isFamilyDirectory(category)||category==="outing"||category==="clinic"&&listingRegion)&&!LISTING_REGIONS.has(listingRegion)){
+    if(listingSubcategory&&(isFamilyDirectory(category)||category==="outing"||["clinic","preschool"].includes(category)&&listingRegion)&&!LISTING_REGIONS.has(listingRegion)){
       return reply({error:"장소가 있는 지역을 선택해 주세요."},400);
     }
     if(!CATEGORIES.has(category)||title.length<2||reason.length<8||nickname.length<2)return reply({error:"카테고리·닉네임·제목·추천 이유를 확인해 주세요."},400);
@@ -672,7 +695,7 @@ export default {async fetch(req,env){
         extra=JSON.stringify({price,basis,duration:norm(data.duration,45),notes});
       }
     }
-    const sub=listingSubcategory||null,region=sub&&["outing","clinic","nursery","passes"].includes(category)?listingRegion||"Unknown":null;
+    const sub=listingSubcategory||null,region=sub&&["outing","clinic","nursery","passes","preschool"].includes(category)?listingRegion||"Unknown":null;
     if(recommendationEdit){
       const id=deleteMatch[1];
       const previous=await env.DB.prepare("SELECT url,photo_data IS NOT NULL AS has_photo,link_photo_url,link_photo_checked FROM recommendations WHERE id=? AND approved=1 AND author_hash=?").bind(id,author).first();
