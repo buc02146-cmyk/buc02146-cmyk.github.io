@@ -131,6 +131,18 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
  .visual{background:var(--primary-soft)!important;}
 }
 
+/* Keep nested forms and illustrated guides readable in both themes. */
+.rec-formbox p,.admin-toggle,.outing-ages-top strong,.review .review-fold-author,
+.month-main>p,.fruit-prep-card b,.fruit-prep-card p{
+ color:var(--text-muted)!important;
+}
+.nearby-zones a[data-nearby-category][aria-current=page],.nearby-zones a[data-nearby-category]:hover{
+ background:var(--primary-soft)!important;color:var(--primary)!important;border-color:var(--primary)!important;
+}
+.product-review-form .photo-upload,.age-badge,.age-badge.bad,.prep-progress,.prep-check,.prep-check.done,.prep-group,.empty{
+ background:var(--primary-soft)!important;color:var(--text)!important;border-color:var(--edge)!important;
+}
+
 /* Compatibility colors used by the original component rules. */
 :root{
   --legacy-00000022:#00000022;--legacy-00000029:#00000029;--legacy-00000033:#00000033;--legacy-00000044:#00000044;
