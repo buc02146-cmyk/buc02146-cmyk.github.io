@@ -55,7 +55,7 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
 }
 #homeLanding .category b,.product h3,.recent-item b,.playdate-item h4,#detail .detail-head h2{color:var(--text)!important}
 #homeLanding .category small,.card-intro p,.card-intro .subline,.clinic-card-area,.place-freshness,.recent-item p,.recent-item small,.official-photo-note,.detail-head p,.map-heading small,.source-note,.disclaimer,.review-meter,.review-meter-empty,.product-review-privacy,.footer,.topnote{color:var(--text-muted)!important}
-.product-review-widget>summary,.review-fold summary,.group-tab,.subnav button,.age-quick button,.map-switch button,.homebtn,.home-contribute button,.purchase-country{
+.product-review-widget>summary,.review-fold summary,.group-tab,.subnav button,.age-quick button,.map-switch button,.homebtn,.purchase-country{
   background:var(--primary-soft)!important;color:var(--text)!important;border-color:var(--edge)!important
 }
 .group-tab.active,.subnav button.on,.age-quick button.on,.map-switch button.on,.guide-tabs button[aria-selected=true]{background:var(--primary-soft)!important;color:var(--primary)!important;border:1px solid var(--primary)!important}
@@ -502,3 +502,88 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
   .recent-review-media:empty {display:block}
   .recent-item>.recent-review-actions {align-self:start;grid-row:5}
 }
+
+.home-shortcut-links {gap:7px}
+.home-shortcut-links a {
+  display:grid;
+  place-items:center;
+  min-height:44px;
+  padding:5px;
+  border:1px solid var(--edge);
+  border-radius:10px;
+  background:var(--surface);
+  color:var(--primary);
+  text-align:center;
+  text-decoration:none;
+  font-size:.86rem;
+  font-weight:700;
+}
+.home-shortcut-links a:hover {background:var(--primary-soft);border-color:var(--primary)}
+.guide-entry-header {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+#homeSavedRegion,#rememberNearbyRegion {font-size:.85rem}
+#homeSavedRegion[hidden],#rememberNearbyRegion[hidden] {display:none}
+#homeSavedRegion {color:var(--primary)}
+.nearby-save {display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}
+.nearby-save span {color:var(--text-muted);font-size:.85rem}
+.nearby-save span:empty {display:none}
+#rememberNearbyRegion[aria-pressed=true] {background:var(--verified);color:var(--action-ink)}
+
+.home-contribute {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px 22px;
+  margin:18px 0 14px;
+  padding:16px;
+  border:1px solid var(--edge);
+  border-inline-start:4px solid var(--primary);
+  border-radius:16px;
+  background:var(--primary-soft);
+  color:var(--text);
+}
+.home-contribute h2 {margin:0 0 6px;font-size:clamp(1.16rem,2.2vw,1.45rem);line-height:1.3;word-break:keep-all}
+.home-contribute p {margin:0;color:var(--text-muted);font-size:.9rem;line-height:1.5}
+.home-contribute-actions {display:grid;gap:6px}
+.home-contribute-actions .ui-button {justify-content:center}
+.home-contribute-actions .primary-action {font-weight:800}
+.home-contribute-actions a.ui-button {background:var(--surface)}
+@media(max-width:650px){
+  .home-shortcut-links a {font-size:.78rem}
+  .home-contribute {grid-template-columns:1fr;padding:14px}
+}
+
+.place-check {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:5px 10px;
+  margin:7px 0;
+  padding:7px 9px;
+  border:1px solid var(--edge);
+  border-radius:10px;
+  background:var(--primary-soft);
+}
+.place-check div {display:grid;gap:3px;min-width:0}
+.place-check strong,.place-check time {color:var(--text)}
+.place-check strong {font-size:.8rem}
+.place-check div>span,.place-check-source {color:var(--text-muted);font-size:.78rem}
+.place-check-source {margin-inline-start:6px}
+.place-check .ui-button {padding-inline:9px;background:var(--surface);color:var(--primary);font-size:.8rem}
+#guideReportDetails:not([hidden]) {display:grid;gap:7px;margin:12px 0}
+#guideReportContext {
+  box-sizing:border-box;
+  width:100%;
+  padding:8px;
+  border:1px solid var(--edge);
+  border-radius:8px;
+  background:var(--primary-soft);
+  color:var(--text);
+  font:inherit;
+  font-size:.86rem;
+  resize:vertical;
+}
+#guideReportCopy {justify-self:start}
+#guideReportStatus:empty {display:none}
+.guide-dialog-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.guide-dialog-actions form {margin:0}

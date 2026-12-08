@@ -1069,18 +1069,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  .home-shortcuts{margin:14px 0 12px}
  .home-shortcuts h2{font-size:1rem;margin:0 0 7px}
  .home-shortcut-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
- .home-shortcut-links a{display:flex;justify-content:center;align-items:center;min-height:44px;gap:6px;padding:4px 5px;border:1px solid var(--legacy-d8c9e9);border-radius:10px;background:var(--legacy-ffffff);color:var(--legacy-4b2d72);font-size:.85rem;font-weight:700;text-decoration:none;white-space:nowrap}
- .home-shortcut-links a:hover{border-color:var(--legacy-9c70ca);background:var(--legacy-f6effe)}
  .community-list-link{color:inherit;text-underline-offset:3px;white-space:nowrap}
  .nearby-controls{display:grid;gap:13px;padding:3px 0 14px;border-bottom:1px solid var(--legacy-dccde9)}
  .nearby-controls h3{font-size:.88rem;margin:0 0 5px}
  @media(max-width:430px){
   .home-shortcut-links{gap:5px}
-  .home-shortcut-links a{font-size:.75rem;gap:3px}
  }
  @media(prefers-color-scheme:dark){
-  .home-shortcut-links a{background:var(--legacy-30223e);color:var(--legacy-f1e3ff);border-color:var(--legacy-735295)}
-  .home-shortcut-links a:hover{background:var(--legacy-4d3566);border-color:var(--legacy-9a75ba)}
   .nearby-controls{border-color:var(--legacy-6d5284)}
  }
  .home-nearby{background:var(--legacy-f5edff);border:1px solid var(--legacy-d7baf5)}
@@ -1122,11 +1117,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  .home-field-link div span,.home-field-link small{font-size:.79rem;}
  .field-note-region,.home-field-link small{color:var(--muted);}
  .field-note-arrow{color:var(--legacy-7147a6);font-size:1.2rem;}
- .home-contribute{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:15px 0 12px;padding:10px 0;border-block:1px solid var(--legacy-e2d7ea);}
- .home-contribute p{margin:0;font-size:.87rem;}
- .home-contribute div{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
- .home-contribute button{min-height:42px;border:1px solid var(--legacy-6d43a5);border-radius:8px;background:var(--legacy-6d43a5);color:var(--legacy-white);padding:6px 12px;font-weight:700;}
- .home-contribute a{font-size:.82rem;}
  .place-freshness{display:block;margin:5px 0 8px;font-size:.74rem;color:var(--muted);line-height:1.45;}
  @media(min-width:821px){
   #homeLanding .landing-action-card.home-playdate{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
@@ -1143,7 +1133,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   #homeLanding .category{background:var(--legacy-2b2336)!important;border-color:var(--legacy-5d4675)!important;}
   #homeLanding .landing-action-card.home-nearby{background:var(--legacy-2b2236)!important;border-color:var(--legacy-674c7f)!important;}
   #homeLanding .landing-action-card.home-playdate{background:var(--legacy-3a2b4c)!important;}
-  .home-field-link,.home-contribute{border-color:var(--legacy-614a76);}
+  .home-field-link{border-color:var(--legacy-614a76);}
   .field-note-arrow{color:var(--legacy-dfbef9);}
  }
  /* Each row shares photo, information, ratings, review and action tracks. */
@@ -1198,16 +1188,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  #homeLanding .hero-stardust{--sparkle-lilac:var(--legacy-f1f9b2);}
  #homeLanding .landing-action-card.home-playdate{background:var(--lime)!important;border-color:var(--ink-var(--legacy-black))!important;}
  #homeLanding .landing-action-card.home-playdate h2,#homeLanding .landing-action-card.home-playdate p{color:var(--ink-var(--legacy-black))!important;}
- #homeLanding .home-playdate .landing-card-actions .landing-primary-btn,.home-contribute button{background:var(--ink-var(--legacy-black))!important;border-color:var(--ink-var(--legacy-black))!important;color:var(--legacy-ffffff)!important;}
+ #homeLanding .home-playdate .landing-card-actions .landing-primary-btn{background:var(--ink-var(--legacy-black))!important;border-color:var(--ink-var(--legacy-black))!important;color:var(--legacy-ffffff)!important;}
  #homeLanding .home-playdate .landing-card-actions .landing-outline-btn{background:var(--legacy-transparent)!important;border-color:var(--ink-var(--legacy-black))!important;color:var(--ink-var(--legacy-black))!important;}
  #homeLanding .home-playdate .playdate-countdown{background:var(--lavender)!important;color:var(--ink-var(--legacy-black))!important;}
  #homeLanding .home-playdate-recruiting h3{color:var(--ink-var(--legacy-black))!important;}
  #homeLanding .landing-action-card.home-nearby{background:var(--legacy-ebe5f5)!important;border-color:var(--legacy-baa9d7)!important;}
  #homeLanding .landing-action-card.home-nearby h2,#homeLanding .landing-action-card.home-nearby p{color:var(--ink-var(--legacy-black))!important;}
- .home-shortcut-links a,.nearby-zones a{border-color:var(--legacy-b7a7cf)!important;}
+ .nearby-zones a{border-color:var(--legacy-b7a7cf)!important;}
  .nearby-zones a[aria-current="page"],.nearby-zones a:hover,.group-tab.active,.subnav button.on{background:var(--lavender)!important;color:var(--ink-var(--legacy-black))!important;border-color:var(--ink-var(--legacy-black))!important;}
  #homeLanding .category .cat-art{background:var(--legacy-efe8f8)!important;border-color:var(--legacy-d9cdeb)!important;}
- .home-shortcut-links a:hover{background:var(--legacy-f2f7d3)!important;border-color:var(--legacy-849343)!important;}
  .cards>.product.outing-card .visual img{object-fit:cover;}
  .purchase-country{position:absolute;z-index:1;top:9px;left:9px;display:inline-block;padding:3px 8px;border-radius:5px;background:var(--lime);color:var(--ink-var(--legacy-black));font-weight:800;font-size:.72rem;line-height:1.35;border:1px solid var(--legacy-62683a);}
  .item-experience:empty{display:none;}
@@ -1222,7 +1211,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   #homeLanding .landing-action-card.home-nearby h2,#homeLanding .landing-action-card.home-nearby p{color:var(--legacy-f7f3fa)!important;}
   #homeLanding .home-playdate-teaser{background:var(--legacy-f7f3e6)!important;border-color:var(--ink-var(--legacy-black))!important;}
   #homeLanding .home-playdate-teaser strong,#homeLanding .home-playdate-teaser small,#homeLanding .home-playdate-teaser .playdate-edition,#homeLanding .home-playdate-teaser .playdate-small-count{color:var(--ink-var(--legacy-black))!important;}
-  .home-shortcut-links a:hover{background:var(--legacy-343927)!important;border-color:var(--lime)!important;}
  }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
@@ -1280,8 +1268,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   <div class="home-search-row"><input id="globalSearch" type="search" autocomplete="off" placeholder="예: 소아과, 수유실, 분유" aria-label="육아정보 통합검색"><button id="globalSearchClear" type="button" aria-label="검색 지우기">지우기</button></div>
   <div id="globalResults" class="global-results hide"></div>
  </section>
+ <nav class="home-shortcuts" aria-labelledby="homeShortcutsTitle">
+  <h2 id="homeShortcutsTitle">자주 찾는 정보</h2>
+  <div class="home-shortcut-links">
+   <a href="/category/nursery" data-home-shortcut="nursery">수유실</a>
+   <a href="/category/outing" data-home-shortcut="outing">나들이</a>
+   <a href="/category/clinic" data-home-shortcut="clinic">소아과</a>
+   <a href="/category/passes" data-home-shortcut="passes">연간회원권</a>
+  </div>
+ </nav>
  <section class="guide-entry" aria-labelledby="guideEntryTitle">
-  <h2 id="guideEntryTitle">육아 정보 찾기</h2>
+  <div class="guide-entry-header">
+   <h2 id="guideEntryTitle">육아 정보 찾기</h2>
+   <a id="homeSavedRegion" class="ui-button" href="/region" hidden><span data-icon="pin"></span><span id="homeSavedRegionLabel"></span></a>
+  </div>
   <div class="guide-tabs" role="tablist" aria-label="육아 정보 탐색 방법">
    <button class="ui-button" id="homeCategoriesTab" type="button" role="tab" aria-controls="homeCategoriesPanel" aria-selected="true"><span data-icon="grid"></span> 카테고리</button>
    <button class="ui-button" id="homeRegionsTab" type="button" role="tab" aria-controls="homeRegionsPanel" aria-selected="false" tabindex="-1"><span data-icon="pin"></span> 지역</button>
@@ -1298,10 +1298,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
    <nav id="homeNearbyZones" class="nearby-zones" aria-label="우리 지역 선택"></nav>
   </div>
  </section>
- <section class="home-contribute" aria-label="추천 나누기">
-  <p>다른 부모에게 알려주고 싶은 제품이나 장소가 있나요?</p>
-  <div><button id="quickRecommendOpen" type="button">추천 남기기</button>
-   <a class="community-list-link" href="/category/recommendations" data-home-shortcut="recommendations">우리들의 추천 보기</a></div>
+ <section class="home-contribute" aria-labelledby="homeContributeTitle">
+  <div>
+   <h2 id="homeContributeTitle">써본 제품이나 다녀온 곳을 추천해 주세요</h2>
+   <p>유모차로 가기 편했던 곳, 깨끗했던 수유실, 잘 쓰는 육아용품처럼 직접 경험한 정보를 나눠주세요. 이름과 추천 이유부터 적으면 돼요.</p>
+  </div>
+  <div class="home-contribute-actions">
+   <button id="quickRecommendOpen" class="ui-button primary-action" type="button"><span data-icon="plus"></span> 장소·제품 추천하기</button>
+   <a class="ui-button" href="/category/recommendations" data-home-shortcut="recommendations">다른 부모들의 추천 보기</a>
+  </div>
  </section>
  <section class="home-recent"><div class="home-heading"><h2>💬 새로 올라온 사용 후기</h2><p>이웃이 남긴 후기와 새로 등록한 추천을 만나보세요.</p></div><div id="homeRecentReviews" class="recent-grid" aria-live="polite"></div></section>
 </section>
@@ -1314,7 +1319,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  <section id="nearbyPanel" class="hide" aria-label="우리 지역 정보">
   <div class="nearby-controls">
    <div><h3 id="nearbyCategoryLabel">보고 싶은 정보</h3><nav id="nearbyCategories" class="nearby-zones" aria-labelledby="nearbyCategoryLabel"></nav></div>
-   <div><h3 id="nearbyZoneLabel">지역</h3><nav id="nearbyZones" class="nearby-zones" aria-labelledby="nearbyZoneLabel"></nav></div>
+   <div>
+    <h3 id="nearbyZoneLabel">지역</h3>
+    <nav id="nearbyZones" class="nearby-zones" aria-labelledby="nearbyZoneLabel"></nav>
+    <div class="nearby-save">
+     <button id="rememberNearbyRegion" class="ui-button" type="button" aria-pressed="false" hidden>이 지역 기억하기</button>
+     <span id="rememberNearbyStatus" role="status"></span>
+    </div>
+   </div>
   </div>
   <div id="nearbyResults"></div>
  </section>
@@ -1421,8 +1433,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </div>
 <dialog id="guideInfoDialog" class="guide-dialog" aria-labelledby="guideInfoTitle">
  <h2 id="guideInfoTitle"></h2><p id="guideInfoBody"></p>
- <a class="ui-button" href="https://open.kakao.com/o/s1N5ZCYi" target="_blank" rel="noopener noreferrer">운영진에게 카카오톡 보내기 ↗</a>
- <form method="dialog"><button class="ui-button" type="submit">닫기</button></form>
+ <div id="guideReportDetails" hidden>
+  <label for="guideReportContext">복사할 제보 내용</label>
+  <textarea id="guideReportContext" rows="4" readonly></textarea>
+  <button id="guideReportCopy" class="ui-button" type="button">제보 내용 복사</button>
+  <span id="guideReportStatus" role="status"></span>
+ </div>
+ <div class="guide-dialog-actions">
+  <a class="ui-button" href="https://open.kakao.com/o/s1N5ZCYi" target="_blank" rel="noopener noreferrer">운영진에게 카카오톡 보내기 ↗</a>
+  <form method="dialog"><button class="ui-button" type="submit">닫기</button></form>
+ </div>
 </dialog>
 
 <script>
@@ -1506,12 +1526,29 @@ function mountGuideInfo(){
   privacy:['개인정보·이용 안내','추천과 후기는 공개돼요. 아이의 실명·사진이나 연락처는 올리지 말아 주세요. 작성한 브라우저에서 내 글을 수정하거나 삭제할 수 있어요. 삭제 문의는 운영진에게 알려주세요.']
  };
  const dialog=$('#guideInfoDialog');
- document.querySelectorAll('[data-guide-info]').forEach(button=>button.onclick=()=>{
+ const reportDetails=$('#guideReportDetails'),context=$('#guideReportContext'),status=$('#guideReportStatus');
+ document.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-guide-info]');
+  if(!button)return;
+  const item=button.dataset.reportTitle;
   const [title,body]=info[button.dataset.guideInfo];
-  $('#guideInfoTitle').textContent=title;
-  $('#guideInfoBody').textContent=body;
+  $('#guideInfoTitle').textContent=item?'정보 변경 제보':title;
+  $('#guideInfoBody').textContent=item?'제보 내용을 복사한 뒤 카카오톡에서 바뀐 내용을 적어 보내주세요.':body;
+  reportDetails.hidden=!item;
+  status.textContent='';
+  context.value=item?['항목: '+item,'분류: '+button.dataset.reportCategory,'페이지: '+location.origin+location.pathname,'바뀐 내용: '].join('\n'):'';
   dialog.showModal();
  });
+ $('#guideReportCopy').onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(context.value);
+   status.textContent='복사했어요.';
+  }catch{
+   context.focus();
+   context.select();
+   status.textContent='선택된 내용을 복사해 주세요.';
+  }
+ };
 }
 function skeleton(count=2,label='정보를 불러오고 있어요'){
  return '<div class="skeleton-grid" role="status"><span class="visually-hidden">'+e(label)+'</span>'+
@@ -1936,9 +1973,15 @@ function syncExperienceBadges(){
 function placeFreshness(x){
  if(!LOCAL_LISTING_CATEGORIES.has(x.category))return '';
  const {visited,checked,checkedLabel}=x.extra||{};
- const day=visited||checked;
- const label=visited?(x.category==='passes'?'가격 확인일 (이용자)':'마지막 방문일'):(checkedLabel||'정보 확인일');
- return day?'<small class="place-freshness">'+e(label)+' · <time datetime="'+e(day)+'">'+e(day.replaceAll('-','.'))+'</time></small>':'';
+ const family=isFamilyDirectory(x.category);
+ const useVisit=visited&&(!family||!checked||visited>=checked);
+ const day=useVisit?visited:checked;
+ const label=useVisit?(x.category==='passes'?'가격 확인일 (이용자)':'마지막 방문일'):(checkedLabel||'정보 확인일');
+ if(!family)return day?'<small class="place-freshness">'+e(label)+' · <time datetime="'+e(day)+'">'+e(day.replaceAll('-','.'))+'</time></small>':'';
+ const category=x.category==='nursery'?'수유실':'연간회원권·시즌패스';
+ const date=day?'<time datetime="'+e(day)+'">'+e(day.replaceAll('-','.'))+'</time><span class="place-check-source">'+e(label)+'</span>':'확인일 미등록';
+ return '<div class="place-check"><div><strong>최근 확인</strong><span>'+date+'</span></div>'
+  +'<button type="button" class="ui-button" data-guide-info="correction" data-report-title="'+e(x.title)+'" data-report-category="'+e(category)+'" aria-label="'+e(x.title+' 변경 제보')+'">변경 제보</button></div>';
 }
 function facilityTags(features){
  const tags=(features||[]).map(id=>NURSERY_FEATURES[id]).filter(Boolean);
@@ -2095,7 +2138,41 @@ function bindInternalLink(link,activate){
   activate();
  });
 }
+const SAVED_REGION_KEY='sgbg-preferred-region';
+function readSavedRegion(){
+ try{
+  const region=localStorage.getItem(SAVED_REGION_KEY);
+  return Object.hasOwn(NEARBY_REGIONS,region)?region:'';
+ }catch{return '';}
+}
+function syncRememberedRegion(){
+ const saved=readSavedRegion(),home=$('#homeSavedRegion'),remember=$('#rememberNearbyRegion');
+ home.hidden=!saved;
+ home.href=nearbyPath(saved,'all');
+ $('#homeSavedRegionLabel').textContent=saved?'내 지역 · '+NEARBY_REGIONS[saved]:'';
+ remember.hidden=!nearbyRegion;
+ remember.setAttribute('aria-pressed',String(Boolean(nearbyRegion)&&saved===nearbyRegion));
+ remember.textContent=nearbyRegion&&saved===nearbyRegion?'이 지역 저장 해제':'이 지역 기억하기';
+}
 function mountNearbyControls(){
+ const savedLink=$('#homeSavedRegion');
+ bindInternalLink(savedLink,()=>{
+  const region=readSavedRegion();
+  if(region)openNearby(region);
+ });
+ $('#rememberNearbyRegion').onclick=()=>{
+  if(!nearbyRegion)return;
+  const removing=readSavedRegion()===nearbyRegion;
+  const status=$('#rememberNearbyStatus');
+  try{
+   if(removing)localStorage.removeItem(SAVED_REGION_KEY);
+   else localStorage.setItem(SAVED_REGION_KEY,nearbyRegion);
+   syncRememberedRegion();
+   status.textContent=removing?'저장을 해제했어요.':'홈에 '+NEARBY_REGIONS[nearbyRegion]+' 바로가기를 추가했어요.';
+  }catch{status.textContent='이 브라우저에서는 지역을 저장할 수 없어요.';}
+ };
+ window.addEventListener('storage',event=>{if(event.key===SAVED_REGION_KEY||event.key===null)syncRememberedRegion();});
+ syncRememberedRegion();
  for(const selector of ['#homeNearbyZones','#nearbyZones']){
   const root=$(selector);
   root.innerHTML=Object.entries(NEARBY_REGIONS).map(([id,label])=>
@@ -2117,6 +2194,8 @@ function openNearby(region,category='all',updateHistory=true){
  const entering=state.category!=='nearby';
  nearbyRegion=region;
  nearbyCategory=category;
+ $('#rememberNearbyStatus').textContent='';
+ syncRememberedRegion();
  state.category=state.group='nearby';
  $('#homeLanding').classList.add('hide');
  $('#detail').classList.add('visible');
