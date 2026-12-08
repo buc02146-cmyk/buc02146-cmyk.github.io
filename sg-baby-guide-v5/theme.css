@@ -432,6 +432,22 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
   .daily-greeting ul {grid-row:2;grid-column:1 / -1;padding-bottom:3px}
   .daily-greeting .ui-button {grid-row:1;grid-column:2;font-size:.8rem;padding-inline:8px}
 }
+#homeLanding .categories {
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+@media(max-width:650px){
+  #homeLanding .categories {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(min-width:1000px){
+  #homeLanding .categories {grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+#homeLanding .categories .category {
+  align-items:center;
+  justify-content:flex-start;
+  text-align:center;
+  padding:12px 8px;
+  word-break:keep-all;
+}
 #homeLanding .category .cat-art {
   inline-size:56px;
   block-size:56px;
@@ -448,7 +464,14 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
   block-size:100%;
   image-rendering:pixelated;
 }
-#homeLanding .category:hover {border-color:var(--primary)!important}
+#homeLanding .categories .category:is(:hover,:focus-visible) {
+  background:var(--verified)!important;
+  border-color:var(--primary-edge)!important;
+  transform:none;
+}
+#homeLanding .categories .category:is(:hover,:focus-visible) :is(b,small) {
+  color:var(--action-ink)!important;
+}
 .card-intro .item-heading {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:5px 0 7px}
 .card-intro .item-heading h3 {margin:0;min-width:0}
 .item-heading .member-experience {margin:0;white-space:nowrap}

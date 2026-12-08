@@ -342,7 +342,6 @@ h1,h2,h3,h4{letter-spacing:-.047em}
 .category:nth-child(4n+4) .cat-art{background:var(--legacy-fff2db)}
 .category b{color:var(--legacy-352745);font-weight:800;font-size:16px}
 .category small{color:var(--legacy-817591);font-size:12px}
-.category .cat-go{position:absolute;right:16px;bottom:16px;color:var(--legacy-8f76bc);font-size:20px}
 .category:first-child{grid-column:span 2;background:var(--legacy-e8dcf9);border-color:var(--legacy-dcd0f0)}
 .category:first-child .cat-art{background:var(--legacy-ffffff)}
 .category:first-child b{font-size:20px}
@@ -392,7 +391,6 @@ h1,h2,h3,h4{letter-spacing:-.047em}
  .category:first-child{grid-column:span 2;min-height:130px}
  .category:first-child b{font-size:17px}
  .category b{font-size:14px}
- .category .cat-go{right:13px;bottom:10px}
  .group-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  .group-tab{min-width:0;padding:11px 7px;font-size:12px}
 }
@@ -450,8 +448,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .category:nth-child(7){background:var(--legacy-fff3f4)}
 .category:nth-child(8){background:var(--legacy-f7f1ff)}
 .category:nth-child(9){background:var(--legacy-f8f5ff)}
-.category .cat-go{color:var(--legacy-8054b9);transition:transform .18s}
-.category:hover .cat-go{transform:translate(3px,-3px)}
 .group-tabs{background:var(--legacy-f1eafb);border-color:var(--legacy-e4d7f2)}
 .group-tab.active{color:var(--legacy-6943ac)}
 .group-tab:hover{color:var(--legacy-734dae)}
@@ -1211,7 +1207,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  .home-shortcut-links a,.nearby-zones a{border-color:var(--legacy-b7a7cf)!important;}
  .nearby-zones a[aria-current="page"],.nearby-zones a:hover,.group-tab.active,.subnav button.on{background:var(--lavender)!important;color:var(--ink-var(--legacy-black))!important;border-color:var(--ink-var(--legacy-black))!important;}
  #homeLanding .category .cat-art{background:var(--legacy-efe8f8)!important;border-color:var(--legacy-d9cdeb)!important;}
- #homeLanding .category:hover,.home-shortcut-links a:hover{background:var(--legacy-f2f7d3)!important;border-color:var(--legacy-849343)!important;}
+ .home-shortcut-links a:hover{background:var(--legacy-f2f7d3)!important;border-color:var(--legacy-849343)!important;}
  .cards>.product.outing-card .visual img{object-fit:cover;}
  .purchase-country{position:absolute;z-index:1;top:9px;left:9px;display:inline-block;padding:3px 8px;border-radius:5px;background:var(--lime);color:var(--ink-var(--legacy-black));font-weight:800;font-size:.72rem;line-height:1.35;border:1px solid var(--legacy-62683a);}
  .item-experience:empty{display:none;}
@@ -1226,7 +1222,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   #homeLanding .landing-action-card.home-nearby h2,#homeLanding .landing-action-card.home-nearby p{color:var(--legacy-f7f3fa)!important;}
   #homeLanding .home-playdate-teaser{background:var(--legacy-f7f3e6)!important;border-color:var(--ink-var(--legacy-black))!important;}
   #homeLanding .home-playdate-teaser strong,#homeLanding .home-playdate-teaser small,#homeLanding .home-playdate-teaser .playdate-edition,#homeLanding .home-playdate-teaser .playdate-small-count{color:var(--ink-var(--legacy-black))!important;}
-  #homeLanding .category:hover,.home-shortcut-links a:hover{background:var(--legacy-343927)!important;border-color:var(--lime)!important;}
+  .home-shortcut-links a:hover{background:var(--legacy-343927)!important;border-color:var(--lime)!important;}
  }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
@@ -1541,7 +1537,7 @@ document.addEventListener('click',event=>{
   case 'local-playdates':loadNearbyPlaydates();break;
  }
 });
-function mountCats(){ $('#categories').innerHTML=navigationGroups.filter(group=>group.categoryIcon).map((g,i)=>'<a class="category category-'+i+'" href="'+categoryPath(g.tabs[0])+'" data-cat="'+g.id+'"><span class="cat-art" aria-hidden="true"><img src="/category-icons/'+g.categoryIcon+'.png" width="48" height="48" alt=""></span><b>'+e(g.name)+'</b><small>'+e(g.sub)+'</small><span class="cat-go" aria-hidden="true">↗</span></a>').join('');document.querySelectorAll('#categories [data-cat]').forEach(link=>bindInternalLink(link,()=>openCategory(link.dataset.cat)));}
+function mountCats(){ $('#categories').innerHTML=navigationGroups.filter(group=>group.categoryIcon).map((g,i)=>'<a class="category category-'+i+'" href="'+categoryPath(g.tabs[0])+'" data-cat="'+g.id+'"><span class="cat-art" aria-hidden="true"><img src="/category-icons/'+g.categoryIcon+'.png" width="48" height="48" alt=""></span><b>'+e(g.name)+'</b><small>'+e(g.sub)+'</small></a>').join('');document.querySelectorAll('#categories [data-cat]').forEach(link=>bindInternalLink(link,()=>openCategory(link.dataset.cat)));}
 const SITE_ROOT='https://sg-baby-guide.pages.dev';
 const HOME_DESCRIPTION='플레이데이트부터 육아정보까지 한곳에. 싱가포르에서 아이 키우는 가족이 나들이, 병원, 교육 정보와 후기를 나눠요.';
 const categoryPath=category=>'/category/'+category;
