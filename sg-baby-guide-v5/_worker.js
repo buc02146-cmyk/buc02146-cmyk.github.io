@@ -924,6 +924,14 @@ export default {async fetch(req,env){
     }
     if(isHealth)return reply({database:"connected",table:"ready",admin_delete_password:(env.ADMIN_DELETE_SECRET&&env.ADMIN_DELETE_SECRET.length>=8)?"configured":"not_configured"});
     if(req.method==="GET"&&!deleteMatch){
+      if(url.searchParams.get("view")==="home"){
+        const recent=await env.DB.prepare(`
+          SELECT id,title,category,created_at FROM recommendations
+          WHERE approved=1 AND guide_seed=0
+          ORDER BY created_at DESC,id DESC LIMIT 2
+        `).all();
+        return reply({items:recent.results||[]});
+      }
       const listings=url.searchParams.get("listings")==="1";
       if(listings)await seedFamilyDirectories(env.DB);
       const existingToken=helpfulBrowserToken(req,listingHelpfulCookie);

@@ -1271,6 +1271,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <button id="quickRecommendOpen" class="ui-button primary-action" type="button"><span data-icon="plus"></span> 추천하기</button>
     <a class="ui-button" href="/category/recommendations" data-home-shortcut="recommendations">추천 둘러보기</a>
    </div>
+   <div id="homeRecommendationList" class="home-playdate-grid" aria-live="polite"></div>
   </section>
  </div>
  <nav class="home-shortcuts" aria-labelledby="homeShortcutsTitle">
@@ -1558,6 +1559,7 @@ document.addEventListener('click',event=>{
  if(!button)return;
  switch(button.dataset.stateAction){
   case 'home-playdate':showPlaydateHome();break;
+  case 'home-recommendations':showHomeRecommendations();break;
   case 'playdate-list':renderPlaydates();break;
   case 'create-playdate':openPlaydateForm();break;
   case 'home-reviews':loadHomeRecentReviews();break;
@@ -1630,6 +1632,7 @@ function returnHome(updateHistory=true){
  $('#detail').classList.remove('visible');
  $('#homeLanding').classList.remove('hide');
  showPlaydateHome();
+ showHomeRecommendations();
  loadHomeRecentReviews();
  document.body.classList.remove('detail-open');
  window.scrollTo({top:0,behavior:'smooth'});
@@ -2365,6 +2368,7 @@ async function renderRecommendations(){
 async function loadRecommendations(){
  const out=$('#recItems');
  if(!out)return;
+ const requested=new URLSearchParams(location.search).get('post');
  out.innerHTML=skeleton(2,'추천 글을 불러오고 있어요');
  try{
   const res=await fetch('/api/recommendations',{headers:authorHeaders()}),data=await res.json();
@@ -2378,8 +2382,12 @@ async function loadRecommendations(){
    const date=p.created_at?new Date(p.created_at).toLocaleDateString('ko-KR'):'';
    const photoUrl=listingImage(p);
    const photo=photoUrl?'<img class="rec-listing-photo" src="'+e(photoUrl)+'" alt="'+e(p.title)+' 사진" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'';
-   return '<article class="rec-post"><span>'+type+' · '+e(date)+'</span><h4>'+e(p.title)+'</h4><div class="rec-post-by">by '+e(p.nickname||'익명')+'</div><p>'+e(p.reason)+'</p>'+photo+recommendationActions(p)+'<div class="admin-row" style="margin-top:10px">'+link+erase+'</div></article>';
+   return '<article class="rec-post" data-rec-post="'+e(p.id)+'" tabindex="-1"><span>'+type+' · '+e(date)+'</span><h4>'+e(p.title)+'</h4><div class="rec-post-by">by '+e(p.nickname||'익명')+'</div><p>'+e(p.reason)+'</p>'+photo+recommendationActions(p)+'<div class="admin-row" style="margin-top:10px">'+link+erase+'</div></article>';
   }).join(''):stateMessage('아직 추천 글이 없어요. 첫 추천을 남겨볼까요?','listing-dialog','추천 남기기',true);
+  if(requested&&state.category==='recommendations'){
+   const card=[...out.querySelectorAll('[data-rec-post]')].find(item=>item.dataset.recPost===requested);
+   if(card){card.scrollIntoView({block:'start'});card.focus({preventScroll:true});}
+  }
   if(adminDeleteMode){
    out.querySelectorAll('[data-delete]').forEach(button=>button.onclick=async()=>{
     const id=button.dataset.delete;
@@ -2838,6 +2846,22 @@ function shortReviewDate(timestamp){
  const month=parts.find(p=>p.type==='month')?.value,day=parts.find(p=>p.type==='day')?.value;
  return month&&day?month+'.'+day:'';
 }
+async function showHomeRecommendations(){
+ const list=$('#homeRecommendationList');if(!list)return;
+ list.innerHTML=skeleton(2,'최근 추천을 불러오고 있어요');
+ try{
+  const response=await fetch('/api/recommendations?view=home',{cache:'no-store'});
+  if(!response.ok)throw Error('최근 추천을 불러오지 못했어요.');
+  const {items}=await response.json();
+  list.innerHTML=items.map(item=>{
+   const category=REC_CATEGORIES.find(([key])=>key===item.category)?.[1]||'추천';
+   const date=shortReviewDate(item.created_at);
+   return '<a class="home-playdate-teaser home-recommendation-teaser" href="'+categoryPath('recommendations')+'?post='+encodeURIComponent(item.id)+'">'
+    +'<div class="playdate-teaser-copy"><small>'+e(category)+'</small><strong>'+e(item.title)+'</strong></div>'
+    +(date?'<time class="playdate-countdown" datetime="'+e(item.created_at)+'" aria-label="'+e(date+' 등록')+'">'+e(date)+'</time>':'')+'</a>';
+  }).join('')||'<p class="home-playdate-empty">아직 등록된 추천이 없어요.</p>';
+ }catch{list.innerHTML=stateMessage('최근 추천을 불러오지 못했어요.','home-recommendations');}
+}
 function helpfulButton(id,count,pressed,listing=false){
  const attr=listing?'data-listing-id':'data-review-id';
  return '<div class="recent-review-actions"><button type="button" class="recent-helpful" '+attr+'="'+e(id)+'" aria-pressed="'+Boolean(pressed)+'">'
@@ -2954,6 +2978,7 @@ function mountHomeWidgets(){
  if(browse)browse.onclick=browseHomePlaydates;
  const recommend=document.querySelector('#quickRecommendOpen');if(recommend)recommend.onclick=()=>openListingDialog();
  showPlaydateHome();
+ showHomeRecommendations();
  loadHomeRecentReviews();
  refreshReviewSummaries();
 }

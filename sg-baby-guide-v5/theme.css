@@ -555,13 +555,16 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
   gap:6px;
 }
 .home-community-actions .ui-button {padding-inline:10px;font-size:.86rem}
-#homePlaydateList {
+#homePlaydateList,#homeRecommendationList {
   grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));
   align-self:start;
   border-top:1px solid var(--edge);
   padding-top:8px;
 }
-#homePlaydateList .home-playdate-teaser {min-width:0}
+#homePlaydateList .home-playdate-teaser,#homeRecommendationList .home-playdate-teaser {min-width:0}
+#homeRecommendationList .home-recommendation-teaser small {margin-top:0}
+#homeRecommendationList .home-recommendation-teaser .playdate-countdown {font-size:.82rem}
+.rec-post[data-rec-post] {scroll-margin-top:92px}
 @media(min-width:651px){
  @supports(grid-template-rows:subgrid){
   .home-community-card {grid-row:span 3;grid-template-rows:subgrid;row-gap:10px}
