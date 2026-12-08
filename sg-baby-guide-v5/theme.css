@@ -603,3 +603,26 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
 #guideReportStatus:empty {display:none}
 .guide-dialog-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .guide-dialog-actions form {margin:0}
+
+#joinNote {
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  padding:10px 12px;
+  border:1px solid var(--edge);
+  border-radius:12px;
+  background:var(--surface);
+  color:var(--text);
+  font:inherit;
+  resize:vertical;
+}
+#joinNote::placeholder {color:var(--text-muted)}
+.attendee-names .participant-name.has-note {
+  display:grid;
+  gap:3px;
+  min-width:0;
+  border-radius:10px;
+  overflow-wrap:anywhere;
+}
+.participant-note {font-size:.8rem;font-weight:400}
+.participant-note strong {margin-inline-end:3px}

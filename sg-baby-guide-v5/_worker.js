@@ -561,6 +561,7 @@ export default {async fetch(req,env){
       const columns=await env.DB.prepare("PRAGMA table_info(playdate_participants)").all();
       await ensureColumn(env.DB,"playdate_participants","child_month","INTEGER",columns.results||[]);
       await ensureColumn(env.DB,"playdate_participants","cancel_token_hash","TEXT",columns.results||[]);
+      await ensureColumn(env.DB,"playdate_participants","note","TEXT",columns.results||[]);
     }
     const author=await authorHash(req);
     if(playdatePath||playdateEdit){
@@ -580,7 +581,7 @@ export default {async fetch(req,env){
       if(req.method!=="POST"&&req.method!=="DELETE")return reply({error:"허용되지 않은 요청입니다."},405);
       if(req.headers.get("origin")&&req.headers.get("origin")!==url.origin)return reply({error:"허용되지 않은 출처입니다."},403);
       if(!(req.headers.get("content-type")||"").startsWith("application/json"))return reply({error:"닉네임을 입력해 주세요."},415);
-      const raw=await req.text();if(raw.length>500)return reply({error:"입력이 너무 깁니다."},413);
+      const raw=await req.text();if(raw.length>1500)return reply({error:"입력이 너무 깁니다."},413);
       let data;try{data=JSON.parse(raw)}catch{return reply({error:"형식이 올바르지 않습니다."},400)}
       const token=data?.cancel_token;
       if((req.method==="DELETE"||token!==undefined)&&!helpfulTokenPattern.test(token)){
@@ -594,23 +595,28 @@ export default {async fetch(req,env){
       }
       const nickname=norm(data?.nickname,24).replace(/\s+/g," ");
       if(nickname.length<2||/[<>\u0000-\u001f]/.test(nickname))return reply({error:"닉네임을 2~24자로 입력해 주세요."},400);
+      const value=data?.note??"";
+      if(typeof value!=="string"||value.trim().length>120||/[\u0000-\u0008\u000b-\u001f\u007f]/.test(value)){
+        return reply({error:"비고를 120자 이내로 입력해 주세요."},400);
+      }
+      const note=value.trim().replace(/\s+/g," ")||null;
       const childMonth=data?.child_month??null;
       if(childMonth!==null&&(!Number.isInteger(childMonth)||childMonth<0||childMonth>120)){
         return reply({error:"아기 월령을 0~120개월 사이의 정수로 입력해 주세요."},400);
       }
       const id=playdateJoin[1],localNow=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Singapore",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()).replace(" ","T");
-      const insert=await env.DB.prepare("INSERT OR IGNORE INTO playdate_participants(playdate_id,nickname,joined_at,child_month,cancel_token_hash) SELECT p.id,?,?,?,? FROM playdates p WHERE p.id=? AND p.approved=1 AND p.starts_at>? AND LOWER(p.nickname)<>LOWER(?) AND (SELECT COUNT(*) FROM playdate_participants pp WHERE pp.playdate_id=p.id) < p.capacity-1 AND NOT EXISTS(SELECT 1 FROM playdate_participants pp WHERE pp.playdate_id=p.id AND LOWER(pp.nickname)=LOWER(?))").bind(nickname,new Date().toISOString(),childMonth,cancelHash,id,localNow,nickname,nickname).run();
+      const insert=await env.DB.prepare("INSERT OR IGNORE INTO playdate_participants(playdate_id,nickname,joined_at,child_month,cancel_token_hash,note) SELECT p.id,?,?,?,?,? FROM playdates p WHERE p.id=? AND p.approved=1 AND p.starts_at>? AND LOWER(p.nickname)<>LOWER(?) AND (SELECT COUNT(*) FROM playdate_participants pp WHERE pp.playdate_id=p.id) < p.capacity-1 AND NOT EXISTS(SELECT 1 FROM playdate_participants pp WHERE pp.playdate_id=p.id AND LOWER(pp.nickname)=LOWER(?))").bind(nickname,new Date().toISOString(),childMonth,cancelHash,note,id,localNow,nickname,nickname).run();
       if((insert.meta?.changes||0)===0){
         const meeting=await env.DB.prepare("SELECT nickname,capacity,starts_at FROM playdates WHERE id=? AND approved=1").bind(id).first();
         if(!meeting)return reply({error:"모집글을 찾을 수 없습니다."},404);
         if(meeting.starts_at<=localNow)return reply({error:"이미 시작했거나 지난 모임입니다."},409);
         if(meeting.nickname.toLowerCase()===nickname.toLowerCase())return reply({error:"모임 작성자는 이미 참여 인원에 포함됩니다."},409);
-        const match=await env.DB.prepare("SELECT cancel_token_hash FROM playdate_participants WHERE playdate_id=? AND LOWER(nickname)=LOWER(?)").bind(id,nickname).first();
-        if(match&&cancelHash&&match.cancel_token_hash===cancelHash)return reply({ok:true},200);
+        const match=await env.DB.prepare("SELECT nickname,cancel_token_hash,note FROM playdate_participants WHERE playdate_id=? AND LOWER(nickname)=LOWER(?)").bind(id,nickname).first();
+        if(match&&cancelHash&&match.cancel_token_hash===cancelHash)return reply({ok:true,nickname:match.nickname,note:match.note},200);
         if(match)return reply({error:"이미 신청한 닉네임입니다."},409);
         return reply({error:"모집이 마감되었습니다."},409);
       }
-      return reply({ok:true,message:"참여 신청이 등록되었습니다."},201);
+      return reply({ok:true,message:"참여 신청이 등록되었습니다.",nickname,note},201);
     }
     if(playdateDelete&&!playdateEdit){
       await env.DB.prepare("DELETE FROM playdate_participants WHERE playdate_id=?").bind(playdateDelete[1]).run();
@@ -635,11 +641,16 @@ export default {async fetch(req,env){
           WHERE p.approved=1 AND (p.place<>? OR p.author_hash=?)
           ORDER BY p.starts_at ASC LIMIT 120
         `).bind(author,TEST_PLAYDATE_PLACE,author).all();
-        const participants=await env.DB.prepare("SELECT playdate_id,nickname,child_month FROM playdate_participants ORDER BY joined_at ASC LIMIT 3000").all();
+        const participants=await env.DB.prepare(`
+          SELECT pp.playdate_id,pp.nickname,pp.child_month,
+            CASE WHEN p.author_hash=? THEN pp.note END AS note
+          FROM playdate_participants pp JOIN playdates p ON p.id=pp.playdate_id
+          ORDER BY pp.joined_at ASC LIMIT 3000
+        `).bind(author).all();
         const byId=new Map();
         for(const p of participants.results||[]){
           if(!byId.has(p.playdate_id))byId.set(p.playdate_id,[]);
-          byId.get(p.playdate_id).push({nickname:p.nickname,child_month:p.child_month});
+          byId.get(p.playdate_id).push({nickname:p.nickname,child_month:p.child_month,...(p.note?{note:p.note}:{})});
         }
         return reply({items:(rows.results||[]).map(p=>{
           const all=byId.get(p.id)||[];

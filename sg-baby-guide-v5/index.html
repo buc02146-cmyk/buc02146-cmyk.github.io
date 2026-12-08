@@ -1368,7 +1368,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
    </div>
    <div class="results-heading"><strong>가볼 만한 곳</strong><span id="regionResultLabel"></span></div><div id="locations" class="cards"></div>
  </div>
- <div id="fruits" class="fruits hide"></div><div id="prepPanel" class="hide"></div><div id="benefitPanel" class="hide"></div><div id="playdatePanel" class="hide"></div><dialog id="playdateJoinDialog" class="playdate-join-dialog" aria-labelledby="playdateJoinTitle"><div class="join-modal-icon">💜</div><h3 id="playdateJoinTitle">플레이데이트 참여하기</h3><p id="playdateJoinDescription" class="join-description"></p><form id="playdateJoinForm" novalidate><label for="joinNickname">카카오톡에서 사용하는 닉네임</label><input id="joinNickname" name="nickname" minlength="2" maxlength="24" required autocomplete="nickname" placeholder="예: 토끼맘"><label for="joinChildMonth">아기 월령 (개월)</label><input id="joinChildMonth" name="child_month" type="number" inputmode="numeric" min="0" max="120" step="1" required placeholder="예: 8"><p class="join-privacy-note">닉네임과 월령은 신청자 목록에 공개됩니다. 연락처나 아이 실명은 입력하지 마세요.</p><p id="joinError" class="join-error" role="alert"></p><div class="join-modal-actions"><button type="button" id="cancelJoin">취소</button><button type="submit" id="confirmJoin">참여 신청</button></div></form></dialog><div id="comparePanel" class="hide"></div><div id="recPanel" class="hide"></div><div id="cards" class="cards"></div><div id="disclaimer" class="disclaimer"></div>
+ <div id="fruits" class="fruits hide"></div><div id="prepPanel" class="hide"></div><div id="benefitPanel" class="hide"></div><div id="playdatePanel" class="hide"></div><dialog id="playdateJoinDialog" class="playdate-join-dialog" aria-labelledby="playdateJoinTitle"><div class="join-modal-icon">💜</div><h3 id="playdateJoinTitle">플레이데이트 참여하기</h3><p id="playdateJoinDescription" class="join-description"></p><form id="playdateJoinForm" novalidate><label for="joinNickname">카카오톡에서 사용하는 닉네임</label><input id="joinNickname" name="nickname" minlength="2" maxlength="24" required autocomplete="nickname" placeholder="예: 토끼맘"><label for="joinChildMonth">아기 월령 (개월)</label><input id="joinChildMonth" name="child_month" type="number" inputmode="numeric" min="0" max="120" step="1" required placeholder="예: 8"><label for="joinNote">비고 (선택)</label><textarea id="joinNote" name="note" rows="2" maxlength="120" placeholder="예: 30분 늦어요 / 아빠랑 같이 가요" aria-describedby="joinPrivacyNote"></textarea><p id="joinPrivacyNote" class="join-privacy-note">닉네임과 월령은 신청자 목록에 공개되고, 비고는 모임장과 작성자만 볼 수 있어요. 연락처나 아이 실명은 입력하지 마세요.</p><p id="joinError" class="join-error" role="alert"></p><div class="join-modal-actions"><button type="button" id="cancelJoin">취소</button><button type="submit" id="confirmJoin">참여 신청</button></div></form></dialog><div id="comparePanel" class="hide"></div><div id="recPanel" class="hide"></div><div id="cards" class="cards"></div><div id="disclaimer" class="disclaimer"></div>
 </section>
 </main>
  <dialog id="listingDialog" class="rec-formbox listing-dialog" aria-labelledby="listingTitle">
@@ -2610,8 +2610,13 @@ function playdateCard(p,home=false){
  const {filled,cap,full}=playdateAttendance(p);
  if(home)return '<button type="button" class="home-playdate-teaser" data-playdate-open="'+e(p.id)+'"><div class="playdate-teaser-copy">'+edition+'<strong>'+e(p.place)+'</strong><small>📅 '+e(dateLabel(p.starts_at))+'</small><small>👶 '+p.min_month+'–'+p.max_month+'M · '+e(regionNames[p.region]||p.region)+'</small><small class="playdate-small-count">'+(full?'모집 마감':filled+'/'+cap+'명 모집 중')+'</small></div><span class="playdate-countdown">'+e(playdateCountdown(p.starts_at))+'</span></button>';
  const attendees=p.participant_details||(p.participants||[]).map(nickname=>({nickname}));
- const names=attendees.map(person=>'<span class="participant-name">'+e(person.nickname)+(person.child_month==null?'':' · '+person.child_month+'개월')+'</span>').join('');
- const joined=Boolean(getPlaydateClaim(p.id));
+ const claim=getPlaydateClaim(p.id);
+ const names=attendees.map(person=>{
+  const note=person.note||(claim?.nickname===person.nickname?claim.note:'');
+  return '<span class="participant-name'+(note?' has-note':'')+'"><span>'+e(person.nickname)+(person.child_month==null?'':' · '+person.child_month+'개월')+'</span>'
+   +(note?'<span class="participant-note"><strong>비고</strong> '+e(note)+'</span>':'')+'</span>';
+ }).join('');
+ const joined=Boolean(claim);
  const recruiting=recruitingPlaydate(p);
  const joinButton=joined?'<button type="button" class="playdate-leave" data-id="'+e(p.id)+'">참여 취소</button>'
   :'<button type="button" class="playdate-join" data-id="'+e(p.id)+'" '+(!recruiting?'disabled':'')+'>'+(!recruiting?'모집 마감':'💜 참여하기')+'</button>';
@@ -2662,18 +2667,21 @@ function initPlaydateJoinDialog(){
   if(!pendingPlaydateId||name.length<2||name.length>24){err.textContent='닉네임을 2~24자로 입력해 주세요.';return}
   const childMonth=document.querySelector('#joinChildMonth').valueAsNumber;
   if(!Number.isInteger(childMonth)||childMonth<0||childMonth>120){err.textContent='아기 월령을 0~120개월 사이로 입력해 주세요.';return}
+  const note=document.querySelector('#joinNote').value.trim();
+  if(note.length>120){err.textContent='비고를 120자 이내로 입력해 주세요.';return}
   const id=pendingPlaydateId;
   const existing=getPlaydateClaim(id);
   const token=existing?.token||crypto.randomUUID();
   rememberPlaydateClaim(id,{token});
   btn.disabled=true;btn.textContent='신청 중…';err.textContent='';
   try{
-   const res=await fetch('/api/playdates/'+encodeURIComponent(id)+'/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nickname:name,child_month:childMonth,cancel_token:token})});
+   const res=await fetch('/api/playdates/'+encodeURIComponent(id)+'/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nickname:name,child_month:childMonth,cancel_token:token,note})});
    const result=await res.json();
    if(!res.ok){
     if(res.status>=400&&res.status<500)rememberPlaydateClaim(id,null);
     throw Error(result.error||'신청에 실패했습니다.');
    }
+   rememberPlaydateClaim(id,{token,nickname:result.nickname,note:result.note});
    dlg.close?.();await fetchPlaydates();showPlaydatePosts();showPlaydateHome();
    const status=document.querySelector('#playdateStatus');
    if(status)status.textContent='💜 '+name+'님의 참여 신청이 등록됐습니다. 자세한 일정은 카카오톡에서 조율해 주세요.';
