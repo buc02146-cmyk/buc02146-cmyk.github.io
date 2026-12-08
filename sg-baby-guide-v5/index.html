@@ -1229,10 +1229,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   <div class="hero-copy">
     <h1>싱가포르<br class="hero-mobile-break"> 육아백과</h1>
     <p>싱가포르에서 아이를 키우는 가족이 만나고, 동네 육아 정보를 나눠요.</p>
-    <div class="hero-actions">
-     <button id="homePlaydateOpen" type="button" class="ui-button primary-action"><span data-icon="plus"></span> 모임 모집하기</button>
-     <button id="homePlaydateBrowse" type="button" class="ui-button"><span data-icon="calendar"></span> 모임 둘러보기</button>
-    </div>
   </div>
   <div class="hero-art hero-art-interactive" id="heroAnimation" aria-label="소꿉놀이하는 픽셀아트 아기들을 누르면 귀여운 말풍선이 나옵니다." role="button" tabindex="0">
     <div class="hero-speech" id="heroSpeech" aria-hidden="true">꺄르륵~ 💜</div>
@@ -1241,32 +1237,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <div class="hero-heart hero-heart-three" aria-hidden="true">♥</div>
     <img class="pixel-hero-scene" id="pixelBabiesImage" src="/pixel-babies.png" data-fallback-src="data:image/webp;base64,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" alt="픽셀아트로 표현한 네 명의 아기들이 소꿉놀이와 장난감 놀이를 하는 모습" width="1536" height="1024" loading="eager" decoding="async">
   </div>
-  <section class="daily-greeting" aria-labelledby="dailyGreetingTitle">
-   <h2 id="dailyGreetingTitle"><span aria-hidden="true">💌</span> 오늘의 한마디</h2>
-   <ul id="dailyGreetingNotes" aria-live="polite"><li>오늘의 한마디를 불러오고 있어요.</li></ul>
-   <button type="button" id="dailyGreetingOpen" class="ui-button">한마디 남기기</button>
+  <section class="home-search" role="search" aria-label="육아정보 통합검색">
+   <label for="globalSearch">육아 정보 검색</label>
+   <div class="home-search-row"><input id="globalSearch" type="search" autocomplete="off" placeholder="예: 소아과, 수유실, 분유" aria-controls="globalResults"><button id="globalSearchClear" type="button" aria-label="검색 지우기">지우기</button></div>
+   <div id="globalResults" class="global-results hide" aria-live="polite"></div>
   </section>
  </div>
- <dialog class="daily-greeting-dialog" id="dailyGreetingDialog" aria-labelledby="dailyGreetingDialogTitle">
-  <form id="dailyGreetingForm">
-   <div class="daily-greeting-dialog-head"><h2 id="dailyGreetingDialogTitle">💌 오늘의 한마디</h2><button class="ui-button" id="dailyGreetingClose" type="button">닫기</button></div>
-   <p>싱가포르 시간으로 오늘 하루 동안 보여요. 같은 브라우저에서 다시 남기면 내 한마디가 바뀌어요.</p>
-   <label>닉네임<input name="nickname" maxlength="24" required autocomplete="nickname"></label>
-   <label>한마디<textarea name="message" rows="3" minlength="2" maxlength="120" required placeholder="예: 오늘도 행복육아해요. 싱맘들 화이팅!"></textarea></label>
-   <button class="ui-button primary-action" type="submit">한마디 올리기</button>
-   <p class="daily-greeting-status" role="status"></p>
-  </form>
- </dialog>
 
  <section class="landing-action-card home-playdate" aria-labelledby="homePlaydateTitle">
   <div class="home-playdate-recruiting">
-   <h2 id="homePlaydateTitle"><span data-icon="calendar"></span> 모집 중인 플레이데이트</h2>
+   <div class="home-playdate-heading">
+    <h2 id="homePlaydateTitle"><span data-icon="calendar"></span> 모집 중인 플레이데이트</h2>
+    <div class="home-playdate-actions">
+     <button id="homePlaydateOpen" type="button" class="ui-button primary-action"><span data-icon="plus"></span> 모임 모집하기</button>
+     <button id="homePlaydateBrowse" type="button" class="ui-button"><span data-icon="calendar"></span> 모임 둘러보기</button>
+    </div>
+   </div>
    <div id="homePlaydateList" class="home-playdate-grid" aria-live="polite"></div>
   </div>
  </section>
- <section class="home-search" role="search" aria-label="육아정보 통합검색">
-  <div class="home-search-row"><input id="globalSearch" type="search" autocomplete="off" placeholder="예: 소아과, 수유실, 분유" aria-label="육아정보 통합검색"><button id="globalSearchClear" type="button" aria-label="검색 지우기">지우기</button></div>
-  <div id="globalResults" class="global-results hide"></div>
+ <section class="home-contribute" aria-labelledby="homeContributeTitle">
+  <div>
+   <h2 id="homeContributeTitle">써본 제품이나 다녀온 곳을 추천해 주세요</h2>
+   <p>유모차로 가기 편했던 곳, 깨끗했던 수유실, 잘 쓰는 육아용품처럼 직접 경험한 정보를 나눠주세요. 이름과 추천 이유부터 적으면 돼요.</p>
+  </div>
+  <div class="home-contribute-actions">
+   <button id="quickRecommendOpen" class="ui-button primary-action" type="button"><span data-icon="plus"></span> 장소·제품 추천하기</button>
+   <a class="ui-button" href="/category/recommendations" data-home-shortcut="recommendations">다른 부모들의 추천 보기</a>
+  </div>
  </section>
  <nav class="home-shortcuts" aria-labelledby="homeShortcutsTitle">
   <h2 id="homeShortcutsTitle">자주 찾는 정보</h2>
@@ -1296,16 +1294,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   </div>
   <div id="homeRegionsPanel" class="guide-panel" role="tabpanel" aria-labelledby="homeRegionsTab" hidden>
    <nav id="homeNearbyZones" class="nearby-zones" aria-label="우리 지역 선택"></nav>
-  </div>
- </section>
- <section class="home-contribute" aria-labelledby="homeContributeTitle">
-  <div>
-   <h2 id="homeContributeTitle">써본 제품이나 다녀온 곳을 추천해 주세요</h2>
-   <p>유모차로 가기 편했던 곳, 깨끗했던 수유실, 잘 쓰는 육아용품처럼 직접 경험한 정보를 나눠주세요. 이름과 추천 이유부터 적으면 돼요.</p>
-  </div>
-  <div class="home-contribute-actions">
-   <button id="quickRecommendOpen" class="ui-button primary-action" type="button"><span data-icon="plus"></span> 장소·제품 추천하기</button>
-   <a class="ui-button" href="/category/recommendations" data-home-shortcut="recommendations">다른 부모들의 추천 보기</a>
   </div>
  </section>
  <section class="home-recent"><div class="home-heading"><h2>💬 새로 올라온 사용 후기</h2><p>이웃이 남긴 후기와 새로 등록한 추천을 만나보세요.</p></div><div id="homeRecentReviews" class="recent-grid" aria-live="polite"></div></section>
@@ -2633,7 +2621,7 @@ async function showPlaydateHome(){
  try{
   const posts=await fetchPlaydates();
   const recruiting=posts.filter(recruitingPlaydate);
-  el.innerHTML=recruiting.map(p=>playdateCard(p,true)).join('')||stateMessage('아직 모집 중인 모임이 없어요. 첫 모임을 열어볼까요?','create-playdate','모임 모집하기',true);
+  el.innerHTML=recruiting.map(p=>playdateCard(p,true)).join('')||'<p class="home-playdate-empty">지금 모집 중인 모임이 없어요.</p>';
   el.querySelectorAll('[data-playdate-open]').forEach(button=>button.onclick=()=>openHomePlaydate(button.dataset.playdateOpen));
  }catch{el.innerHTML=stateMessage('모임을 불러오지 못했어요.','home-playdate');}
 }
@@ -2917,44 +2905,7 @@ function browseHomePlaydates(){
  openCategory('playdate');
  document.querySelector('.playdate-listbox')?.scrollIntoView({behavior:'smooth',block:'start'});
 }
-function mountDailyGreetings(){
- const root=$('#dailyGreetingNotes'),dialog=$('#dailyGreetingDialog'),form=$('#dailyGreetingForm'),open=$('#dailyGreetingOpen');
- const status=form.querySelector('.daily-greeting-status');
- let mine=null;
- function paint(data){
-  mine=data.mine;
-  open.textContent=mine?'내 한마디 수정':'한마디 남기기';
-  root.innerHTML=data.items.length?data.items.map(note=>'<li><strong>'+e(note.nickname)+'</strong> · '+e(note.message)+'</li>').join('')
-   :'<li>싱가포르에서 육아하는 이웃에게 가벼운 인사를 남겨 보세요.</li>';
- }
- fetch('/api/daily-greetings',{cache:'no-store',headers:authorHeaders()})
-  .then(response=>{if(!response.ok)throw Error();return response.json();})
-  .then(paint).catch(()=>{root.textContent='';const note=document.createElement('li');note.textContent='한마디를 불러오지 못했어요.';root.append(note);});
- open.onclick=()=>{
-  form.elements.nickname.value=mine?.nickname||'';
-  form.elements.message.value=mine?.message||'';
-  status.textContent='';
-  dialog.showModal();
- };
- $('#dailyGreetingClose').onclick=()=>dialog.close();
- form.onsubmit=async event=>{
-  event.preventDefault();
-  const button=form.querySelector('[type="submit"]');
-  button.disabled=true;
-  status.textContent='';
-  try{
-   const response=await fetch('/api/daily-greetings',{method:'POST',headers:authorHeaders({'content-type':'application/json'}),
-    body:JSON.stringify(Object.fromEntries(new FormData(form)))});
-   const data=await response.json();
-   if(!response.ok)throw Error(data.error||'한마디를 저장하지 못했어요.');
-   paint(data);
-   dialog.close();
-  }catch(error){status.textContent=error instanceof SyntaxError?'한마디를 저장하지 못했어요.':error.message;}
-  finally{button.disabled=false;}
- };
-}
 function mountHomeWidgets(){
- mountDailyGreetings();
  mountNearbyControls();
  mountIcons();mountGuideTabs();mountGuideInfo();
  document.querySelectorAll('[data-home-shortcut]').forEach(link=>bindInternalLink(link,()=>openCategory(link.dataset.homeShortcut)));
