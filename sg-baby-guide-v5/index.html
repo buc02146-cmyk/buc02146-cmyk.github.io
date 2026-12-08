@@ -2746,7 +2746,18 @@ function showPlaydatePosts(){
  });
  wrap.querySelectorAll('.playdate-copy').forEach(btn=>btn.onclick=async()=>{
   const p=playdateCache.find(x=>x.id===btn.dataset.id);if(!p)return;
-  const msg='🧸 '+playdateEdition(p)+' 모집\n\n📍 장소: '+p.place+'\n📅 날짜 및 시간: '+dateLabel(p.starts_at)+'\n👶 아이 월령: '+p.min_month+'–'+p.max_month+'개월\n👥 모집 인원: '+p.capacity+'명\n☕ 모임 내용: '+p.details+'\n💬 기타 사항: '+(p.notes||'-');
+  const msg=[
+   '🧸 '+playdateEdition(p)+' 모집',
+   '',
+   '지역: '+(regionNames[p.region]||p.region||'기타'),
+   '장소: '+p.place,
+   '날짜 및 시간: '+dateLabel(p.starts_at),
+   '아이 월령: '+p.min_month+'–'+p.max_month+'개월',
+   '모집 인원: '+p.capacity+'명',
+   '',
+   '모임 내용: '+p.details,
+   ...(p.notes?['기타 사항: '+p.notes]:[])
+  ].join('\n');
   try{await navigator.clipboard.writeText(msg);btn.textContent='복사 완료'}catch{window.prompt('모집글을 복사해 주세요.',msg)}
  });
  wrap.querySelectorAll('.playdate-remove').forEach(btn=>btn.onclick=async()=>{
