@@ -1,6 +1,7 @@
 // Cloudflare Pages advanced worker, with a D1 binding named DB.
 const CATEGORIES=new Set(["grocery","clinic","medicine","gear","outing","preschool","fruit","living","prep","nursery","passes"]);
 const LISTING_SUBCATEGORIES={"nursery":["수유실","가족화장실"],"passes":["연간회원권","시즌패스"],"grocery":["치즈","요거트","분유","버터","떡뻥·간식","이유식 재료","생선·단백질","이유식·간편식","기타"],"gear":["기저귀","유모차","보습 로션·크림","이유식용품","목욕용품","놀이용품","위생·건강","기타"],"outing":["관람·체험","실내 놀이터","야외","식당"],"clinic":["소아과·병원","치과","기타 의료기관"],"medicine":["상비약","기타"],"preschool":["유치원 후기","Infant Care","Childcare","기타 교육"],"living":["예방접종","건강 가이드","어린이집","비자","도우미","기타 생활 정보"]};
+const LISTING_CATEGORY_SQL=Object.keys(LISTING_SUBCATEGORIES).map(category=>"'"+category+"'").join(",");
 const isFamilyDirectory=category=>category==="nursery"||category==="passes";
 const LOCAL_LISTING_CATEGORIES=new Set(["nursery","outing","clinic","passes","preschool"]);
 const MEMBER_REVIEW_IDS=new Set(["5020fbad-edeb-44af-b675-4d3fb44ae180"]);
@@ -9,7 +10,78 @@ const TEST_PLAYDATE_PLACE="[TEST] PLQ몰 키즈카페";
 const NURSERY_FEATURES=new Set(['changing', 'water', 'chair', 'sink', 'private', 'lock', 'outlet', 'stroller', 'toilet', 'child-seat', 'auto-door']);
 const LISTING_REGIONS=new Set(["West","North","Central","East","South","Unknown"]);
 const LISTING_AGE_BANDS=new Set(["0-6m","6-12m","12-24m","24m+"]);
-const CURATED_LISTINGS=new Set(["grocery:Organic Valley Baby Swiss","grocery:Arla Natural Mozzarella Block 200g","grocery:Tamar Valley Greek Style Yoghurt","grocery:Jalna Greek Yoghurt","grocery:Lurpak Unsalted Butter 250g","grocery:질마재 유기농 현미귀리 스틱","gear:Nosiboo Pro 콧물흡입기","gear:MamyPoko Air Fit Marshmallow 팬티","gear:하기스 네이처메이드","gear:하기스 네이처메이드 오버나이트","gear:Pampers Premium Care","gear:Rascal + Friends 밤기저귀","gear:Merries Premium","gear:Doona","gear:Bugaboo Dragonfly","gear:Stokke YOYO3","gear:Silver Cross Dune","outing:Singapore Oceanarium","outing:Curiosity Cove","outing:Exploria","outing:National Gallery Singapore","outing:Children’s Museum Singapore","outing:Jacob Ballas Children’s Garden","outing:Kiztopia @ Jewel Changi","outing:Kiztopia @ New Bahru","outing:Paragon 실내 미끄럼틀 (Paragon Junior)","outing:HomeTeamNS T-Play @ Bukit Batok","outing:Marché @ 313 Somerset","outing:Marché @ VivoCity","outing:Amazonia @ Great World","outing:T-Play · 지점 미확인 후기","grocery:Fassler Sashimi Grade Salmon Portion Skinless (3pcs)","gear:Cetaphil Baby Daily Lotion","gear:Mustela Hydra Bébé Body Lotion","gear:ATOPALM MLE Cream","gear:Physiogel Calming Relief A.I. Cream","gear:Aveeno Baby Daily Moisture Lotion","gear:Richell Hinyari Shinai Bath Chair R","gear:Sudocrem Antiseptic Healing Cream","gear:Konny Bib Muslin Bandana","grocery:맘마밀 실온 이유식","gear:ATOPALM MLE Lotion","gear:Physiogel Soothing Care A.I. Cream","gear:ZEROID Intensive Oint-Cream","gear:Richell Soft Baby Chair","gear:Shnuggle Baby Bath","grocery:Aptamil Gold+ Infant Milk Formula Stage 1 900g","grocery:Nestlé NAN OPTIPRO Stage 1 800g","grocery:Abbott Similac Infant Milk Formula Stage 1 850g","clinic:KKH","clinic:NUH","clinic:Aglow @ United Square","clinic:Kinder Clinic (Paragon / Mount E Novena)"]);
+const CURATED_LISTINGS=new Set([
+  "clinic:Aglow @ United Square",
+  "clinic:KKH",
+  "clinic:Kinder Clinic (Paragon / Mount E Novena)",
+  "clinic:NUH",
+  "clinic:Thomson Paediatric Centre | Kids Clinic @ Woodleigh — Dr Grace Lim",
+  "gear:ATOPALM MLE Cream",
+  "gear:ATOPALM MLE Lotion",
+  "gear:Aveeno Baby Daily Moisture Lotion",
+  "gear:Bugaboo Dragonfly",
+  "gear:Cetaphil Baby Daily Lotion",
+  "gear:Doona",
+  "gear:Konny Bib Muslin Bandana",
+  "gear:MamyPoko Air Fit Marshmallow 팬티",
+  "gear:Merries Premium",
+  "gear:Mustela Hydra Bébé Body Lotion",
+  "gear:Nosiboo Pro 콧물흡입기",
+  "gear:Pampers Premium Care",
+  "gear:Physiogel Calming Relief A.I. Cream",
+  "gear:Physiogel Soothing Care A.I. Cream",
+  "gear:Rascal + Friends 밤기저귀",
+  "gear:Richell Hinyari Shinai Bath Chair R",
+  "gear:Richell Soft Baby Chair",
+  "gear:Shnuggle Baby Bath",
+  "gear:Silver Cross Dune",
+  "gear:Stokke YOYO3",
+  "gear:Sudocrem Antiseptic Healing Cream",
+  "gear:ZEROID Intensive Oint-Cream",
+  "gear:하기스 네이처메이드",
+  "gear:하기스 네이처메이드 오버나이트",
+  "grocery:Abbott Similac Infant Milk Formula Stage 1 850g",
+  "grocery:Aptamil Gold+ Infant Milk Formula Stage 1 900g",
+  "grocery:Arla Natural Mozzarella Block 200g",
+  "grocery:Fassler Sashimi Grade Salmon Portion Skinless (3pcs)",
+  "grocery:Jalna Greek Yoghurt",
+  "grocery:Lurpak Unsalted Butter 250g",
+  "grocery:Nestlé NAN OPTIPRO Stage 1 800g",
+  "grocery:Organic Valley Baby Swiss",
+  "grocery:Tamar Valley Greek Style Yoghurt",
+  "grocery:맘마밀 실온 이유식",
+  "grocery:질마재 유기농 현미귀리 스틱",
+  "living:Dependant’s Pass 신청 방법",
+  "living:Long-Term Visit Pass 신청/갱신",
+  "living:국가 예방접종 일정 (NCIS)",
+  "living:도우미(MDW) 고용 핵심 정보",
+  "living:도우미(MDW) 고용주 자격 요건",
+  "living:아동 발달검사 + 예방접종 권장 시점",
+  "living:프리스쿨 검색 (LifeSG)",
+  "medicine:Bepanthen Nappy Rash Ointment",
+  "medicine:Nurofen for Children 100 mg/5 mL",
+  "medicine:Panadol Children Suspension 120 mg/5 mL (1–6세)",
+  "medicine:QV Cream",
+  "medicine:Stérimar Baby Nasal Hygiene Spray 100 mL",
+  "medicine:에스로반 연고 10g (무피로신)",
+  "outing:Amazonia @ Great World",
+  "outing:Children’s Museum Singapore",
+  "outing:Curiosity Cove",
+  "outing:Exploria",
+  "outing:HomeTeamNS T-Play @ Bukit Batok",
+  "outing:Jacob Ballas Children’s Garden",
+  "outing:Kiztopia @ Jewel Changi",
+  "outing:Kiztopia @ New Bahru",
+  "outing:Marché @ 313 Somerset",
+  "outing:Marché @ VivoCity",
+  "outing:National Gallery Singapore",
+  "outing:Paragon 실내 미끄럼틀 (Paragon Junior)",
+  "outing:Singapore Oceanarium",
+  "outing:T-Play · 지점 미확인 후기",
+  "preschool:Little Footprints",
+  "preschool:My First Skool",
+  "preschool:Superland Preschool",
+]);
 const H={"content-type":"application/json; charset=utf-8","cache-control":"no-store"};
 const reply=(v,status=200)=>new Response(JSON.stringify(v),{status,headers:H});
 const norm=(v,max)=>typeof v==="string"?v.trim().slice(0,max):"";
@@ -124,6 +196,19 @@ async function ensureColumn(db,table,column,definition,columns){
   if(columns.some(item=>item.name===column))return;
   try{await db.prepare("ALTER TABLE "+table+" ADD COLUMN "+column+" "+definition).run()}
   catch(err){if(!/duplicate column/i.test(String(err)))throw err}
+}
+async function findReviewListing(db,category,reference){
+  const id=reference.slice(8);
+  if(!helpfulTokenPattern.test(id))return null;
+  return db.prepare(`
+    SELECT r.id,r.title,(SELECT COUNT(*) FROM recommendations duplicate
+      WHERE duplicate.category=r.category AND duplicate.title=r.title AND duplicate.approved=1
+        AND duplicate.listing_subcategory IS NOT NULL) AS title_matches
+    FROM recommendations r WHERE r.id=? AND r.category=? AND r.approved=1 AND r.listing_subcategory IS NOT NULL
+  `).bind(id,category).first();
+}
+function legacyReviewTitle(category,listing){
+  return listing?.title_matches===1&&!CURATED_LISTINGS.has(category+":"+listing.title)?listing.title:"";
 }
 async function prepareListingRatings(db){
   await db.prepare("CREATE TABLE IF NOT EXISTS listing_ratings (place_key TEXT NOT NULL, browser_hash TEXT NOT NULL, stars INTEGER NOT NULL CHECK(stars BETWEEN 1 AND 5), PRIMARY KEY(place_key,browser_hash))").run();
@@ -315,7 +400,7 @@ const DIRECTORY_ROUTES={
   living:["싱가포르 생활","비자, 예방접종, 육아 행정과 일상 정보를 모았어요."],
   recommendations:["우리들의 추천","싱가포르에 사는 부모가 공유한 제품과 장소를 찾아보세요."]
 };
-const PUBLIC_REGIONS={west:"서부",north:"북부",central:"중부",east:"동부",south:"남부"};
+const PUBLIC_REGIONS={west:"WEST",north:"NORTH",central:"CENTRAL",east:"EAST",south:"SOUTH"};
 const REGION_TOPICS=["nursery","outing","clinic","passes","preschool","playdate"];
 const GROUP_ROUTE_ALIASES={goingout:"outing",shopping:"grocery",babygear:"gear",health:"clinic",livinggroup:"living"};
 const escapePage=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
@@ -396,6 +481,7 @@ export default {async fetch(req,env){
   const playdateDelete=url.pathname.match(/^\/api\/playdates\/([0-9a-fA-F-]{36})$/);
   const playdateJoin=url.pathname.match(/^\/api\/playdates\/([0-9a-fA-F-]{36})\/join$/);
   const summaryPath=url.pathname==="/api/review-summary";
+  const greetingsPath=url.pathname==="/api/daily-greetings";
   const recentPath=url.pathname==="/api/recent-reviews";
   const listingRatingsPath=url.pathname==="/api/listing-ratings";
   const listingHelpful=url.pathname.match(/^\/api\/recommendations\/([0-9a-fA-F-]{36})\/helpful$/);
@@ -405,7 +491,7 @@ export default {async fetch(req,env){
   const listingPhoto=url.pathname.match(/^\/api\/listing-photos\/([0-9a-fA-F-]{36})$/);
   const playdateEdit=playdateDelete&&req.method==="PATCH";
   const recommendationEdit=deleteMatch&&req.method==="PATCH";
-  if(!deleteMatch&&!productDelete&&!productPath&&!visitorPath&&!playdatePath&&!playdateDelete&&!playdateJoin&&!summaryPath&&!recentPath&&!listingRatingsPath&&!helpfulPath&&!listingHelpful&&!searchPath&&!photoGet&&!listingPhoto&&url.pathname!=="/api/recommendations"&&!isHealth)return env.ASSETS.fetch(req);
+  if(!deleteMatch&&!productDelete&&!productPath&&!visitorPath&&!playdatePath&&!playdateDelete&&!playdateJoin&&!summaryPath&&!greetingsPath&&!recentPath&&!listingRatingsPath&&!helpfulPath&&!listingHelpful&&!searchPath&&!photoGet&&!listingPhoto&&url.pathname!=="/api/recommendations"&&!isHealth)return env.ASSETS.fetch(req);
   if((deleteMatch||productDelete||playdateDelete)&&req.method!=="DELETE"&&!playdateEdit&&!recommendationEdit&&!productEdit)
     return reply({error:"허용되지 않은 요청입니다."},405);
   const adminAction=(playdateDelete&&!playdateEdit)||
@@ -419,6 +505,38 @@ export default {async fetch(req,env){
   if(!env.DB)return reply(isHealth?{database:"not_connected",admin_delete_password:(env.ADMIN_DELETE_SECRET&&env.ADMIN_DELETE_SECRET.length>=8)?"configured":"not_configured",note:"Cloudflare Pages에서 DB 바인딩을 저장한 뒤 새 배포를 시작하세요."}:{error:"현재 배포에 DB 연결이 적용되지 않았습니다. Cloudflare Settings → Bindings에서 DB를 저장하고 Deployments에서 새로 배포해 주세요."},503);
   try{
 
+    if(greetingsPath){
+      if(req.method!=="GET"&&req.method!=="POST")return reply({error:"허용되지 않은 요청입니다."},405);
+      const now=new Date();
+      const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Singapore",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
+      const author=await authorHash(req);
+      if(req.method==="POST"){
+        if(req.headers.get("origin")&&req.headers.get("origin")!==url.origin)return reply({error:"허용되지 않은 출처입니다."},403);
+        if(!author)return reply({error:"페이지를 새로고침한 뒤 다시 남겨 주세요."},403);
+        if(!(req.headers.get("content-type")||"").startsWith("application/json"))return reply({error:"입력 형식을 확인해 주세요."},415);
+      }
+      await env.DB.prepare(`CREATE TABLE IF NOT EXISTS daily_greetings (
+        day TEXT NOT NULL, author_hash TEXT NOT NULL, nickname TEXT NOT NULL,
+        message TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(day,author_hash)
+      )`).run();
+      if(req.method==="POST"){
+        const raw=await req.text();
+        if(raw.length>1500)return reply({error:"짧은 한마디를 남겨 주세요."},413);
+        let input;try{input=JSON.parse(raw)}catch{return reply({error:"입력 형식을 확인해 주세요."},400)}
+        const nickname=norm(input?.nickname,25),message=norm(input?.message,121);
+        if(!nickname||nickname.length>24||message.length<2||message.length>120)
+          return reply({error:"닉네임과 한마디(2~120자)를 확인해 주세요."},400);
+        await env.DB.prepare(`INSERT INTO daily_greetings(day,author_hash,nickname,message,updated_at)
+          VALUES(?,?,?,?,?) ON CONFLICT(day,author_hash) DO UPDATE SET
+          nickname=excluded.nickname,message=excluded.message,updated_at=excluded.updated_at
+        `).bind(day,author,nickname,message,now.toISOString()).run();
+      }
+      const [latest,mine]=await Promise.all([
+        env.DB.prepare("SELECT nickname,message FROM daily_greetings WHERE day=? ORDER BY updated_at DESC LIMIT 3").bind(day).all(),
+        author?env.DB.prepare("SELECT nickname,message FROM daily_greetings WHERE day=? AND author_hash=?").bind(day,author).first():null
+      ]);
+      return reply({items:latest.results||[],mine});
+    }
     if(visitorPath){
       if(req.method!=="POST")return reply({error:"허용되지 않은 요청입니다."},405);
       if(req.headers.get("origin")&&req.headers.get("origin")!==url.origin)return reply({error:"허용되지 않은 사이트입니다."},403);
@@ -581,12 +699,18 @@ export default {async fetch(req,env){
       if(req.method!=="GET")return reply({error:"허용되지 않은 요청입니다."},405);
       const markers=[...MEMBER_REVIEW_IDS].map(()=>"?").join(",");
       const rows=await env.DB.prepare(`
+        WITH ranked AS (
+          SELECT *,ROW_NUMBER() OVER (PARTITION BY category,product_title ORDER BY created_at DESC,id DESC) AS recency
+          FROM product_reviews WHERE approved=1
+        )
         SELECT category,product_title,COUNT(*) AS total,
           SUM(CASE WHEN sentiment='good' THEN 1 ELSE 0 END) AS good,
           SUM(CASE WHEN sentiment='neutral' THEN 1 ELSE 0 END) AS neutral,
           SUM(CASE WHEN sentiment='bad' THEN 1 ELSE 0 END) AS bad,
-          MAX(CASE WHEN id IN (${markers}) THEN 1 ELSE 0 END) AS member_experience
-        FROM product_reviews WHERE approved=1 GROUP BY category,product_title
+          MAX(CASE WHEN id IN (${markers}) THEN 1 ELSE 0 END) AS member_experience,
+          MAX(CASE WHEN recency=1 THEN substr(body,1,136) END) AS latest_excerpt,
+          MAX(created_at) AS latest_at
+        FROM ranked GROUP BY category,product_title
       `).bind(...MEMBER_REVIEW_IDS).all();
       return reply({items:rows.results||[]});
     }
@@ -606,7 +730,7 @@ export default {async fetch(req,env){
           r.photo_data IS NOT NULL AS has_photo,
           (SELECT COUNT(*) FROM listing_helpful_votes v WHERE v.listing_id=r.id) AS helpful_count,
           EXISTS(SELECT 1 FROM listing_helpful_votes v WHERE v.listing_id=r.id AND v.browser_hash=?) AS helped,
-          'listing' AS kind,r.link_photo_url,r.url,r.link_photo_checked
+          'listing' AS kind,r.link_photo_url,r.url,r.link_photo_checked,r.id AS listing_id
         FROM recommendations r WHERE r.approved=1 AND r.listing_subcategory IS NOT NULL AND r.guide_seed=0
       `:"";
       const rows=await env.DB.prepare(`
@@ -614,7 +738,7 @@ export default {async fetch(req,env){
           r.photo_data IS NOT NULL AS has_photo,
           (SELECT COUNT(*) FROM review_helpful_votes v WHERE v.review_id=r.id) AS helpful_count,
           EXISTS(SELECT 1 FROM review_helpful_votes v WHERE v.review_id=r.id AND v.browser_hash=?) AS helped,
-          'review' AS kind,NULL AS link_photo_url,NULL AS url,NULL AS link_photo_checked
+          'review' AS kind,NULL AS link_photo_url,NULL AS url,NULL AS link_photo_checked,place.id AS listing_id
         FROM product_reviews r
         LEFT JOIN recommendations place ON r.product_title='listing:'||place.id AND place.category=r.category AND place.approved=1
         WHERE r.approved=1 AND (r.product_title NOT LIKE 'listing:%' OR place.id IS NOT NULL)
@@ -642,7 +766,7 @@ export default {async fetch(req,env){
           FROM listing_ratings
           WHERE place_key LIKE 'curated:%' OR EXISTS (
             SELECT 1 FROM recommendations r
-            WHERE r.id=substr(place_key,11) AND r.approved=1 AND r.category IN ('grocery','gear','outing','clinic','nursery','passes') AND r.listing_subcategory IS NOT NULL
+            WHERE r.id=substr(place_key,11) AND r.approved=1 AND r.category IN (${LISTING_CATEGORY_SQL}) AND r.listing_subcategory IS NOT NULL
           )
           GROUP BY place_key
         `).bind(hash).all();
@@ -667,7 +791,7 @@ export default {async fetch(req,env){
         const saved=await env.DB.prepare(`
           INSERT INTO listing_ratings(place_key,browser_hash,stars)
           SELECT ?,?,? FROM recommendations
-          WHERE id=? AND approved=1 AND category IN ('grocery','gear','outing','clinic','nursery','passes') AND listing_subcategory IS NOT NULL
+          WHERE id=? AND approved=1 AND category IN (${LISTING_CATEGORY_SQL}) AND listing_subcategory IS NOT NULL
           ON CONFLICT(place_key,browser_hash) DO UPDATE SET stars=excluded.stars
         `).bind(placeKey,hash,stars,placeKey.slice(10)).run();
         if(!saved.meta?.changes)return reply({error:"항목을 찾을 수 없습니다."},404);
@@ -728,6 +852,9 @@ export default {async fetch(req,env){
         const category=norm(url.searchParams.get("category"),30);
         const title=norm(url.searchParams.get("title"),130);
         if(!CATEGORIES.has(category)||!title)return reply({error:"상품 정보를 확인해 주세요."},400);
+        const listing=title.startsWith("listing:")?await findReviewListing(env.DB,category,title):null;
+        if(title.startsWith("listing:")&&!listing)return reply({error:"등록된 제품 또는 장소를 찾을 수 없어요."},404);
+        const legacy=legacyReviewTitle(category,listing);
         const existingToken=helpfulBrowserToken(req);
         const token=existingToken||crypto.randomUUID();
         const hash=await helpfulBrowserHash(token);
@@ -737,9 +864,9 @@ export default {async fetch(req,env){
             COALESCE(r.author_hash=?,0) AS owned,
             (SELECT COUNT(*) FROM review_helpful_votes v WHERE v.review_id=r.id) AS helpful_count,
             EXISTS(SELECT 1 FROM review_helpful_votes v WHERE v.review_id=r.id AND v.browser_hash=?) AS helped
-          FROM product_reviews r WHERE r.approved=1 AND r.category=? AND r.product_title=?
-          ORDER BY r.created_at DESC LIMIT 80
-        `).bind(author,hash,category,title).all();
+          FROM product_reviews r WHERE r.approved=1 AND r.category=? AND r.product_title IN (?,?)
+          ORDER BY r.created_at DESC,r.id DESC LIMIT 80
+        `).bind(author,hash,category,title,legacy).all();
         return new Response(JSON.stringify({items:(rows.results||[]).map(item=>({...item,member_experience:MEMBER_REVIEW_IDS.has(item.id)}))}),
           {headers:helpfulCookieHeaders(existingToken?null:token)});
       }
@@ -769,14 +896,10 @@ export default {async fetch(req,env){
         if(!updated.meta?.changes)return reply({error:"수정할 수 있는 후기가 없습니다."},404);
         return reply({ok:true,id});
       }
-      if(!(["grocery","gear","medicine","clinic","outing"].includes(category)||isFamilyDirectory(category))||title.length<2)
+      if(!Object.hasOwn(LISTING_SUBCATEGORIES,category)||title.length<2)
         return reply({error:"후기를 남길 제품 또는 장소를 확인해 주세요."},400);
-      if(isFamilyDirectory(category)||(category==="outing"&&title.startsWith("listing:"))){
-        const place=await env.DB.prepare("SELECT id FROM recommendations WHERE id=? AND approved=1 AND category=? AND listing_subcategory IS NOT NULL").bind(title.startsWith("listing:")?title.slice(8):"",category).first();
-        if(!place)return reply({error:"등록된 장소를 확인해 주세요."},400);
-      }else if(category==="outing"&&!CURATED_LISTINGS.has("outing:"+title)){
-        return reply({error:"등록된 장소를 확인해 주세요."},400);
-      }
+      const listed=title.startsWith("listing:")?await findReviewListing(env.DB,category,title):CURATED_LISTINGS.has(category+":"+title);
+      if(!listed)return reply({error:"등록된 제품 또는 장소를 찾을 수 없어요."},400);
       const id=crypto.randomUUID(),createdAt=new Date().toISOString();
       await env.DB.prepare("INSERT INTO product_reviews (id,category,product_title,nickname,body,sentiment,created_at,approved,photo_data,author_hash) VALUES (?,?,?,?,?,?,?,1,?,?)").bind(id,category,title,nickname,body,sentiment,createdAt,photo,author).run();
       return reply({ok:true,id},201);
@@ -855,16 +978,24 @@ export default {async fetch(req,env){
     }else if(LOCAL_LISTING_CATEGORIES.has(category)&&(visited||features.length)){
       extra=JSON.stringify({visited,features});
     }
+    if(category==="medicine"&&data.market!=null){
+      if(!["SG","KR"].includes(data.market))return reply({error:"구매 국가를 확인해 주세요."},400);
+      extra=JSON.stringify({market:data.market});
+    }
     const sub=listingSubcategory||null,region=sub&&LOCAL_LISTING_CATEGORIES.has(category)?listingRegion||"Unknown":null;
     if(recommendationEdit){
       const id=deleteMatch[1];
-      const previous=await env.DB.prepare("SELECT url,photo_data IS NOT NULL AS has_photo,link_photo_url,link_photo_checked FROM recommendations WHERE id=? AND approved=1 AND author_hash=?").bind(id,author).first();
+      const previous=await env.DB.prepare("SELECT category,listing_subcategory,url,photo_data IS NOT NULL AS has_photo,link_photo_url,link_photo_checked FROM recommendations WHERE id=? AND approved=1 AND author_hash=?").bind(id,author).first();
       if(!previous)return reply({error:"이 추천 글을 수정할 권한이 없습니다."},403);
+      if(previous.listing_subcategory&&(previous.category!==category||!sub))
+        return reply({error:"등록한 항목의 큰 카테고리는 변경할 수 없어요."},400);
       const hasPhoto=d.photo===undefined?Boolean(previous.has_photo):Boolean(d.photo);
       const sameLink=previous.url===link;
       const linkPhoto=hasPhoto?(sameLink?previous.link_photo_url:null):await findLinkPhoto(link);
       const linkChecked=hasPhoto?(sameLink?previous.link_photo_checked:null):1;
-      const updated=await env.DB.prepare(`
+      const listed=sub?await findReviewListing(env.DB,category,"listing:"+id):null;
+      const legacy=legacyReviewTitle(category,listed);
+      const update=env.DB.prepare(`
         UPDATE recommendations SET category=?,title=?,url=?,reason=?,nickname=?,listing_subcategory=?,listing_region=?,listing_extra=?,
           photo_data=CASE WHEN ? THEN ? ELSE photo_data END,
           listing_age=CASE WHEN ? THEN ? ELSE listing_age END,
@@ -872,7 +1003,14 @@ export default {async fetch(req,env){
           link_photo_url=?,link_photo_checked=?
         WHERE id=? AND approved=1 AND author_hash=?
       `).bind(category,title,link,reason,nickname,sub,region,extra,d.photo!==undefined?1:0,d.photo??null,
-        ages!==undefined?1:0,savedAges,month!==undefined?1:0,month??null,linkPhoto,linkChecked,id,author).run();
+        ages!==undefined?1:0,savedAges,month!==undefined?1:0,month??null,linkPhoto,linkChecked,id,author);
+      const updated=legacy&&legacy!==title?(await env.DB.batch([
+        env.DB.prepare(`UPDATE product_reviews SET product_title=? WHERE category=? AND product_title=?
+          AND EXISTS(SELECT 1 FROM recommendations WHERE id=? AND author_hash=? AND title=? AND approved=1)
+          AND (SELECT COUNT(*) FROM recommendations WHERE category=? AND title=? AND approved=1 AND listing_subcategory IS NOT NULL)=1
+        `).bind("listing:"+id,category,legacy,id,author,legacy,category,legacy),
+        update
+      ]))[1]:await update.run();
       if(!updated.meta?.changes)return reply({error:"이 추천 글을 수정할 권한이 없습니다."},403);
       const item=await env.DB.prepare("SELECT photo_data IS NOT NULL AS has_photo,link_photo_url,created_at FROM recommendations WHERE id=?").bind(id).first();
       return reply({ok:true,id,...item});
