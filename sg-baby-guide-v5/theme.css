@@ -35,17 +35,9 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
 #homeLanding .hero h1{color:var(--text)!important;line-height:1.13}
 #homeLanding .hero p,#homeLanding #heroAnimation::after{color:var(--text-muted)!important}
 #homeLanding .hero-stardust{--sparkle-lilac:var(--primary)}
-.home-playdate-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.home-playdate-actions{display:flex;flex-wrap:wrap;gap:7px}
-.home-playdate-empty{color:var(--text-muted);font-size:.9rem;padding:5px 0}
-#homeLanding .landing-action-card.home-playdate{display:block!important;background:var(--surface)!important;border:1px solid var(--primary-edge)!important;border-radius:18px!important;box-shadow:var(--card-shadow)!important}
-#homeLanding .home-playdate .home-playdate-recruiting{margin:0}
-#homeLanding .home-playdate .home-playdate-grid{margin-top:7px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-#homeLanding .home-playdate-recruiting h2,#homeLanding .home-playdate h2,#homeLanding .home-playdate-recruiting p{color:var(--text)!important}
-#homeLanding .home-playdate-recruiting h2{font-size:1.22rem!important}
 #homeLanding .home-playdate-teaser,.nearby-section .home-playdate-teaser{background:var(--primary-soft)!important;border-color:var(--edge)!important;color:var(--text)!important}
 #homeLanding .home-playdate-teaser strong,#homeLanding .home-playdate-teaser small,#homeLanding .home-playdate-teaser .playdate-edition,#homeLanding .home-playdate-teaser .playdate-small-count{color:var(--text)!important}
-#homeLanding .home-playdate .playdate-countdown{background:var(--accent-2)!important;color:var(--action-ink)!important}
+#homePlaydateList .playdate-countdown{background:var(--accent-2)!important;color:var(--action-ink)!important}
 .guide-entry{margin:18px 0 8px;}
 .guide-entry h2{font-size:1.25rem;margin:8px 0}
 .guide-tabs{display:flex;gap:6px;border-bottom:1px solid var(--edge);padding-bottom:6px}
@@ -111,8 +103,6 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
  body:not(.detail-open){padding-bottom:var(--bottom-action-space)}
  #homeLanding .hero{padding:13px 14px!important}
  #homeLanding .hero h1{font-size:clamp(29px,8vw,40px)!important}
- .home-playdate-actions{width:100%}
- .home-playdate-actions .ui-button{flex:1;white-space:nowrap;padding-inline:9px}
  .mobile-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;position:fixed;inset:auto 0 0;z-index:9;padding:7px 14px calc(7px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--edge);background:var(--surface)}
  body.detail-open .mobile-actions,body:has(dialog[open]) .mobile-actions{display:none}
  .homeLanding,.wrap{min-width:0}
@@ -408,8 +398,7 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
 #homeLanding .hero .home-search-row input {min-width:0}
 #homeLanding .hero .home-search-row input::placeholder {color:var(--text-muted)}
 #homeLanding .hero .home-search-row button:hover {background:var(--primary-soft)!important}
-#homeLanding .landing-action-card.home-playdate,
-#homeLanding .home-contribute {margin:12px 0 0}
+#homeLanding .hero-copy strong {color:var(--primary);font-weight:800}
 #homeLanding .categories {
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
 }
@@ -506,28 +495,77 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
 .nearby-save span:empty {display:none}
 #rememberNearbyRegion[aria-pressed=true] {background:var(--verified);color:var(--action-ink)}
 
-.home-contribute {
+.home-community {
+  --community-gap:12px;
   display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  align-items:center;
-  gap:12px 22px;
-  margin:18px 0 14px;
-  padding:16px;
-  border:1px solid var(--edge);
-  border-inline-start:4px solid var(--primary);
-  border-radius:16px;
-  background:var(--primary-soft);
-  color:var(--text);
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:var(--community-gap);
+  margin:12px 0 0;
 }
-.home-contribute h2 {margin:0 0 6px;font-size:clamp(1.16rem,2.2vw,1.45rem);line-height:1.3;word-break:keep-all}
-.home-contribute p {margin:0;color:var(--text-muted);font-size:.9rem;line-height:1.5}
-.home-contribute-actions {display:grid;gap:6px}
-.home-contribute-actions .ui-button {justify-content:center}
-.home-contribute-actions .primary-action {font-weight:800}
-.home-contribute-actions a.ui-button {background:var(--surface)}
+.home-community-card {
+  display:grid;
+  grid-template-rows:auto auto 1fr;
+  align-content:start;
+  gap:10px;
+  min-width:0;
+  padding:clamp(12px,2vw,18px);
+  border:1px solid var(--edge);
+  border-radius:18px;
+  background:var(--surface);
+  color:var(--text);
+  box-shadow:var(--card-shadow);
+}
+.home-community-heading {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(66px,9vw,112px);
+  align-items:center;
+  gap:8px;
+}
+.home-community-heading h2 {
+  margin:0 0 4px;
+  font-size:clamp(1.13rem,2vw,1.4rem);
+  line-height:1.22;
+  word-break:keep-all;
+}
+.home-community-heading p,.home-playdate-empty {
+  margin:0;
+  color:var(--text-muted);
+  font-size:.87rem;
+  line-height:1.45;
+  word-break:keep-all;
+}
+.home-community-art {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:12px;
+  background:var(--primary-soft);
+  image-rendering:pixelated;
+}
+.home-community-actions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  gap:6px;
+}
+.home-community-actions .ui-button {padding-inline:10px;font-size:.86rem}
+#homePlaydateList {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));
+  align-self:start;
+  border-top:1px solid var(--edge);
+  padding-top:8px;
+}
+#homePlaydateList .home-playdate-teaser {min-width:0}
+@media(min-width:651px){
+ @supports(grid-template-rows:subgrid){
+  .home-community-card {grid-row:span 3;grid-template-rows:subgrid;row-gap:10px}
+ }
+}
 @media(max-width:650px){
   .home-shortcut-links a {font-size:.78rem}
-  .home-contribute {grid-template-columns:1fr;padding:14px}
+  .home-community {grid-template-columns:1fr;--community-gap:10px}
+  .home-community-actions .ui-button {flex:1}
 }
 
 .place-check {

@@ -1228,7 +1228,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   <div class="hero-stardust" aria-hidden="true"></div>
   <div class="hero-copy">
     <h1>싱가포르<br class="hero-mobile-break"> 육아백과</h1>
-    <p>싱가포르에서 아이를 키우는 가족이 만나고, 동네 육아 정보를 나눠요.</p>
+    <p>가까운 동네에서 <strong>플레이데이트</strong>를 열고, 우리 아이의 친구를 만나보세요.</p>
   </div>
   <div class="hero-art hero-art-interactive" id="heroAnimation" aria-label="소꿉놀이하는 픽셀아트 아기들을 누르면 귀여운 말풍선이 나옵니다." role="button" tabindex="0">
     <div class="hero-speech" id="heroSpeech" aria-hidden="true">꺄르륵~ 💜</div>
@@ -1244,28 +1244,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   </section>
  </div>
 
- <section class="landing-action-card home-playdate" aria-labelledby="homePlaydateTitle">
-  <div class="home-playdate-recruiting">
-   <div class="home-playdate-heading">
-    <h2 id="homePlaydateTitle"><span data-icon="calendar"></span> 모집 중인 플레이데이트</h2>
-    <div class="home-playdate-actions">
-     <button id="homePlaydateOpen" type="button" class="ui-button primary-action"><span data-icon="plus"></span> 모임 모집하기</button>
-     <button id="homePlaydateBrowse" type="button" class="ui-button"><span data-icon="calendar"></span> 모임 둘러보기</button>
+ <div class="home-community">
+  <section class="home-community-card" aria-labelledby="homePlaydateTitle">
+   <div class="home-community-heading">
+    <div>
+     <h2 id="homePlaydateTitle">모집 중인 플레이데이트</h2>
+     <p>아이와 함께 만날 모임을 찾거나 직접 열어보세요.</p>
     </div>
+    <img class="home-community-art" src="/home-art/playdate.png" width="96" height="72" alt="">
+   </div>
+   <div class="home-community-actions">
+    <button id="homePlaydateOpen" type="button" class="ui-button primary-action"><span data-icon="plus"></span> 모임 모집하기</button>
+    <button id="homePlaydateBrowse" type="button" class="ui-button">모임 둘러보기</button>
    </div>
    <div id="homePlaydateList" class="home-playdate-grid" aria-live="polite"></div>
-  </div>
- </section>
- <section class="home-contribute" aria-labelledby="homeContributeTitle">
-  <div>
-   <h2 id="homeContributeTitle">써본 제품이나 다녀온 곳을 추천해 주세요</h2>
-   <p>유모차로 가기 편했던 곳, 깨끗했던 수유실, 잘 쓰는 육아용품처럼 직접 경험한 정보를 나눠주세요. 이름과 추천 이유부터 적으면 돼요.</p>
-  </div>
-  <div class="home-contribute-actions">
-   <button id="quickRecommendOpen" class="ui-button primary-action" type="button"><span data-icon="plus"></span> 장소·제품 추천하기</button>
-   <a class="ui-button" href="/category/recommendations" data-home-shortcut="recommendations">다른 부모들의 추천 보기</a>
-  </div>
- </section>
+  </section>
+  <section class="home-community-card" aria-labelledby="homeContributeTitle">
+   <div class="home-community-heading">
+    <div>
+     <h2 id="homeContributeTitle">장소·제품 추천</h2>
+     <p>써본 제품이나 다녀온 곳을 추천해 주세요.</p>
+    </div>
+    <img class="home-community-art" src="/home-art/recommend.png" width="96" height="72" alt="">
+   </div>
+   <div class="home-community-actions">
+    <button id="quickRecommendOpen" class="ui-button primary-action" type="button"><span data-icon="plus"></span> 추천하기</button>
+    <a class="ui-button" href="/category/recommendations" data-home-shortcut="recommendations">추천 둘러보기</a>
+   </div>
+  </section>
+ </div>
  <nav class="home-shortcuts" aria-labelledby="homeShortcutsTitle">
   <h2 id="homeShortcutsTitle">자주 찾는 정보</h2>
   <div class="home-shortcut-links">
