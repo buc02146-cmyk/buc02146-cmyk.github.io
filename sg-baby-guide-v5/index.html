@@ -2584,10 +2584,11 @@ function setupGlobalSearch(){
 const dateLabel=local=>{const date=new Date(local+'+08:00');return Number.isNaN(date.getTime())?local:date.toLocaleString('ko-KR',{timeZone:'Asia/Singapore',month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'})};
 const isTestPlaydate=x=>x.place==='[TEST] PLQ몰 키즈카페';
 const playdateStart=x=>Date.parse(x.starts_at+'+08:00');
-const recruitingPlaydate=x=>playdateStart(x)>Date.now()&&!playdateAttendance(x).full;
+const pastPlaydate=x=>playdateStart(x)<=Date.now();
+const recruitingPlaydate=x=>!pastPlaydate(x)&&!playdateAttendance(x).full;
 async function fetchPlaydates(){
  const r=await fetch('/api/playdates',{cache:'no-store',headers:authorHeaders()});const j=await r.json();if(!r.ok)throw Error(j.error||'모임을 불러오지 못했습니다.');
- playdateCache=(j.items||[]).filter(p=>playdateStart(p)>Date.now()||p.owned);return playdateCache;
+ playdateCache=j.items||[];return playdateCache;
 }
 function playdateAttendance(p){
  const filled=Math.max(1,Number(p.joined_count||1));
@@ -2617,15 +2618,19 @@ function playdateCard(p,home=false){
    +(note?'<span class="participant-note"><strong>비고</strong> '+e(note)+'</span>':'')+'</span>';
  }).join('');
  const joined=Boolean(claim);
+ const past=pastPlaydate(p);
  const recruiting=recruitingPlaydate(p);
+ const status=past?'지난 모임':recruiting?'모집 중':'모집 마감';
  const joinButton=joined?'<button type="button" class="playdate-leave" data-id="'+e(p.id)+'">참여 취소</button>'
   :'<button type="button" class="playdate-join" data-id="'+e(p.id)+'" '+(!recruiting?'disabled':'')+'>'+(!recruiting?'모집 마감':'💜 참여하기')+'</button>';
- return '<article class="playdate-item" data-meeting-id="'+e(p.id)+'" tabindex="-1">'+edition+'<h4>📍 '+e(p.place)+'</h4><div class="playdate-pills"><span>📅 '+e(dateLabel(p.starts_at))+'</span><span>👶 '+p.min_month+'–'+p.max_month+'M</span><span>👥 '+filled+'/'+cap+'명'+(!recruiting?' · 모집 마감':' · 모집 중')+'</span><span>'+e(regionNames[p.region]||p.region)+'</span></div>'
+ return '<article class="playdate-item'+(past?' playdate-item-past':'')+'" data-meeting-id="'+e(p.id)+'" tabindex="-1">'+edition+'<h4>📍 '+e(p.place)+'</h4><div class="playdate-pills"><span>📅 '+e(dateLabel(p.starts_at))+'</span><span>👶 '+p.min_month+'–'+p.max_month+'M</span><span>👥 '+filled+'/'+cap+'명'+' · '+status+'</span><span>'+e(regionNames[p.region]||p.region)+'</span></div>'
   +'<p>☕ '+e(p.details)+'</p>'+(p.notes?'<small>💬 '+e(p.notes)+'</small>':'')
   +'<p class="playdate-host">모임장 · '+e(p.nickname)+'</p>'
-  +'<div class="playdate-attendees"><b>참여 신청 '+Math.max(0,filled-1)+'명</b><div class="attendee-names">'+(names||'<small>첫 참여자를 기다리고 있어요.</small>')+'</div></div>'
-  +'<div class="playdate-actions">'+(p.owned?'':joinButton)
-  +'<button type="button" class="playdate-edit" data-id="'+e(p.id)+'">'+(p.owned?'모집글 수정':'관리자 수정')+'</button><a href="'+href+'" target="_blank" rel="noopener noreferrer">카카오톡 문의 ↗</a><button type="button" class="playdate-copy" data-id="'+e(p.id)+'">모집글 복사</button><button type="button" class="playdate-remove" data-id="'+e(p.id)+'">관리자 삭제</button></div></article>';
+  +'<div class="playdate-attendees"><b>참여 신청 '+Math.max(0,filled-1)+'명</b><div class="attendee-names">'+(names||(past?'<small>신청 내역이 없어요.</small>':'<small>첫 참여자를 기다리고 있어요.</small>'))+'</div></div>'
+  +'<div class="playdate-actions">'+(p.owned||past?'':joinButton)
+  +'<button type="button" class="playdate-edit" data-id="'+e(p.id)+'">'+(p.owned?'모집글 수정':'관리자 수정')+'</button><a href="'+href+'" target="_blank" rel="noopener noreferrer">카카오톡 문의 ↗</a>'
+  +(past?'':'<button type="button" class="playdate-copy" data-id="'+e(p.id)+'">모집글 복사</button>')
+  +'<button type="button" class="playdate-remove" data-id="'+e(p.id)+'">관리자 삭제</button></div></article>';
 }
 async function showPlaydateHome(){
  const el=document.querySelector('#homePlaydateList');if(!el)return;
@@ -2694,10 +2699,16 @@ function showPlaydatePosts(){
  const mon=document.querySelector('#pdMonthFilter')?.value||'all';
  const m=mon==='all'?null:Number(mon);
  const list=playdateCache.filter(p=>(region==='All'||region===p.region)&&(m===null||(p.min_month<=m&&p.max_month>=m)));
- const open=list.filter(recruitingPlaydate);
- const other=list.filter(p=>!recruitingPlaydate(p));
+ const past=list.filter(pastPlaydate).sort((a,b)=>playdateStart(b)-playdateStart(a));
+ const upcoming=list.filter(p=>!pastPlaydate(p));
+ const open=upcoming.filter(p=>!playdateAttendance(p).full);
+ const closed=upcoming.filter(p=>playdateAttendance(p).full);
  const activeHtml=open.map(p=>playdateCard(p)).join('')||stateMessage('현재 조건에 맞는 모임이 없어요. 첫 모임을 열어볼까요?','create-playdate','모임 모집하기',true);
- wrap.innerHTML=activeHtml+(other.length?'<h4 class="playdate-closed-heading">모집 마감</h4>'+other.map(p=>playdateCard(p)).join(''):'');
+ const pastHtml=past.map(p=>playdateCard(p)).join('')||stateMessage('조건에 맞는 지난 플레이데이트가 없어요.');
+ const section=(label,id,content)=>'<section class="playdate-list-section" aria-labelledby="'+id+'"><h4 id="'+id+'">'+label+'</h4>'+content+'</section>';
+ wrap.innerHTML=section('모집 중인 플레이데이트','openPlaydatesHeading',activeHtml)
+  +(closed.length?section('정원이 찬 플레이데이트','fullPlaydatesHeading',closed.map(p=>playdateCard(p)).join('')):'')
+  +section('지난 플레이데이트','pastPlaydatesHeading',pastHtml);
  wrap.querySelectorAll('.playdate-join').forEach(btn=>btn.onclick=async()=>{
   const p=playdateCache.find(x=>x.id===btn.dataset.id);if(!p)return;
   openPlaydateJoin(p);
@@ -2763,7 +2774,7 @@ async function renderPlaydates(){
  +'<label>☕ 모임 내용<textarea name="details" rows="3" maxlength="500" minlength="4" required placeholder="무엇을 하며 놀 예정인가요?"></textarea></label>'
  +'<label>💬 기타 사항<textarea name="notes" rows="2" maxlength="450" placeholder="준비물·유의사항 등"></textarea></label>'
  +'<input name="website" class="honeypot" aria-hidden="true" tabindex="-1" autocomplete="off"><button type="submit">플레이데이트 모집 등록</button><button type="button" class="cancel-playdate-edit" id="cancelPlaydateEdit" hidden>수정 취소</button><div class="source-note">아이 실명·개인 연락처·집 주소는 작성하지 마세요.</div><p id="playdateStatus" aria-live="polite"></p></form></section>'
- +'<section class="playdate-listbox"><h3>📅 모집 중인 플레이데이트</h3><div class="playdate-list-filters"><select id="pdRegionFilter" aria-label="플레이데이트 지역"><option value="All">전체 지역</option>'+regionOptions+'</select><select id="pdMonthFilter" aria-label="플레이데이트 월령"><option value="all">전체 월령</option>'+monthOptions+'</select></div><div id="playdateList" class="playdate-list">모임을 불러오는 중입니다…</div></section></div>';
+ +'<section class="playdate-listbox"><h3>📅 플레이데이트 둘러보기</h3><div class="playdate-list-filters"><select id="pdRegionFilter" aria-label="플레이데이트 지역"><option value="All">전체 지역</option>'+regionOptions+'</select><select id="pdMonthFilter" aria-label="플레이데이트 월령"><option value="all">전체 월령</option>'+monthOptions+'</select></div><div id="playdateList" class="playdate-list">모임을 불러오는 중입니다…</div></section></div>';
  const form=document.querySelector('#playdateForm');
  const resetPlaydateForm=()=>{
   form.reset();

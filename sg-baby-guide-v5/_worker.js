@@ -619,28 +619,37 @@ export default {async fetch(req,env){
       return reply({ok:true,message:"참여 신청이 등록되었습니다.",nickname,note},201);
     }
     if(playdateDelete&&!playdateEdit){
-      await env.DB.prepare("DELETE FROM playdate_participants WHERE playdate_id=?").bind(playdateDelete[1]).run();
-      const result=await env.DB.prepare("DELETE FROM playdates WHERE id=?").bind(playdateDelete[1]).run();
+      const id=playdateDelete[1];
+      const [,result]=await env.DB.batch([
+        env.DB.prepare("DELETE FROM playdate_participants WHERE playdate_id=?").bind(id),
+        env.DB.prepare("DELETE FROM playdates WHERE id=?").bind(id)
+      ]);
       return (result.meta?.changes||0)>0?reply({ok:true}):reply({error:"삭제할 모임이 없습니다."},404);
     }
     if(playdatePath||playdateEdit){
       if(req.method!=="GET"&&req.method!=="POST"&&!playdateEdit)return reply({error:"허용되지 않은 요청입니다."},405);
-      await env.DB.prepare("CREATE TABLE IF NOT EXISTS playdate_numbers (number INTEGER PRIMARY KEY AUTOINCREMENT, playdate_id TEXT NOT NULL UNIQUE)").run();
-      await env.DB.prepare(`
-        INSERT INTO playdate_numbers(playdate_id)
-        SELECT p.id FROM playdates p
-        WHERE NOT EXISTS (SELECT 1 FROM playdate_numbers n WHERE n.playdate_id=p.id)
-        ORDER BY p.created_at,p.id
-      `).run();
       if(req.method==="GET"){
+        const localNow=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Singapore",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()).replace(" ","T");
         const rows=await env.DB.prepare(`
-          SELECT p.id,p.nickname,p.place,p.starts_at,p.min_month,p.max_month,p.capacity,
-            p.details,p.notes,p.region,p.created_at,n.number AS edition,
-            COALESCE(p.author_hash=?,0) AS owned
-          FROM playdates p JOIN playdate_numbers n ON n.playdate_id=p.id
-          WHERE p.approved=1 AND (p.place<>? OR p.author_hash=?)
-          ORDER BY p.starts_at ASC LIMIT 120
-        `).bind(author,TEST_PLAYDATE_PLACE,author).all();
+          WITH editions AS (
+            SELECT id,ROW_NUMBER() OVER (ORDER BY created_at,id) AS edition
+            FROM playdates WHERE approved=1 AND place<>?
+          ), visible AS (
+            SELECT p.id,p.nickname,p.place,p.starts_at,p.min_month,p.max_month,p.capacity,
+              p.details,p.notes,p.region,p.created_at,n.edition,
+              COALESCE(p.author_hash=?,0) AS owned,
+              CASE WHEN p.starts_at>? THEN 0 ELSE 1 END AS past
+            FROM playdates p LEFT JOIN editions n ON n.id=p.id
+            WHERE p.approved=1 AND (p.place<>? OR p.author_hash=?)
+          ), ranked AS (
+            SELECT *,ROW_NUMBER() OVER (
+              PARTITION BY past ORDER BY CASE WHEN past=0 THEN starts_at END ASC,starts_at DESC,id
+            ) AS position
+            FROM visible
+          )
+          SELECT id,nickname,place,starts_at,min_month,max_month,capacity,details,notes,region,created_at,edition,owned
+          FROM ranked WHERE position<=120 ORDER BY past,position
+        `).bind(TEST_PLAYDATE_PLACE,author,localNow,TEST_PLAYDATE_PLACE,author).all();
         const participants=await env.DB.prepare(`
           SELECT pp.playdate_id,pp.nickname,pp.child_month,
             CASE WHEN p.author_hash=? THEN pp.note END AS note
@@ -688,10 +697,8 @@ export default {async fetch(req,env){
         return reply({ok:true,id});
       }
       const id=crypto.randomUUID(),now=new Date().toISOString();
-      await env.DB.batch([
-        env.DB.prepare("INSERT INTO playdates(id,nickname,place,starts_at,min_month,max_month,capacity,details,notes,region,created_at,approved,author_hash) VALUES(?,?,?,?,?,?,?,?,?,?,?,1,?)").bind(id,nickname,place,starts_at,min,max,capacity,details,notes,region,now,author),
-        env.DB.prepare("INSERT INTO playdate_numbers(playdate_id) VALUES(?)").bind(id)
-      ]);
+      await env.DB.prepare("INSERT INTO playdates(id,nickname,place,starts_at,min_month,max_month,capacity,details,notes,region,created_at,approved,author_hash) VALUES(?,?,?,?,?,?,?,?,?,?,?,1,?)")
+        .bind(id,nickname,place,starts_at,min,max,capacity,details,notes,region,now,author).run();
       return reply({ok:true,id},201);
     }
 

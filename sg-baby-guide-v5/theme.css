@@ -626,3 +626,8 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
 }
 .participant-note {font-size:.8rem;font-weight:400}
 .participant-note strong {margin-inline-end:3px}
+
+.playdate-list-section {display:grid;gap:8px;min-width:0}
+.playdate-list-section + .playdate-list-section {margin-top:6px;padding-top:12px;border-top:1px solid var(--edge)}
+.playdate-list-section h4 {margin:0;color:var(--text);font-size:1rem}
+.playdate-list-section .playdate-item-past {background:var(--primary-soft)!important}
