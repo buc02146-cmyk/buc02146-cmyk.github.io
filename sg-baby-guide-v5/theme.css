@@ -433,8 +433,8 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
   .daily-greeting .ui-button {grid-row:1;grid-column:2;font-size:.8rem;padding-inline:8px}
 }
 #homeLanding .category .cat-art {
-  inline-size:48px;
-  block-size:48px;
+  inline-size:56px;
+  block-size:56px;
   background:transparent!important;
   border:0;
   border-radius:0;
@@ -442,10 +442,11 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
   transform:none;
   transition:none;
 }
-#homeLanding .category .cat-art svg {
+#homeLanding .category .cat-art img {
   display:block;
   inline-size:100%;
   block-size:100%;
+  image-rendering:pixelated;
 }
 #homeLanding .category:hover {border-color:var(--primary)!important}
 .card-intro .item-heading {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:5px 0 7px}

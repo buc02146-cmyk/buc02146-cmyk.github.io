@@ -1448,139 +1448,15 @@ const categories=[
 {id:'living',name:'싱가포르 생활',icon:'🏡',sub:'비자 · 예방접종 · 헬퍼',desc:'실생활에 필요한 공식 안내'},
 {id:'recommendations',name:'추천 나누기',icon:'💌',sub:'제품 · 장소 · 경험 공유',desc:'육아 추천을 함께 모으는 공간'}];
 const navigationGroups=[
- {id:'goingout',name:'아이와 외출',sub:'나들이 · 수유실 · 연간회원권',desc:'키즈카페, 나들이 장소, 쇼핑몰 수유실과 회원권',tabs:['outing','nursery','passes','prep']},
- {id:'shopping',name:'먹거리와 이유식',sub:'로컬 장보기 · 월령별 과일',desc:'싱가포르에서 찾는 먹거리와 월령별 과일 가이드',tabs:['grocery','fruit']},
- {id:'babygear',name:'육아용품',sub:'육아용품 후기 · 제품 비교',desc:'실사용 후기와 기저귀·분유 비교',tabs:['gear','compare']},
- {id:'health',name:'병원과 건강',sub:'소아과 · 병원 · 약과 상비약',desc:'병원 위치와 진료 후기, 약과 상비약 정보',tabs:['clinic','medicine']},
- {id:'preschool',name:'어린이집과 교육',sub:'유치원 · Infant Care · PG',desc:'교육기관 가이드와 방문 후기',tabs:['preschool']},
- {id:'livinggroup',name:'싱가포르 생활',sub:'생활·행정 · 부모급여 계산기',desc:'싱가포르 생활, 육아 행정, 부모급여 계산기',tabs:['living','benefit']},
+ {id:'goingout',categoryIcon:'stroller',name:'아이와 외출',sub:'나들이 · 수유실 · 연간회원권',desc:'키즈카페, 나들이 장소, 쇼핑몰 수유실과 회원권',tabs:['outing','nursery','passes','prep']},
+ {id:'shopping',categoryIcon:'bowl',name:'먹거리와 이유식',sub:'로컬 장보기 · 월령별 과일',desc:'싱가포르에서 찾는 먹거리와 월령별 과일 가이드',tabs:['grocery','fruit']},
+ {id:'babygear',categoryIcon:'bottle',name:'육아용품',sub:'육아용품 후기 · 제품 비교',desc:'실사용 후기와 기저귀·분유 비교',tabs:['gear','compare']},
+ {id:'health',categoryIcon:'first-aid',name:'병원과 건강',sub:'소아과 · 병원 · 약과 상비약',desc:'병원 위치와 진료 후기, 약과 상비약 정보',tabs:['clinic','medicine']},
+ {id:'preschool',categoryIcon:'school',name:'어린이집과 교육',sub:'유치원 · Infant Care · PG',desc:'교육기관 가이드와 방문 후기',tabs:['preschool']},
+ {id:'livinggroup',categoryIcon:'home',name:'싱가포르 생활',sub:'생활·행정 · 부모급여 계산기',desc:'싱가포르 생활, 육아 행정, 부모급여 계산기',tabs:['living','benefit']},
  {id:'playdate',name:'플레이데이트',desc:'지역별·월령별 모임을 찾아보세요',tabs:['playdate']},
  {id:'recommendations',name:'우리들의 추천',desc:'육아 경험을 함께 모아가요',tabs:['recommendations']}
 ];
-const categoryPixelPalette={
- o:'#554063',l:'#a576c8',p:'#d8b4ef',h:'#ffd0b9',r:'#e87386',m:'#9e466d',
- y:'#ffc76b',w:'#fff4db',s:'#fbdfa0',g:'#75be9f',d:'#437e74',b:'#79b9df',t:'#d3eff5'
-};
-const categoryPixelArt={
- goingout:[
-  '................',
-  '..ooo...........',
-  '.ohhlo..........',
-  '....lo..ooooo...',
-  '....looorggddo..',
-  '.....oorggggddo.',
-  '......oggggggdo.',
-  '.......ooooooo..',
-  '.....ohhhhhhsso.',
-  '......ohhhhsoo..',
-  '.......ooooo....',
-  '.......o..o.....',
-  '.....ooo..ooo...',
-  '....oplo..oplo..',
-  '....oloo..oloo..',
-  '.....oo....oo...'
- ],
- shopping:[
-  '................',
-  '..........ooo...',
-  '.........owwso..',
-  '.........owso...',
-  '......oooso.....',
-  '.....owwso......',
-  '...oooosooooo...',
-  '..ooywwwyyyooo..',
-  '.ooyyyoyryywoo..',
-  '.oobbbbttbbbbo..',
-  '..obttbbbbddo...',
-  '...obbbbbddo....',
-  '....obbbddo.....',
-  '.....ooooo......',
-  '................',
-  '................'
- ],
- babygear:[
-  '................',
-  '.......oo.......',
-  '......oyyo......',
-  '......oyyo......',
-  '.....osssso.....',
-  '....oppppllo....',
-  '....oooooooo....',
-  '....otttttbo....',
-  '....otwtbbbo....',
-  '....owwwtbbo....',
-  '....owwwtbbo....',
-  '....owwwtbbo....',
-  '....owhsbbbo....',
-  '.....oooooo.....',
-  '................',
-  '................'
- ],
- health:[
-  '................',
-  '.....oooooo.....',
-  '....olpttplo....',
-  '....opoooopo....',
-  '..oooooooooooo..',
-  '.ottttttttttbbo.',
-  '.ottttrrrtttbbo.',
-  '.ottttrmrtttbbo.',
-  '.ottrrrrrrrtbbo.',
-  '.ottrrrrrrrtbbo.',
-  '.ottttrrrttbbbo.',
-  '.ottttrrrtbbbbo.',
-  '.otbbbbbbbbbddo.',
-  '..oooooooooooo..',
-  '................',
-  '................'
- ],
- preschool:[
-  '................',
-  '.......orrr.....',
-  '.......or.......',
-  '......ooo.......',
-  '.....orrro......',
-  '....orrrmmo.....',
-  '...oorrmmmoo....',
-  '..oowwywwwmoo...',
-  '..oywbtoobwyo...',
-  '..oywbtoobwyo...',
-  '..oywwoooowyo...',
-  '..oywwoplowyo...',
-  '..osywoployso...',
-  '.ooooooooooooo..',
-  '................',
-  '................'
- ],
- livinggroup:[
-  '................',
-  '.............y..',
-  '..............y.',
-  '.......oo.......',
-  '......orro..g...',
-  '.....orrrmo.d...',
-  '....orrrrmmo....',
-  '...orrrmmmmmo...',
-  '..ooorrrmmoooo..',
-  '....owwwwwwo....',
-  '....otbowwwo....',
-  '.gg.otboplwo.gg.',
-  '.dg.owwoplwo.gd.',
-  '..oooooooooooo..',
-  '................',
-  '................'
- ]
-};
-function categoryPixelIcon(name){
- const paths={};
- categoryPixelArt[name].forEach((row,y)=>{
-  Array.from(row).forEach((color,x)=>{
-   if(color!=='.')paths[color]=(paths[color]||'')+'M'+x+' '+y+'h1v1h-1z';
-  });
- });
- return '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" focusable="false" xmlns="http://www.w3.org/2000/svg">'
-  +Object.entries(paths).map(([color,path])=>'<path fill="'+categoryPixelPalette[color]+'" d="'+path+'"/>').join('')+'</svg>';
-}
 const findNavigationGroup=id=>navigationGroups.find(g=>g.id===id||g.tabs.includes(id));
 const labels={all:'전체', '0-6m':'0–6개월','6-12m':'6–12개월','12-24m':'12–24개월','24m+':'24개월 이상',parents:'부모/공통'};
 const LISTING_AGE_BANDS=['0-6m','6-12m','12-24m','24m+'];
@@ -1665,7 +1541,7 @@ document.addEventListener('click',event=>{
   case 'local-playdates':loadNearbyPlaydates();break;
  }
 });
-function mountCats(){ $('#categories').innerHTML=navigationGroups.filter(group=>Object.hasOwn(categoryPixelArt,group.id)).map((g,i)=>'<a class="category category-'+i+'" href="'+categoryPath(g.tabs[0])+'" data-cat="'+g.id+'"><span class="cat-art" aria-hidden="true">'+categoryPixelIcon(g.id)+'</span><b>'+e(g.name)+'</b><small>'+e(g.sub)+'</small><span class="cat-go" aria-hidden="true">↗</span></a>').join('');document.querySelectorAll('#categories [data-cat]').forEach(link=>bindInternalLink(link,()=>openCategory(link.dataset.cat)));}
+function mountCats(){ $('#categories').innerHTML=navigationGroups.filter(group=>group.categoryIcon).map((g,i)=>'<a class="category category-'+i+'" href="'+categoryPath(g.tabs[0])+'" data-cat="'+g.id+'"><span class="cat-art" aria-hidden="true"><img src="/category-icons/'+g.categoryIcon+'.png" width="48" height="48" alt=""></span><b>'+e(g.name)+'</b><small>'+e(g.sub)+'</small><span class="cat-go" aria-hidden="true">↗</span></a>').join('');document.querySelectorAll('#categories [data-cat]').forEach(link=>bindInternalLink(link,()=>openCategory(link.dataset.cat)));}
 const SITE_ROOT='https://sg-baby-guide.pages.dev';
 const HOME_DESCRIPTION='플레이데이트부터 육아정보까지 한곳에. 싱가포르에서 아이 키우는 가족이 나들이, 병원, 교육 정보와 후기를 나눠요.';
 const categoryPath=category=>'/category/'+category;
