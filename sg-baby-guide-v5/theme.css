@@ -1,6 +1,7 @@
 :root{
   color-scheme:light dark;
   --bg:#F8F3FE;--surface:#FFFFFF;--primary:#6B3FC4;--primary-soft:#F3E9FC;
+  --kakao-yellow:#FEE500;--kakao-ink:#191919;
   --text:#2B1B45;--text-muted:#6B5B85;--accent:#FFB59E;--accent-2:#FFD97A;--verified:#7ED8B8;
   --edge:#DECDEC;--primary-edge:#7952AD;--focus:#6B3FC4;--action-ink:#2B1B45;
   --region-ink:#2B1B45;--west:#ded1f1;--north:#f2dfb9;--central:#efd0df;--east:#ccdeef;--south:#cee6d8;
@@ -30,14 +31,18 @@ button:not(:disabled):hover,.ui-button:hover{border-color:var(--primary)}
 .ui-button.primary-action{background:var(--accent);border-color:var(--primary-edge);color:var(--action-ink)}
 .topbar{background:var(--surface)!important;border-color:var(--edge)!important}
 .site-logo,.topnote{color:var(--text)!important}
-.site-logo span,.kakao-openchat{background:var(--accent-2)!important;color:var(--action-ink)!important;border-color:var(--edge)!important}
+.site-logo .community-brand{display:block;flex:none;width:34px;height:34px;image-rendering:pixelated}
+.kakao-openchat{background:var(--kakao-yellow)!important;color:var(--kakao-ink)!important;border-color:var(--kakao-yellow)!important}
+.kakao-openchat .kakao-bubble{position:relative;width:13px;height:10px;border-radius:50%;background:currentColor}
+.kakao-openchat .kakao-bubble::after{content:"";position:absolute;left:2px;bottom:-2px;width:4px;height:4px;background:currentColor;clip-path:polygon(0 0,100% 0,0 100%)}
+@media(max-width:380px){.site-logo .community-brand{width:29px;height:29px}}
 #homeLanding .hero{background:var(--primary-soft)!important;border:1px solid var(--primary-edge)!important;border-radius:19px;box-shadow:var(--card-shadow);min-height:0}
 #homeLanding .hero h1{color:var(--text)!important;line-height:1.13}
 #homeLanding .hero p,#homeLanding #heroAnimation::after{color:var(--text-muted)!important}
 #homeLanding .hero-stardust{--sparkle-lilac:var(--primary)}
 #homeLanding .home-playdate-teaser,.nearby-section .home-playdate-teaser{background:var(--primary-soft)!important;border-color:var(--edge)!important;color:var(--text)!important}
 #homeLanding .home-playdate-teaser strong,#homeLanding .home-playdate-teaser small,#homeLanding .home-playdate-teaser .playdate-edition,#homeLanding .home-playdate-teaser .playdate-small-count{color:var(--text)!important}
-#homePlaydateList .playdate-countdown{background:var(--accent-2)!important;color:var(--action-ink)!important}
+.playdate-countdown{background:var(--accent)!important;color:var(--action-ink)!important}
 .guide-entry{margin:18px 0 8px;}
 .guide-entry h2{font-size:1.25rem;margin:8px 0}
 .guide-tabs{display:flex;gap:6px;border-bottom:1px solid var(--edge);padding-bottom:6px}
