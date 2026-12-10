@@ -2857,7 +2857,8 @@ async function showHomeRecommendations(){
    const category=REC_CATEGORIES.find(([key])=>key===item.category)?.[1]||'추천';
    const date=shortReviewDate(item.created_at);
    return '<a class="home-playdate-teaser home-recommendation-teaser" href="'+categoryPath('recommendations')+'?post='+encodeURIComponent(item.id)+'">'
-    +'<div class="playdate-teaser-copy"><small>'+e(category)+'</small><strong>'+e(item.title)+'</strong></div>'
+    +'<div class="playdate-teaser-copy"><small>'+e(category)+'</small><strong>'+e(item.title)+'</strong>'
+    +(item.reason?'<small class="home-recommendation-reason">'+e(item.reason)+'</small>':'')+'</div>'
     +(date?'<time class="playdate-countdown" datetime="'+e(item.created_at)+'" aria-label="'+e(date+' 등록')+'">'+e(date)+'</time>':'')+'</a>';
   }).join('')||'<p class="home-playdate-empty">아직 등록된 추천이 없어요.</p>';
  }catch{list.innerHTML=stateMessage('최근 추천을 불러오지 못했어요.','home-recommendations');}

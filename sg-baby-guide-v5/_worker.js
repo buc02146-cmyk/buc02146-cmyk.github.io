@@ -4,8 +4,17 @@ const LISTING_SUBCATEGORIES={"nursery":["수유실","가족화장실"],"passes":
 const LISTING_CATEGORY_SQL=Object.keys(LISTING_SUBCATEGORIES).map(category=>"'"+category+"'").join(",");
 const isFamilyDirectory=category=>category==="nursery"||category==="passes";
 const LOCAL_LISTING_CATEGORIES=new Set(["nursery","outing","clinic","passes","preschool"]);
-const MEMBER_REVIEW_IDS=new Set(["5020fbad-edeb-44af-b675-4d3fb44ae180"]);
-const WOODLEIGH_LISTING_ID="610b5a6f-fad0-4f1f-a617-202611300101";
+const MEMBER_REVIEW_IDS=new Set([
+  "5020fbad-edeb-44af-b675-4d3fb44ae180",
+  "f6b8b9b6-2fb9-41e6-9fd1-a284e15c8391",
+  "ab96aa2c-b5b6-46c7-b4c8-384fbb253522",
+  "a91eb795-974d-4d02-a13a-a90f6fbb74b7",
+  "89d5790e-9f43-4d15-b51d-0e45a1bbeee0",
+]);
+const MEMBER_LISTING_IDS=new Set([
+  "610b5a6f-fad0-4f1f-a617-202611300101",
+  "566843f2-f4b7-4814-a074-edc05ce139f4",
+]);
 const TEST_PLAYDATE_PLACE="[TEST] PLQ몰 키즈카페";
 const NURSERY_FEATURES=new Set(['changing', 'water', 'chair', 'sink', 'private', 'lock', 'outlet', 'stroller', 'toilet', 'child-seat', 'auto-door']);
 const LISTING_REGIONS=new Set(["West","North","Central","East","South","Unknown"]);
@@ -341,7 +350,7 @@ function directoryListing(row){
       listing_extra.checkedLabel=row.category==="passes"?"공식 가격 확인일":"공식 위치 확인일";
     }
   }
-  return {...row,listing_age,listing_extra,member_experience:row.id===WOODLEIGH_LISTING_ID};
+  return {...row,listing_age,listing_extra,member_experience:MEMBER_LISTING_IDS.has(row.id)};
 }
 async function seedFamilyDirectories(db){
   await db.prepare("CREATE TABLE IF NOT EXISTS family_guide_imports (version TEXT PRIMARY KEY)").run();
@@ -768,7 +777,7 @@ export default {async fetch(req,env){
       const headers=helpfulCookieHeaders(!existingToken&&items.some(item=>item.kind==="review")?token:null);
       if(!existingListingToken&&listingToken&&items.some(item=>item.kind==="listing"))
         headers.append("set-cookie",helpfulCookieHeaders(listingToken,listingHelpfulCookie).get("set-cookie"));
-      return new Response(JSON.stringify({items:items.map(item=>({...item,member_experience:item.kind==="review"&&MEMBER_REVIEW_IDS.has(item.id)}))}),{headers});
+      return new Response(JSON.stringify({items:items.map(item=>({...item,member_experience:(item.kind==="review"?MEMBER_REVIEW_IDS:MEMBER_LISTING_IDS).has(item.id)}))}),{headers});
     }
     if(listingRatingsPath){
       if(req.method!=="GET"&&req.method!=="POST")return reply({error:"허용되지 않은 요청입니다."},405);
@@ -926,7 +935,7 @@ export default {async fetch(req,env){
     if(req.method==="GET"&&!deleteMatch){
       if(url.searchParams.get("view")==="home"){
         const recent=await env.DB.prepare(`
-          SELECT id,title,category,created_at FROM recommendations
+          SELECT id,title,reason,category,created_at FROM recommendations
           WHERE approved=1 AND guide_seed=0
           ORDER BY created_at DESC,id DESC LIMIT 2
         `).all();
